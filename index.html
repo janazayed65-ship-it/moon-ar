@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محققة القمر</title>
+<meta name="claude:search" content="نشاط واقع معزز عن أطوار القمر لطالبات الصف الأول المتوسط. توجّه الطالبة الكاميرا إلى بطاقة مطبوعة فتظهر الأرض والقمر فوقها، فتتوقع الطور، وتحرك القمر، وتختار الدليل، وتقرأ تغذية راجعة. يعمل أيضًا بلا بطاقة أو بلا كاميرا. AR moon phases activity.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1719;--sheet:#f4f0e6;--ink:#17211f;--soft:#5a6461;--hot:#d8431f;--good:#1d6b4f;--line:#cfc9ba}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#f4f0e6;font:16px/1.6 "Readex Pro","Segoe UI",Tahoma,sans-serif;overflow:hidden}
+button{font:inherit;font-weight:600;min-height:46px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #2b8fd6;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0 0 var(--sh,40vh);overflow:hidden;touch-action:none}
+#cam,#gl{position:absolute;inset:0;width:100%;height:100%}
+#cam{object-fit:cover}
+.lab{position:absolute;left:0;top:0;font-size:14px;font-weight:600;background:#0f1719cc;color:#fff;padding:1px 9px;border-radius:8px;pointer-events:none;white-space:nowrap}
+#top{position:absolute;top:0;inset-inline:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;pointer-events:none}
+#top>*{pointer-events:auto}
+#top b{background:#0f1719cc;border-radius:10px;padding:4px 12px}
+#top button{background:#0f1719cc;color:#fff;border-color:#ffffff88;min-height:44px}
+#win{position:absolute;bottom:32px;right:12px;pointer-events:none;background:#0b0f10;border:2px solid #f4f0e6;border-radius:14px;padding:8px;text-align:center;font-size:13px;line-height:1.4;width:132px}
+#win canvas{display:block;width:88px;height:88px;margin:4px auto}
+#win strong{display:block;font-size:15px}
+#aim{position:absolute;left:50%;top:54%;width:min(56vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+#aim i{position:absolute;width:38px;height:38px;border:5px solid #fff}
+#aim i:nth-child(1){top:0;left:0;border-width:5px 0 0 5px}#aim i:nth-child(2){top:0;right:0;border-width:5px 5px 0 0}
+#aim i:nth-child(3){bottom:0;left:0;border-width:0 0 5px 5px}#aim i:nth-child(4){bottom:0;right:0;border-width:0 5px 5px 0}
+#toast{position:absolute;top:66px;right:12px;max-width:calc(100% - 24px);background:#0f1719dd;border-radius:10px;padding:5px 12px;font-size:14px}
+</style>
+<main id="stage" aria-label="مشهد الواقع المعزز">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="gl"></canvas>
+  <span class="lab" id="lE" hidden>الأرض</span><span class="lab" id="lM" hidden>القمر</span><span class="lab" id="lS" hidden>ضوء الشمس</span>
+  <div id="aim" hidden><i></i><i></i><i></i><i></i></div>
+  <div id="top"><b>محققة القمر</b><button id="exit" hidden>خروج</button></div>
+  <div id="win" hidden>كما أراه من الأرض<canvas id="ph" width="176" height="176"></canvas><strong id="phn"></strong></div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<style>
+#sheet{position:fixed;bottom:0;inset-inline:0;margin:auto;max-width:720px;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));max-height:62%;overflow:auto}
+#sheet h1{font-size:28px;line-height:1.2;margin:0 0 6px}#sheet h2{font-size:19px;line-height:1.45;margin:0 0 10px}
+#sheet p{margin:0 0 10px}.s{color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts button{padding:8px 4px;font-size:14px;line-height:1.3}.opts canvas{display:block;width:44px;height:44px;margin:0 auto 4px}
+.ev{display:grid;gap:8px}.ev button{text-align:start;font-weight:400;font-size:15px;line-height:1.5}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0;direction:ltr}
+.day{display:flex;justify-content:space-between;align-items:baseline}.day b{font-size:22px}
+.tag{display:inline-block;color:#fff;font-weight:700;border-radius:8px;padding:2px 12px;margin-bottom:6px}
+.box{background:#e6e0d0;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+#card{position:fixed;inset:0;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
+#card svg{width:min(92vw,66vh);height:auto}#card p{margin:0;max-width:52ch}
+@media(max-width:400px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opts canvas{width:34px;height:34px}}
+</style>
+<section id="sheet" aria-live="polite">
+  <h1>كيف سيظهر القمر بعد أسبوع؟</h1>
+  <p>وجّهي الكاميرا إلى البطاقة، وحركي القمر حول الأرض، ثم أثبتي استنتاجك بالدليل.</p>
+  <p id="note" class="s" role="status" hidden></p>
+  <div class="row"><button class="go" id="bCam">افتحي الكاميرا</button><button id="b3d">جرّبي بلا كاميرا</button><button id="bCard">اعرضي بطاقة المسح</button></div>
+</section>
+<section id="card" hidden>
+  <p><b>بطاقة المسح:</b> اطبعيها، أو اتركيها على هذه الشاشة وامسحيها بجهاز آخر.</p>
+  <div id="mk"></div>
+  <button id="cClose" style="color:#111">رجوع</button>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i), ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 1. Scan card: 6x6 cells, black border, 16 inner bits ---------- */
+const BITS=['1011','0100','0110','0001'];
+const code=BITS.join('');
+{ let r='';BITS.forEach((b,y)=>[...b].forEach((c,x)=>{if(c==='1')r+=`<rect x="${30+x*10}" y="${30+y*10}" width="10.1" height="10.1" fill="#fff"/>`}));
+  $('mk').innerHTML=`<svg viewBox="12 12 76 76" role="img" aria-label="بطاقة المسح"><rect width="100" height="100" fill="#fff"/><rect x="20" y="20" width="60" height="60" fill="#000"/>${r}</svg>`; }
+
+/* ---------- 2. Card detector (runs on a small grey copy of each frame) ---------- */
+const solve=(A,b)=>{const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;
+  [A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];if(Math.abs(A[i][i])<1e-9)return null;
+  for(let r=0;r<n;r++)if(r!==i){const k=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=k*A[i][c];b[r]-=k*b[i]}}
+  return b.map((v,i)=>v/A[i][i])};
+const homog=(s,d)=>{const A=[],b=[];s.forEach(([x,y],i)=>{const[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]);b.push(u,v)});const h=solve(A,b);return h&&[...h,1]};
+const app=(h,x,y)=>{const w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]};
+const UNIT=[[0,0],[1,0],[1,1],[0,1]];
+function detect(px,W,H){
+  const N=W*H,g=new Uint8Array(N),I=new Uint32Array((W+1)*(H+1));
+  for(let i=0;i<N;i++)g[i]=(px[i*4]*77+px[i*4+1]*150+px[i*4+2]*29)>>8;
+  for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++){s+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+s}}
+  const R=Math.round(Math.max(W,H)/9),dark=new Uint8Array(N);
+  for(let y=0;y<H;y++){const y0=Math.max(0,y-R),y1=Math.min(H,y+R+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-R),x1=Math.min(W,x+R+1);
+    const m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((y1-y0)*(x1-x0)),v=g[y*W+x];dark[y*W+x]=v<m*.82?1:0}}
+  const at=(x,y)=>{x=Math.max(0,Math.min(W-1.01,x));y=Math.max(0,Math.min(H-1.01,y));const a=x|0,b=y|0,u=x-a,v=y-b,i=b*W+a;return(g[i]*(1-u)+g[i+1]*u)*(1-v)+(g[i+W]*(1-u)+g[i+W+1]*u)*v};
+  const Q=new Int32Array(N);let best=null;
+  for(let s=0;s<N;s++){if(dark[s]!==1)continue;
+    let a=0,b=0,sx=0,sy=0,x0=W,x1=0,y0=H,y1=0;Q[b++]=s;dark[s]=2;
+    while(a<b){const i=Q[a++],x=i%W,y=(i/W)|0;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&dark[i-1]===1){dark[i-1]=2;Q[b++]=i-1}if(x<W-1&&dark[i+1]===1){dark[i+1]=2;Q[b++]=i+1}
+      if(y>0&&dark[i-W]===1){dark[i-W]=2;Q[b++]=i-W}if(y<H-1&&dark[i+W]===1){dark[i+W]=2;Q[b++]=i+W}}
+    if(b<150||x1-x0<22||y1-y0<22||x0<1||y0<1||x1>W-2||y1>H-2)continue;
+    const cx=sx/b,cy=sy/b,far=(f)=>{let m=-1e9,k=0;for(let j=0;j<b;j++){const i=Q[j],v=f(i%W,(i/W)|0);if(v>m){m=v;k=i}}return[[k%W,(k/W)|0],m]};
+    const[p0]=far((x,y)=>(x-cx)**2+(y-cy)**2),[p1]=far((x,y)=>(x-p0[0])**2+(y-p0[1])**2);
+    const nx=p1[1]-p0[1],ny=p0[0]-p1[0],L=Math.hypot(nx,ny),sd=(x,y)=>((x-p0[0])*nx+(y-p0[1])*ny)/L;
+    const[p2,d2]=far(sd),[p3,d3]=far((x,y)=>-sd(x,y));if(d2<L*.12||d3<L*.12)continue;
+    let q=[p0,p2,p1,p3];const area=q.reduce((t,p,i)=>{const n=q[(i+1)%4];return t+p[0]*n[1]-n[0]*p[1]},0)/2;if(area<0)q=[p0,p3,p1,p2];
+    /* sub-pixel edges */
+    const lines=q.map((p,i)=>{const n=q[(i+1)%4],dx=n[0]-p[0],dy=n[1]-p[1],l=Math.hypot(dx,dy),ox=dy/l,oy=-dx/l,pts=[],reach=Math.max(2.5,l*.04);
+      for(let k=2;k<=18;k++){const bx=p[0]+dx*k/20,by=p[1]+dy*k/20;let gm=0,gt=0;for(let t=-reach;t<=reach;t+=.5){const e=at(bx+ox*(t+.7),by+oy*(t+.7))-at(bx+ox*(t-.7),by+oy*(t-.7));if(e>gm){gm=e;gt=t}}
+        if(gm>14)pts.push([bx+ox*gt,by+oy*gt])}
+      if(pts.length<9)return null;let mx=0,my=0;pts.forEach(z=>{mx+=z[0];my+=z[1]});mx/=pts.length;my/=pts.length;let xx=0,xy=0,yy=0;pts.forEach(z=>{const u=z[0]-mx,v=z[1]-my;xx+=u*u;xy+=u*v;yy+=v*v});
+      const an=.5*Math.atan2(2*xy,xx-yy);return[mx,my,Math.cos(an),Math.sin(an)]});
+    if(lines.some(l=>!l))continue;
+    const c=lines.map((l,i)=>{const k=lines[(i+3)%4],D=k[2]*l[3]-k[3]*l[2],t=((l[0]-k[0])*l[3]-(l[1]-k[1])*l[2])/D;return[k[0]+k[2]*t,k[1]+k[3]*t]});
+    if(c.some((p,i)=>!isFinite(p[0]+p[1])||Math.hypot(p[0]-q[i][0],p[1]-q[i][1])>L*.15))continue;
+    const h=homog(UNIT,c);if(!h)continue;
+    const cell=[];let lo=255,hi=0;for(let y=0;y<6;y++)for(let x=0;x<6;x++){let v=0;for(const u of[.35,.65])for(const w of[.35,.65])v+=at(...app(h,(x+u)/6,(y+w)/6));v/=4;cell.push(v);lo=Math.min(lo,v);hi=Math.max(hi,v)}
+    if(hi-lo<35)continue;const th=(lo+hi)/2,bit=cell.map(v=>v>th?1:0);
+    if(bit.some((v,i)=>v&&(i<6||i>29||i%6===0||i%6===5)))continue;
+    for(let r=0;r<4;r++){let e=0;for(let y=0;y<4;y++)for(let x=0;x<4;x++){let u=x,v=y;for(let k=0;k<r;k++)[u,v]=[3-v,u];e+=bit[(v+1)*6+u+1]!=+code[y*4+x]}
+      if(e===0&&(!best||L>best.L))best={L,c:[0,1,2,3].map(i=>c[(i+r)%4])}}
+  }
+  return best&&best.c;
+}
+
+/* ---------- 3. Pose: card plane -> camera (x right, y down, z forward) ---------- */
+const FIT=.5;
+const SQ=[[-.5,.5],[.5,.5],[.5,-.5],[-.5,-.5]];
+function poseOf(c,f,cx,cy){
+  const h=homog(SQ,c.map(p=>[(p[0]-cx)/f,(p[1]-cy)/f]));if(!h)return null;
+  let a=[h[0],h[3],h[6]],b=[h[1],h[4],h[7]],t=[h[2],h[5],1];const la=Math.hypot(...a),lb=Math.hypot(...b),k=2/(la+lb);
+  a=a.map(v=>v/la);b=b.map(v=>v/lb);const m=a.map((v,i)=>v+b[i]),d=a.map((v,i)=>v-b[i]),lm=Math.hypot(...m),ld=Math.hypot(...d),q=Math.SQRT1_2;
+  a=m.map((v,i)=>(v/lm+d[i]/ld)*q);b=m.map((v,i)=>(v/lm-d[i]/ld)*q);
+  const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  return{R:[a,b,n],t:t.map(v=>v*k/FIT)}; /* R holds columns; the model is FIT times the card */
+}
+
+/* ---------- 4. Drawing ---------- */
+const cv=$('gl'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+const VS=`attribute vec3 p;uniform mat4 M;uniform vec3 c,s;varying vec3 n;varying vec3 w;void main(){n=p;w=c+p*s;gl_Position=M*vec4(w,1.);}`;
+const FS=`precision highp float;varying vec3 n;varying vec3 w;uniform sampler2D tx;uniform int k;uniform float spin;uniform vec4 col;uniform float ph;
+void main(){
+ if(k==0){vec3 N=normalize(n);vec3 q=N;float a=.41;q=vec3(q.x*cos(a)+q.z*sin(a),q.y,-q.x*sin(a)+q.z*cos(a));
+  vec2 uv=vec2(fract((atan(q.y,q.x)+spin)/6.28318+.5),acos(clamp(q.z,-1.,1.))/3.14159);
+  float d=smoothstep(-.08,.22,N.x);gl_FragColor=vec4(texture2D(tx,uv).rgb*(.13+d*1.0),1.);}
+ else if(k==1){float r=length(n.xy);float a=atan(n.y,n.x);float on=step(.45,fract(a*28./6.28318));gl_FragColor=vec4(col.rgb*col.a,col.a)*on;}
+ else if(k==2){float r=length(n.xy);float a=(1.-smoothstep(.2,1.,r))*.5;gl_FragColor=vec4(0.,0.,0.,a);}
+ else if(k==3){float on=step(.4,fract(n.x*9.+ph));gl_FragColor=vec4(col.rgb*col.a,col.a)*on;}
+ else gl_FragColor=vec4(col.rgb*col.a,col.a);
+}`;
+let U={},P;
+const mesh={};
+function tex(draw){const c=document.createElement('canvas');c.width=1024;c.height=512;draw(c.getContext('2d'));const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);return t}
+let tE,tM;
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+  for(const u of['M','c','s','tx','k','spin','col','ph'])U[u]=gl.getUniformLocation(P,u);
+  const add=(id,v)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);mesh[id]=[b,v.length/3]};
+  const sp=[],n=40,m=28,pt=(i,j)=>{const a=i/n*2*Math.PI,b=j/m*Math.PI;return[Math.cos(a)*Math.sin(b),Math.sin(a)*Math.sin(b),Math.cos(b)]};
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++)sp.push(...pt(i,j),...pt(i+1,j),...pt(i+1,j+1),...pt(i,j),...pt(i+1,j+1),...pt(i,j+1));add('ball',sp);
+  const rg=[],K=96;for(let i=0;i<K;i++){const a=i/K*6.28319,b=(i+1)/K*6.28319,f=(r,t)=>[r*Math.cos(t),r*Math.sin(t),0];rg.push(...f(.982,a),...f(1.018,a),...f(1.018,b),...f(.982,a),...f(1.018,b),...f(.982,b))}add('ring',rg);
+  add('quad',[-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0]);
+  add('arrow',[0,-.03,0,.42,-.03,0,.42,.03,0,0,-.03,0,.42,.03,0,0,.03,0,-.13,0,0,.02,-.09,0,.02,.09,0]);
+  gl.enableVertexAttribArray(0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  /* simplified continents, [lon,lat] */
+  const land=[[[-168,66],[-125,70],[-95,72],[-62,58],[-56,50],[-70,43],[-81,30],[-81,25],[-97,27],[-97,20],[-87,15],[-79,8],[-84,9],[-105,20],[-115,31],[-124,40],[-130,54],[-150,60]],
+   [[-79,8],[-60,9],[-35,-6],[-40,-22],[-55,-35],[-66,-45],[-68,-55],[-75,-50],[-71,-20],[-81,-5]],
+   [[-17,15],[-10,30],[-6,36],[10,37],[20,32],[32,31],[37,20],[43,12],[51,12],[40,-5],[40,-17],[33,-28],[20,-35],[12,-18],[9,3],[-8,5]],
+   [[-9,37],[-9,43],[0,49],[8,55],[5,60],[14,68],[30,71],[60,69],[100,77],[140,73],[178,68],[162,60],[142,55],[135,43],[127,37],[121,31],[110,21],[106,10],[100,14],[92,21],[80,14],[77,8],[72,20],[60,25],[57,24],[59,21],[52,16],[43,13],[35,28],[36,36],[27,37],[22,38],[14,41],[4,43]],
+   [[114,-22],[130,-12],[137,-16],[142,-11],[153,-27],[147,-38],[135,-33],[116,-35]],[[-50,82],[-20,80],[-22,70],[-42,60],[-54,70]],[[44,-14],[50,-16],[46,-25],[43,-22]],[[96,4],[106,-6],[118,-4],[118,5],[108,2]],[[131,32],[140,36],[143,43],[138,37]]];
+  tE=tex(c=>{c.fillStyle='#1f6fb8';c.fillRect(0,0,1024,512);c.fillStyle='#4e9a57';for(const s of land){c.beginPath();s.forEach(([a,b],i)=>c[i?'lineTo':'moveTo']((a+180)/360*1024,(90-b)/180*512));c.fill()}
+    c.fillStyle='#d2b278';for(const[a,b,r,q]of[[12,23,62,19],[46,23,26,16],[134,-25,26,14]]){c.beginPath();c.ellipse((a+180)/360*1024,(90-b)/180*512,r,q,0,0,7);c.fill()}
+    c.fillStyle='#f4f8fa';c.fillRect(0,0,1024,26);c.fillRect(0,460,1024,52);c.strokeStyle='#ffffff77';c.lineWidth=7;c.lineCap='round';for(let i=0;i<26;i++){const x=i*197%1024,y=70+i*83%370;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+40,y-14,x+90,y+4);c.stroke()}});
+  tM=tex(c=>{c.fillStyle='#cfcac0';c.fillRect(0,0,1024,512);c.fillStyle='#9a958c';for(let i=0;i<16;i++){c.beginPath();c.ellipse(i*263%1024,120+i*97%270,40+i*7%46,26+i*5%30,i,0,7);c.fill()}
+    for(let i=0;i<90;i++){const x=i*149%1024,y=20+i*211%470,r=3+i*7%11;c.fillStyle='#e6e2d9';c.beginPath();c.arc(x,y,r+2,0,7);c.fill();c.fillStyle='#a8a399';c.beginPath();c.arc(x+1,y+1,r,0,7);c.fill()}});
+}
+const RO=1.12,ZE=.36,RE=.3,RM=.15;
+let theta=Math.PI,pose=null,cam={f:1,cx:0,cy:0,s:1,ox:0,oy:0},spin=0;
+const moonAt=()=>[RO*Math.cos(theta),RO*Math.sin(theta),ZE];
+const proj=(p)=>{const{R,t}=pose,q=[0,1,2].map(i=>R[0][i]*p[0]+R[1][i]*p[1]+R[2][i]*p[2]+t[i]);return[(q[0]/q[2]*cam.f+cam.cx)*cam.s+cam.ox,(q[1]/q[2]*cam.f+cam.cy)*cam.s+cam.oy,q[2]]};
+function draw(){
+  if(!gl)return;const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==(W*dp|0)||cv.height!==(H*dp|0)){cv.width=W*dp|0;cv.height=H*dp|0}
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  for(const l of['lE','lM','lS'])$(l).hidden=!pose||mode==='start';
+  if(!pose)return;
+  const{R,t}=pose,sx=2*cam.f*cam.s/W,sy=2*cam.f*cam.s/H,ox=2*(cam.cx*cam.s+cam.ox)/W-1,oy=1-2*(cam.cy*cam.s+cam.oy)/H,n=.05,fr=80,A=(fr+n)/(fr-n),B=-2*fr*n/(fr-n);
+  const row=v=>{const[x,y,z]=v;return[sx*x+ox*z,-sy*y+oy*z,A*z,z]},M=[...row(R[0]),...row(R[1]),...row(R[2]),...row(t)];M[14]+=B;
+  gl.uniformMatrix4fv(U.M,false,M);
+  const go=(id,k,c,s,col=[0,0,0,1])=>{gl.uniform1i(U.k,k);gl.uniform3fv(U.c,c);gl.uniform3fv(U.s,s);gl.uniform4fv(U.col,col);gl.bindBuffer(gl.ARRAY_BUFFER,mesh[id][0]);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,mesh[id][1])};
+  gl.disable(gl.DEPTH_TEST);const m=moonAt();
+  if(anchored){go('quad',2,[0,0,0],[.5,.5,1]);go('quad',2,[m[0],m[1],0],[.24,.24,1])}
+  gl.enable(gl.DEPTH_TEST);
+  gl.uniform1f(U.spin,spin);gl.bindTexture(gl.TEXTURE_2D,tE);go('ball',0,[0,0,ZE],[RE,RE,RE]);
+  gl.uniform1f(U.spin,theta);gl.bindTexture(gl.TEXTURE_2D,tM);go('ball',0,m,[RM,RM,RM]);
+  go('ring',1,[0,0,ZE],[RO,RO,1],[1,.36,.16,1]);
+  for(const y of[-.6,0,.6])go('arrow',4,[1.42,y,ZE],[1,1.5,1],[1,.62,.05,1]);
+  for(const[l,p]of[['lE',[0,0,ZE+RE*1.5]],['lM',[m[0],m[1],ZE+RM*1.9]],['lS',[1.55,-.85,ZE]]]){const[x,y]=proj(p),e=$(l),w=e.offsetWidth;e.style.visibility=x>0&&x<W&&y>0&&y<H?'visible':'hidden';e.style.transform=`translate(${Math.max(4,Math.min(W-w-4,x-w/2))}px,${y-(l==='lS'?0:26)}px)`}
+}
+
+/* ---------- 5. Phase as seen from Earth ---------- */
+const NAMES=['محاق','هلال جديد','تربيع أول','أحدب أول','بدر','أحدب أخير','تربيع أخير','هلال أخير'];
+const frac=()=>((theta/(2*Math.PI))%1+1)%1;
+const nameOf=f=>{const d=(a)=>Math.abs(((f-a+.5)%1+1)%1-.5);for(const[a,i]of[[0,0],[.25,2],[.5,4],[.75,6]])if(d(a)<.03)return NAMES[i];return NAMES[f<.25?1:f<.5?3:f<.75?5:7]};
+function phase(c,f){const x=c.getContext('2d'),S=c.width,r=S*.45;x.clearRect(0,0,S,S);x.save();x.translate(S/2,S/2);
+  x.beginPath();x.arc(0,0,r,0,7);x.fillStyle='#2b3234';x.fill();const k=Math.cos(2*Math.PI*f)*r,L=f>.5;
+  if(f>.005&&f<.995){if(L)x.scale(-1,1);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2);x.ellipse(0,0,Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k>0);x.closePath();x.fillStyle='#f3eee0';x.fill();x.clip();if(L)x.scale(-1,1);
+    x.fillStyle='#c9c3b5';for(const[a,b,q]of[[-.3,-.35,.26],[.2,-.2,.2],[-.45,.1,.18],[.1,.35,.13],[.5,.05,.12]]){x.beginPath();x.arc(a*r,b*r,q*r,0,7);x.fill()}}
+  x.restore()}
+
+/* ---------- 6. Activity ---------- */
+const CASES=[
+ {q:'صوّرت سارة القمر بدرًا ليلة الرحلة. كيف سيظهر بعد أسبوع تقريبًا؟',dir:1,ans:6,opts:[1,2,6,0],lab:'بعد البدر',hint:'بعد البدر ينقص الجزء المضاء ليلة بعد ليلة. حركي القمر ولاحظي أي جانب يبقى مضيئًا.',
+  ev:['القمر يصل من البدر إلى المحاق في أسبوعين تقريبًا، فيكون بعد أسبوع في منتصف الطريق.','ظل الأرض يغطي نصف القمر بعد أسبوع.','القمر يدور حول نفسه فيظهر لنا وجهه الآخر.'],
+  model:'تربيع أخير. ينتقل القمر من البدر إلى المحاق في أسبوعين تقريبًا، فيكون بعد أسبوع في منتصف المسافة، ويتناقص الجزء المضاء الذي نراه.'},
+ {q:'الليلة بدر. كيف كان القمر قبل أسبوع تقريبًا؟',dir:-1,ans:2,opts:[6,3,2,7],lab:'قبل البدر',hint:'قبل البدر كان الجزء المضاء يزداد ليلة بعد ليلة. ارجعي بالقمر ولاحظي الجانب المضيء.',
+  ev:['القمر يصل من المحاق إلى البدر في أسبوعين تقريبًا، فكان قبل أسبوع في منتصف الطريق.','كانت الأرض تحجب نصف ضوء الشمس عن القمر.','القمر يصغر حجمه ثم يكبر كل شهر.'],
+  model:'تربيع أول. ينتقل القمر من المحاق إلى البدر في أسبوعين تقريبًا، فكان قبل أسبوع في منتصف المسافة، والجزء المضاء الذي نراه يزداد.'}];
+const WHY=['','ظل الأرض يسبب خسوف القمر، ولا يسبب الأطوار.','الذي يتغير هو الجزء المضاء الذي نراه، وليس القمر نفسه.'];
+let mode='start',K=CASES[0],guess=null,tries=0,day=0,step='start';
+const sheet=$('sheet'),home=sheet.innerHTML;
+const setDay=d=>{day=Math.max(0,Math.min(14.75,d));theta=Math.PI+K.dir*day/29.5*2*Math.PI;if(step!=='explore')return;
+  $('dy').textContent=day<.5?'ليلة البدر':`${ar(Math.round(day))} ${Math.round(day)<=10&&Math.round(day)>2?'أيام':'يومًا'}`.replace(/^١ يومًا/,'يوم واحد').replace(/^٢ يومًا/,'يومان');
+  $('rg').value=day;const f=frac();phase($('ph'),f);$('phn').textContent=nameOf(f);const ok=day>6.6&&day<8.2;$('cmp').disabled=!ok;$('tip').textContent=ok?'وصلتِ إلى أسبوع تقريبًا.':'اسحبي القمر نفسه، أو استخدمي الشريط، حتى تصلي إلى أسبوع.'};
+const shuffled=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function predict(h){step='predict';$('win').hidden=true;setDay(0);
+  sheet.innerHTML=(h?`<div class="box">${h}</div>`:'')+`<h2>${K.q}</h2><p class="s">اختاري توقعك قبل تحريك القمر.</p><div class="opts">${K.opts.map(i=>`<button data-i="${i}"><canvas width="88" height="88"></canvas>${NAMES[i]}</button>`).join('')}</div>`;
+  sheet.querySelectorAll('.opts button').forEach(b=>{phase(b.firstChild,b.dataset.i/8);b.onclick=()=>{guess=+b.dataset.i;explore()}})}
+function explore(){step='explore';$('win').hidden=false;
+  sheet.innerHTML=`<h2>اختبري توقعك: ${NAMES[guess]}</h2><div class="day"><span>${K.lab}</span><b id="dy"></b></div><input id="rg" type="range" min="0" max="14.75" step=".05" aria-label="الأيام ${K.lab}"><p class="s" id="tip"></p><div class="row"><button class="go" id="cmp">قارني توقعك</button></div>`;
+  $('rg').oninput=e=>setDay(+e.target.value);$('cmp').onclick=evidence;setDay(0)}
+function evidence(){step='evidence';
+  sheet.innerHTML=`<h2>توقعتِ: ${NAMES[guess]}. وشاهدتِ: ${NAMES[K.ans]}. ما الدليل؟</h2><div class="ev">${shuffled(3).map(i=>`<button data-i="${i}">${K.ev[i]}</button>`).join('')}</div>`;
+  sheet.querySelectorAll('.ev button').forEach(b=>b.onclick=()=>result(+b.dataset.i))}
+function result(e){step='result';tries++;const a=guess===K.ans,b=e===0,full=a&&b,last=full||tries>1;
+  const T=full?['إجابة مكتملة','#1d6b4f','استنتاج صحيح ومدعوم بدليل من حركة القمر.']:a?['إجابة جزئية','#8a5a00','الطور صحيح، والدليل يحتاج مراجعة. '+WHY[e]]:b?['إجابة جزئية','#8a5a00','الدليل صحيح، لكن توقعك كان مختلفًا عمّا شاهدتِه.']:['تحتاجين إلى محاولة أخرى','#a8330f',WHY[e]];
+  sheet.innerHTML=`<span class="tag" style="background:${T[1]}">${T[0]}</span><p>${T[2]}</p>`+(last?`<div class="box"><b>الإجابة المتوقعة</b><br>${K.model}</div><div class="row"><button class="go" id="nx">${K===CASES[0]?'حالة جديدة':'ابدئي من جديد'}</button><button id="ex">تابعي تحريك القمر</button></div>`:`<div class="row"><button class="go" id="rt">حاولي مرة ثانية</button></div>`);
+  if(last){$('nx').onclick=()=>{K=CASES[K===CASES[0]?1:0];tries=0;predict()};$('ex').onclick=explore}else $('rt').onclick=()=>predict(K.hint)}
+
+/* ---------- 7. Modes: start, ar (camera), 3d (no camera) ---------- */
+let anchored=false,corners=null,seen=0,started=0,yaw=-.3,pitch=.85,stream=null,looking=false;
+const vid=$('cam'),small=document.createElement('canvas'),sc=small.getContext('2d',{willReadFrequently:true});
+function floatPose(){const W=cv.clientWidth,H=cv.clientHeight,vis=H,f=1.1*Math.max(W,H);cam={f,cx:W/2,cy:H/2,s:1,ox:0,oy:0};
+  const z=f*3.5/Math.min(W*.98,vis*1.15),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  /* columns: X, Y, Z of the card in camera axes; seen from above at angle pitch */
+  const R=[[cy,-sy*cp,sy*sp],[-sy,-cy*cp,cy*sp],[0,-sp,-cp]];
+  const py=(vis*.4-H/2)/f*z,c=[0,1,2].map(i=>ZE*R[2][i]+.22*R[0][i]);return{R,t:[-c[0],py-c[1],z-c[2]]}}
+function track(now){const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const W=cv.clientWidth,H=cv.clientHeight,k=480/Math.max(vw,vh);
+  small.width=Math.round(vw*k);small.height=Math.round(vh*k);sc.drawImage(vid,0,0,small.width,small.height);
+  const c=detect(sc.getImageData(0,0,small.width,small.height).data,small.width,small.height);
+  if(c){const p=c.map(q=>[q[0]/k,q[1]/k]);const mv=corners&&now-seen<400?Math.max(...p.map((q,i)=>Math.hypot(q[0]-corners[i][0],q[1]-corners[i][1]))):1e9,a=Math.min(1,.22+mv/(vw*.02));
+    corners=corners&&mv<1e8?p.map((q,i)=>q.map((v,j)=>corners[i][j]+(v-corners[i][j])*a)):p;seen=now}
+  if(corners&&now-seen<1200){const s=Math.max(W/vw,H/vh);cam={f:.88*Math.max(vw,vh),cx:vw/2,cy:vh/2,s,ox:(W-vw*s)/2,oy:(H-vh*s)/2};const q=poseOf(corners,cam.f,cam.cx,cam.cy);if(q){pose=q;anchored=true}}
+  else{corners=null;anchored=false}}
+let lastT=0,lastD=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-lastT);lastT=now;if(!calm)spin+=dt*.00035;
+  if(mode==='ar'){if(now-lastD>45){lastD=now;track(now)}
+    if(anchored&&looking){looking=false;$('aim').hidden=true;predict()}
+    if(!anchored)pose=looking?null:floatPose();
+    const t=$('toast');if(!looking){t.hidden=anchored;if(!anchored)t.textContent='وجّهي الكاميرا إلى البطاقة ليثبت النموذج عليها.'}
+    else if(now-started>9000&&!$('skip').dataset.on){$('skip').dataset.on=1;$('skip').hidden=false}}
+  else{if(mode==='start'&&!calm){theta+=dt*.0004}pose=floatPose()}
+  draw()}
+function stop(){stream&&stream.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;vid.hidden=true}
+function start(){stop();mode='start';step='start';anchored=looking=false;corners=null;yaw=-.3;pitch=.85;for(const i of['win','aim','toast','exit'])$(i).hidden=true;sheet.innerHTML=home;bind()}
+function begin(m){mode=m;K=CASES[0];tries=0;$('exit').hidden=false;setDay(0)}
+function say(t){const n=$('note');if(n){n.textContent=t;n.hidden=false}}
+async function openCam(){
+  if(!navigator.mediaDevices?.getUserMedia)return say('الكاميرا غير متاحة هنا. افتحي الرابط في متصفح الجوال (Safari أو Chrome)، أو جرّبي بلا كاميرا.');
+  $('bCam').disabled=true;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    vid.srcObject=stream;vid.hidden=false;await vid.play();begin('ar');looking=true;started=performance.now();$('aim').hidden=false;pose=null;
+    sheet.innerHTML='<h2>وجّهي الكاميرا إلى بطاقة المسح.</h2><p class="s">اجعلي المربع الأسود كاملًا داخل الإطار، في مكان مضيء.</p><div class="row"><button id="skip" hidden>تابعي بلا بطاقة</button></div>';
+    $('skip').onclick=()=>{looking=false;$('aim').hidden=true;predict()}}
+  catch(e){stop();if(mode!=='start')start();$('bCam').disabled=false;
+    say(e.name==='NotFoundError'?'لا توجد كاميرا في هذا الجهاز. جرّبي بلا كاميرا.':'لم تُفتح الكاميرا. إذا وافقتِ على الإذن الآن، فاضغطي «افتحي الكاميرا» مرة ثانية. وإذا فتحتِ الرابط من داخل تطبيق آخر، فافتحيه في Safari أو Chrome.')}}
+function bind(){$('bCam').onclick=openCam;$('b3d').onclick=()=>{begin('3d');predict()};$('bCard').onclick=()=>{$('card').hidden=false;$('cClose').focus()}}
+$('cClose').onclick=()=>{$('card').hidden=true};$('exit').onclick=start;bind();
+
+const so=new ResizeObserver(()=>$('stage').style.setProperty('--sh',Math.max(0,sheet.offsetHeight-22)+'px'));so.observe(sheet);
+/* drag the moon along its orbit; drag elsewhere to turn the free model */
+let grab=null;
+const plane=(x,y)=>{const{R,t}=pose,d=[((x-cam.ox)/cam.s-cam.cx)/cam.f,((y-cam.oy)/cam.s-cam.cy)/cam.f,1],n=R[2],o=t.map((v,i)=>v+n[i]*ZE),k=(o[0]*n[0]+o[1]*n[1]+o[2]*n[2])/(d[0]*n[0]+d[1]*n[1]+d[2]*n[2]),q=d.map((v,i)=>v*k-t[i]);return[q[0]*R[0][0]+q[1]*R[0][1]+q[2]*R[0][2],q[0]*R[1][0]+q[1]*R[1][1]+q[2]*R[1][2]]};
+cv.onpointerdown=e=>{if(!pose||mode==='start')return;const m=proj(moonAt()),near=Math.hypot(e.clientX-m[0],e.clientY-m[1])<Math.max(44,RM*cam.f*cam.s/m[2]*1.6);grab=near&&step==='explore'?'moon':anchored?null:[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!grab||!pose)return;if(grab==='moon'){const[x,y]=plane(e.clientX,e.clientY);let a=(Math.atan2(y,x)-Math.PI)*K.dir;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(a>Math.PI)a=a>1.5*Math.PI?0:Math.PI;setDay(a/(2*Math.PI)*29.5)}
+  else{yaw+=(e.clientX-grab[0])*.008;pitch=Math.max(.25,Math.min(1.45,pitch-(e.clientY-grab[1])*.006));grab=[e.clientX,e.clientY]}};
+cv.onpointerup=cv.onpointercancel=()=>{grab=null};
+addEventListener('pagehide',stop);
+if(!gl)say('هذا المتصفح لا يدعم الرسم ثلاثي الأبعاد.');
+window.__ar={detect,state:()=>({mode,step,anchored,day,pose,moon:pose&&proj(moonAt()),corners})};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
