@@ -267,6 +267,7 @@ let audio=null;
 const rumble=()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.();const n=audio.sampleRate*6,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.06;d[i]=l}const s=audio.createBufferSource(),g=audio.createGain(),t=audio.currentTime;s.buffer=b;g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(.9,t+.6);g.gain.linearRampToValueAtTime(.001,t+5.6);s.connect(g).connect(audio.destination);s.start();navigator.vibrate?.([120,60,300])}catch{}};
 const hush=()=>{try{speechSynthesis.cancel()}catch{}};
 const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch{}};
+const speak=t=>{hush();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.voice=arVoice();u.rate=.92;speechSynthesis.speak(u)};
 const HERO=[['الأمير سلطان بن سلمان','17 يونيو 1985','أول رائد فضاء عربي ومسلم. انطلق على متن المكوك ديسكفري ضمن طاقم من 7 رواد، وشارك في مهمة إطلاق القمر الصناعي عربسات. استمرت رحلته 7 أيام تقريبًا.','قمر عربسات'],
  ['ريانة برناوي','21 مايو 2023','أول رائدة فضاء سعودية، وباحثة في السرطان والخلايا الجذعية. سافرت إلى محطة الفضاء الدولية، وشاركت هناك في تجارب علمية في الجاذبية الصغرى.','خلية المختبر'],
  ['علي القرني','21 مايو 2023','طيار مقاتل في القوات الجوية السعودية. سافر مع ريانة في المهمة نفسها، وتحدث من المحطة مع طلاب في المملكة، وشارك في تجربة الطائرات الورقية في الفضاء.','طائرة ورقية']];
@@ -275,7 +276,7 @@ const A0={id:0,title:'منصة الإطلاق',meta:`تمهيد الفصل، ${a
  reset(){this.seen={};this.on=-1;this.fuel=0;this.hold=0;this.cd=0;this.t=-1;this.sp=0;hush()},
  P:[[-.86,.1,.6],[.86,.1,.58],[-.3,-.86,.42]],
  targets(){return stepNow?.lift?[]:this.P.map((p,i)=>({id:i,p,r:.17}))},
- scan(i){this.seen[i]=1;this.on=i;hush();const h=HERO[i],e=$('st');if(e){e.innerHTML=`<figure><img src="${i?'photo-2023':'photo-1985'}.jpg" width="128" height="134" alt="${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}"><figcaption>${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}</figcaption></figure><b>${h[0]}</b><br><span class="s">${h[1]}</span><br>${h[2]}`;const b=$('say');b.hidden=!arVoice();b.onclick=()=>{hush();const u=new SpeechSynthesisUtterance(h[0]+'. '+h[2]);u.lang='ar-SA';u.voice=arVoice();u.rate=.92;speechSynthesis.speak(u)}}flow.goal(i)},
+ scan(i){this.seen[i]=1;this.on=i;hush();const h=HERO[i],e=$('st');if(e){e.innerHTML=`<figure><img src="${i?'photo-2023':'photo-1985'}.jpg" width="128" height="134" alt="${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}"><figcaption>${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}</figcaption></figure><b>${h[0]}</b><br><span class="s">${h[1]}</span><br>${h[2]}`;const b=$('say');b.hidden=!arVoice();b.onclick=()=>speak(h[0]+'. '+h[2])}flow.goal(i)},
  leave(){hush()},
  launch(){if(this.cd||this.t>=0)return;this.cd=3.6;$('fu').disabled=true},
  tick(dt){if(!stepNow?.lift&&stepNow?.k!=='end')return;
@@ -305,4 +306,82 @@ const A0={id:0,title:'منصة الإطلاق',meta:`تمهيد الفصل، ${a
   {k:'write',key:'space-q',q:'لو كنتِ رائدة الفضاء السعودية القادمة، ما السؤال العلمي الذي ستأخذينه معك؟',ph:'مثال: كيف تنمو النباتات بلا جاذبية؟'},
   {k:'explore',lift:1,q:'أنتِ قائدة المهمة. املئي الوقود وأطلقي الصاروخ.',goals:['الوقود','الإقلاع'],ui:'<button id="fu" class="go fuel">اضغطي مطولًا للوقود</button><p class="s" id="msg" role="status"></p>',init(){const A=A0,b=$('fu');A.reset();$('ok').hidden=true;b.onpointerdown=e=>{e.preventDefault();A.hold=1};for(const n of['onpointerup','onpointercancel','onpointerleave'])b[n]=()=>{A.hold=0};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&!A.cd&&A.t<0){A.fuel=1;flow.goal(0);A.launch()}}}},
   {k:'end'}]};
-const byId=n=>n===0?A0:ACTS[n-1];
+
+/* ---------- بوابتا الرأي وكوكبة المعرفة: الاختبار القبلي والبعدي (عبارات الكتاب، ص 43) ---------- */
+/* النص، هل العبارة صحيحة، السبب، نشاط المراجعة أو صفحة الكتاب، [الخطأ، البدائل وأولها الصحيح] */
+const SAY=[
+ ['ينتج تعاقب الليل والنهار عن دوران الأرض حول الشمس.',0,'دوران الأرض حول محورها كل 24 ساعة هو سبب الليل والنهار. أما دورانها حول الشمس فيستغرق سنة.',1,44,['حول الشمس',['حول محورها','حول القمر']]],
+ ['وجه القمر الذي يواجه الأرض هو نفسه دائمًا.',1,'يدور القمر حول نفسه وحول الأرض في المدة نفسها، فنرى وجهًا واحدًا.',2,46],
+ ['يحدث خسوف القمر عندما يقع القمر بين الأرض والشمس.',0,'في الخسوف تقع الأرض في الوسط فيسقط ظلها على القمر. أما القمر في الوسط فيسبب كسوف الشمس.',3,48,['يقع القمر بين الأرض والشمس',['تقع الأرض بين القمر والشمس','تقع الشمس بين الأرض والقمر']]],
+ ['تتعرض أماكن مختلفة من الأرض لحدوث المد والجزر في أثناء دوران الأرض حول نفسها.',1,'مع دوران الأرض تمر الأماكن المختلفة بمناطق ارتفاع الماء ثم انخفاضه.',4,49],
+ ['تتخذ مدارات الكواكب حول الشمس شكلًا إهليلجيًا.',1,'مدارات الكواكب إهليلجية، أي بيضية قليلًا، بسبب جاذبية الشمس.',0,50],
+ ['تعد وحدة الكيلومتر أنسب الوحدات لقياس المسافات في المجموعة الشمسية.',0,'المسافات كبيرة جدًا على الكيلومتر، لذلك نستخدم الوحدة الفلكية، وهي 150 مليون كم.',0,50,['وحدة الكيلومتر',['الوحدة الفلكية','وحدة المتر']]],
+ ['المريخ هو الكوكب الثالث من المجموعة الشمسية ويطلق عليه اسم الكوكب الأزرق.',0,'الأرض هي الكوكب الثالث، وهي الكوكب الأزرق. المريخ هو الرابع، ويسمى الكوكب الأحمر.',5,51,['المريخ هو',['الأرض هي','الزهرة هي']]],
+ ['المجموعات النجمية هي تجمعات من النجوم تتخذ أشكالًا محددة في السماء.',1,'مثل الدب الأكبر والدب الأصغر وذات الكرسي.',0,59],
+ ['يعكس لون النجم درجة حرارته.',1,'النجوم الزرقاء أعلى حرارة، والصفراء متوسطة، والحمراء أقل حرارة.',8,60],
+ ['يستخدم العلماء الوحدات الفلكية لقياس المسافات بين المجرات.',0,'المسافات بين المجرات هائلة، فنستخدم السنة الضوئية: ما يقطعه الضوء في سنة كاملة.',11,64,['الوحدات الفلكية',['السنوات الضوئية','الكيلومترات']]]];
+/* مجسم صغير لكل عبارة */
+const MINI=[
+ (p,s)=>{G.sunball(V.add(p,[-.2*s,0,0]),.09*s);G.ball(V.add(p,[.13*s,0,0]),.12*s,'earth',{B:spinB(.41,now*1.4),sun:V.add(p,[-.2*s,0,0])})},
+ (p,s)=>G.ball(p,.19*s,'moon',{B:spinB(0,now*.4),dir:[.4,-.7,.5]}),
+ (p,s)=>{G.ball(p,.13*s,'earth',{B:spinB(.41,now*.4),dir:[1,-.2,.2]});G.ball(V.add(p,[-.24*s,0,0]),.055*s,'moon',{B:ID,dir:[1,0,0],col:'#d0543a'});G.arrow(V.add(p,[.36*s,0,0]),V.add(p,[.17*s,0,0]),.012*s,'#ff9e0d')},
+ (p,s)=>{const a=now*.5;G.ball(p,.13*s,'earth',{B:spinB(0,now),dir:[.4,-.7,.5]});G.blob(p,[.21*s,.145*s,.145*s],'#4fb3e8',.75,[[Math.cos(a),Math.sin(a),0],[-Math.sin(a),Math.cos(a),0],[0,0,1]]);G.ball(V.add(p,pol(.29*s,a)),.035*s,'moon',{B:ID,dir:[.4,-.7,.5]})},
+ (p,s)=>{const q=t=>V.add(p,[.27*s*Math.cos(t),.15*s*Math.sin(t),0]);G.sunball(V.add(p,[.1*s,0,0]),.055*s);for(let i=0;i<30;i++)G.ball(q(i/30*TAU),.007*s,'white',{col:'#ff5c29'});G.ball(q(now),.045*s,'neptune',{B:ID,sun:V.add(p,[.1*s,0,0])})},
+ (p,s)=>{G.tube(V.add(p,[-.27*s,0,-.05*s]),V.add(p,[.27*s,0,-.05*s]),.012*s,'#ffd24d');for(let i=0;i<7;i++){const x=(-.27+.09*i)*s;G.tube(V.add(p,[x,0,-.05*s]),V.add(p,[x,0,(i%3?.0:.03)*s]),.008*s,'#ffffff')}G.sunball(V.add(p,[-.25*s,0,.09*s]),.05*s);G.ball(V.add(p,[.25*s,0,.09*s]),.04*s,'jupiter',{B:spinB(0,now),dir:[-1,-.3,.2]})},
+ (p,s)=>G.ball(p,.19*s,'mars',{B:spinB(.4,now*.5),dir:[.4,-.7,.5]}),
+ (p,s)=>{const K=[[-.26,.1],[-.15,.07],[-.07,.09],[.02,.05],[.06,-.07],[.22,-.06],[.22,.08]].map(([x,z])=>V.add(p,[x*s,0,z*s]));for(let i=0;i<7;i++){G.ball(K[i],.02*s,'white');G.glow(K[i],.05*s,'#bcd3ff',.7);G.tube(K[i],K[i===6?3:i+1],.004*s,'#8fb6ff',{flat:1})}},
+ (p,s)=>[['#ff5a3c',-.2],['#ffd84a',0],['#6fa8ff',.2]].forEach(([c,x])=>star(V.add(p,[x*s,0,0]),.085*s,c)),
+ (p,s)=>{G.points('g0',V.add(p,[-.17*s,0,.03*s]),.17*s,basis([.3,-.7,.6]),.014*s);G.points('g1',V.add(p,[.2*s,0,-.03*s]),.13*s,ID,.013*s);G.tube(V.add(p,[-.05*s,0,.01*s]),V.add(p,[.11*s,0,-.02*s]),.005*s,'#ff5c29',{dash:5})}];
+{const r=rnd(29),o=[];for(let i=0;i<240;i++){const a=r()*TAU,q=Math.sqrt(r())*.93;o.push(q*Math.cos(a),q*Math.sin(a),(r()-.5)*.1,1,1,1)}store('swirl',o)}
+const GB=basis([0,-.62,.78],[1,0,0]);
+const GT=[{x:.8,t:'موافقة',c:'#3aa0d8'},{x:-.8,t:'غير موافقة',c:'#e08a2e'}];
+/* أماكن النجوم العشرة: كوكبة على شكل صاروخ */
+const SK=[[0,.95],[-.36,.5],[.36,.5],[-.4,0],[.4,0],[-.4,-.45],[.4,-.45],[-.68,-.82],[.68,-.82],[0,-.62]],SL=[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,9]];
+const load=k=>{try{const v=JSON.parse(keep(k)||'null');return Array.isArray(v)&&v.length===10?v:null}catch{return null}};
+const right=(v,i)=>v[i].a===SAY[i][1],SURE=['أخمّن','أظن ذلك','متأكدة'];
+const days=n=>n===0?'لا شيء':n===1?'عبارة واحدة':n===2?'عبارتين':`${n} ${n<11?'عبارات':'عبارة'}`;
+const quiz=(id,post)=>({id,post,key:post?'space-post':'space-pre',title:post?'كوكبة المعرفة':'بوابتا الرأي',size:3,orig:[0,.05,.45],pitch:.98,yaw:0,
+ meta:post?`بعد الرحلة، ${ar(12)} دقيقة.`:`قبل الرحلة، ${ar(6)} دقائق.`,
+ intro:post?'عادت العبارات العشر. مرّري كل عبارة من بوابتها، وصلّحي العبارات الخاطئة، ثم شاهدي كوكبتك قبل الرحلة وبعدها.':'أمامك بوابتان وعشر عبارات. مرّري كل عبارة من بوابة رأيك، وكل إجابة تصبح نجمًا في كوكبتك. ليست درجة، بل صورة لما تعرفينه الآن.',
+ reset(){this.v=Array(10).fill(null);this.n=0;this.st='ask';this.f=0;this.p=[0,0,.46];this.g=-1;this.rt=0;this.sel=-1;this.done=null;this.ord=post?shuffle(10):[...Array(10).keys()];hush()},
+ get i(){return this.ord[this.n]},leave(){hush()},
+ targets(){return this.st==='ask'?GT.map((g,i)=>({id:i,p:[g.x,.1,.5],r:.3})):this.st==='sky'?SK.map((_,i)=>({id:i,p:this.at(i,1),r:.09})):[]},
+ grabs(){return this.st==='ask'?[{p:this.p,r:.24,drag:(x,y)=>{this.p=[clamp(x,-1.1,1.1),clamp(y,-.7,.7),.46]},drop:()=>{const k=GT.findIndex(g=>Math.abs(this.p[0]-g.x)<.38);if(k>=0)this.choose(k);else this.p=[0,0,.46]}}]:[]},
+ scan(i){if(this.st==='ask')this.choose(i);else this.star(i)},
+ choose(k){if(this.st!=='ask')return;hush();this.g=k;this.st='fly';this.f=0;this.from=[...this.p];sheet.querySelectorAll('[data-g]').forEach(b=>b.disabled=true);navigator.vibrate?.(30)},
+ tick(dt){if(this.st==='fly'){this.f+=dt*1.7;if(this.f>=1){this.st='sure';this.sure()}}if(this.st==='sky')this.rt+=dt},
+ head(){const L=Array.from({length:10},(_,j)=>`<i class="${j<this.n?'d':j===this.n?'n':''}"></i>`).join('');return `<div class="dots" role="img" aria-label="العبارة ${this.n+1} من 10">${L}</div>`},
+ ask(){this.st='ask';this.p=[0,0,.46];this.g=-1;const s=SAY[this.i][0];sheet.innerHTML=this.head()+`<h2 class="say">${s}</h2><div class="row"><button data-g="0" class="ga">موافقة</button><button data-g="1" class="gb">غير موافقة</button></div><p class="s" style="margin:8px 0 0">اسحبي المجسم إلى بوابة، أو صوّبي الدائرة نحوها، أو اضغطي الزر.</p>${arVoice()?'<button id="say">استمعي إلى العبارة</button>':''}`;sheet.scrollTop=0;sheet.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>this.choose(+b.dataset.g));if($('say'))$('say').onclick=()=>speak(s)},
+ sure(){sheet.innerHTML=this.head()+`<h2>اخترتِ: ${GT[this.g].t}. ما مدى تأكدك؟</h2><p class="s">${SAY[this.i][0]}</p><div class="row t">${SURE.map((t,j)=>`<button data-c="${j}">${t}</button>`).join('')}</div><p class="s" style="margin:8px 0 0">كلما زاد تأكدك زاد لمعان نجمك.</p><button id="un" style="width:100%;margin-top:8px">غيّري اختياري</button>`;$('un').onclick=()=>this.ask();sheet.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{this.v[this.i]={a:this.g?0:1,c:+b.dataset.c};if(post)this.fix();else this.go()})},
+ fix(){this.st='learn';const i=this.i,[t,ok,why,,,f]=SAY[i],r=right(this.v,i);
+  if(f&&r){const o=shuffle(2),h=t.split(f[0]);sheet.innerHTML=this.head()+`<h2>أحسنتِ، في العبارة خطأ. صلّحيها:</h2><p class="say">${h[0]}<mark>${f[0]}</mark>${h[1]}</p><div class="opts">${o.map(j=>`<button data-f="${j}">${f[1][j]}</button>`).join('')}</div>`;
+   sheet.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const g=b.dataset.f==='0';this.v[i].f=g?1:0;this.told(`${h[0]}<b class="fixed">${f[1][0]}</b>${h[1]}`,g?'تم التصليح':'التصليح الصحيح',why)})}
+  else this.told(r||ok?t:`${t.split(f[0])[0]}<b class="fixed">${f[1][0]}</b>${t.split(f[0])[1]}`,r?'نجم ذهبي جديد':ok?'العبارة صحيحة':'العبارة غير صحيحة، وهذا تصحيحها',why)},
+ told(t,h,why){const r=right(this.v,this.i);sheet.innerHTML=this.head()+`<span class="tag" style="background:${r?'#1d6b4f':'#8a5a00'}">${h}</span><p class="say">${t}</p><p>${why}</p><button class="go" id="gn" style="width:100%">${this.n===9?'شاهدي كوكبتك':'العبارة التالية'}</button>`;$('gn').onclick=()=>this.go()},
+ go(){this.n++;if(this.n<10)return this.ask();if(post||!load(this.key))keep(this.key,JSON.stringify(this.v));this.sky()},
+ at(i,up){const z=this.st==='sky'?(up?(post&&this.B?.84:.6):.14):1.12,k=this.st==='sky'?.88:.34;return this.st==='sky'?[SK[i][0]*k,SK[i][1]*k,z]:[SK[i][0]*k,SK[i][1]*.22+.75,z+SK[i][1]*.2]},
+ sky(){this.st='sky';this.rt=0;this.sel=-1;win(null);if(this.done)this.v=this.done;this.B=post?load('space-pre'):null;const v=this.v,B=this.B,n=x=>x.filter((_,i)=>right(x,i)).length;
+  if(!post){const s=v.filter(x=>x.c===2).length;sheet.innerHTML=`<h2>هذه كوكبتك قبل الرحلة.</h2><p>النجوم اللامعة إجابات تأكدتِ منها (${s})، والخافتة إجابات خمّنتِها. أي نجومك سيبقى مكانه؟ سنعرف في نهاية الرحلة.</p><div class="box" id="st" role="status">صوّبي الدائرة نحو نجم، أو المسيه، لتري عبارته.</div><div class="row"><button class="go" id="nx">إلى النشاط الأول</button><button id="hb">كل الأنشطة</button></div>`;$('nx').onclick=()=>flow.open(ACTS[0]);$('hb').onclick=hub;return}
+  const b=B?n(B):0,a=n(v),up=B?SAY.map((_,i)=>i).filter(i=>!right(B,i)&&right(v,i)):[],myth=up.filter(i=>B[i].c===2),left=SAY.map((_,i)=>i).filter(i=>!right(v,i)),fx=v.filter(x=>x.f).length,acts=left.map(i=>SAY[i][3]).filter(Boolean),pages=[...new Set(left.filter(i=>!SAY[i][3]).map(i=>SAY[i][4]))];
+  const bar=(t,x,c)=>`<div class="bar"><span>${t}</span><i><u style="width:${x*10}%;background:${c}"></u></i><b>${x} من 10</b></div>`;
+  sheet.innerHTML=`<h2>${B?a>b?`ارتفعت كوكبتك من ${b} إلى ${a}.`:a===b?'كوكبتك ثابتة. المسي نجومها لتعرفي أين تتقدمين.':'بعض النجوم خفتت. المسيها لتعرفي السبب.':'هذه كوكبتك بعد الرحلة.'}</h2>${B?bar('قبل',b,'#7d8b95'):''}${bar('بعد',a,'#e0a21a')}
+   <div class="box" id="st" role="status">الذهبي إجابة صحيحة، والرمادي يحتاج إلى مراجعة. صوّبي الدائرة نحو نجم، أو المسيه.</div>
+   ${B?up.length?`<p>غيّرتِ رأيك إلى الصواب في ${days(up.length)}.${myth.length?` وكنتِ متأكدة من ${days(myth.length)} منها قبل الرحلة، وتغيير رأي كنتِ واثقة منه من أصعب أنواع التعلم.`:''}</p>`:'':'<p class="s">لا توجد نتيجة «قبل الرحلة» على هذا الجهاز، لذلك تظهر نتيجة واحدة.</p>'}${fx?`<p>صلّحتِ ${days(fx)} من 5 عبارات خاطئة.</p>`:''}
+   ${acts.length?`<p><b>راجعي هذه الأنشطة:</b></p><div class="row t" style="margin-bottom:10px">${acts.map(n=>`<button data-v="${n}">نشاط ${n}</button>`).join('')}</div>`:''}${pages.length?`<p><b>راجعي في الكتاب:</b> ص ${pages.join('، ص ')}</p>`:''}
+   <label class="s" for="cd">رمز الطالبة (اختياري، بلا اسم)</label><input id="cd" maxlength="12" autocomplete="off"><div class="row"><button class="go" id="cp">انسخي النتيجة للمعلمة</button><button id="hb">كل الأنشطة</button></div><p class="s" id="cs" role="status"></p>`;
+  sheet.scrollTop=0;sheet.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>flow.open(ACTS[x.dataset.v-1]));$('hb').onclick=hub;
+  $('cp').onclick=async()=>{const L=x=>x.map((q,i)=>`${i+1}${right(x,i)?'✓':'✗'}${q.c+1}`).join(' '),t=`رحلة استكشاف الفضاء\nالرمز: ${$('cd').value.trim()||'-'}\nقبل: ${B?b:'-'} من 10\nبعد: ${a} من 10\nتفاصيل قبل: ${B?L(B):'-'}\nتفاصيل بعد: ${L(v)}\n(رقم العبارة، ثم صح أو خطأ، ثم التأكد من 1 إلى 3)`;
+   try{await navigator.clipboard.writeText(t);set('cs','تم النسخ. الصقيها في رسالة إلى معلمتك.')}catch{const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.setAttribute('aria-label','النتيجة');$('cs').replaceChildren('حددي النص وانسخيه:',x);x.select()}}},
+ star(i){this.sel=i;const e=$('st');if(!e)return;const s=SAY[i],l=x=>`${x[i].a?'موافقة':'غير موافقة'} (${SURE[x[i].c]})`;e.innerHTML=`<b>العبارة ${i+1}:</b> ${s[0]}<br><span class="s">${post?(this.B?`قبل: ${l(this.B)}${right(this.B,i)?' ✓':' ✗'}<br>`:'')+`بعد: ${l(this.v)}${right(this.v,i)?' ✓':' ✗'}<br>${s[2]}`:`رأيك الآن: ${l(this.v)}`}</span>`},
+ draw(){const sky=this.st==='sky',v=this.v,B=this.B;
+  const dot=(p,c,k,lit)=>{G.ball(p,.022+.012*k,'white',{col:c});if(lit)G.glow(p,.07+.045*k,c,.55+.15*k)};
+  if(!sky){GT.forEach((g,k)=>{const p=[g.x,.1,.5],on=this.g===k?1.12:1;G.shadow(g.x,.05,.34);G.ring(p,.31*on,.055,g.c,{B:GB});G.ring(p,.35*on,.012,'#ffffff',{B:GB,dash:16});const a=now*(k?-1:1)*1.3,c=Math.cos(a),s=Math.sin(a);G.points('swirl',p,.28*on,[V.add(V.mul(GB[0],c),V.mul(GB[1],s)),V.sub(V.mul(GB[1],c),V.mul(GB[0],s)),GB[2]],.03,.5);G.disc(p,.28*on,g.c,.35,GB);G.label('g'+k,V.add(p,[0,-.05,-.34]),g.t)});
+   if(this.st==='ask'||this.st==='fly'){let p=this.p,s=1;if(this.st==='fly'){const f=clamp(this.f,0,1);p=V.mix(this.from,[GT[this.g].x,.1,.5],f*f*(3-2*f));p[2]+=.25*Math.sin(f*Math.PI);s=1-f*.9}else p=V.add(p,[0,0,.03*Math.sin(now*2)]);G.shadow(p[0],p[1],.26*s);if(this.i!==undefined)MINI[this.i](p,s*1.15)}}
+  const L=(q,c,al)=>SL.forEach(([a,b])=>{if(q[a]&&q[b])G.tube(q[a],q[b],.0045,c,{a:al,flat:1})});
+  if(!sky){const q=SK.map((_,i)=>v[i]?this.at(i,1):null);L(q,'#9fc4e6',.6);q.forEach((p,i)=>p&&dot(p,post?(right(v,i)?'#ffc93d':'#8b969e'):'#9fd0ff',v[i].c,1));return}
+  G.shadow(0,0,1);const show=i=>calm||this.rt>.25+i*.16,U=SK.map((_,i)=>show(i)?this.at(i,1):null);L(U,post?'#ffc93d':'#9fc4e6',.65);
+  U.forEach((p,i)=>{if(!p)return;const r=right(v,i),z=V.add(p,[0,0,.015*Math.sin(now*2+i)]);dot(z,post?(r?'#ffc93d':'#8b969e'):'#9fd0ff',v[i].c,!post||r);if(this.sel===i)G.ring(z,.1,.016,'#ff5c29',{B:GB});G.label('n'+i,V.add(z,[0,0,.05]),String(i+1),this.sel===i?'hot':'')});
+  if(B){const D=SK.map((_,i)=>this.at(i,0));L(D,'#7fa6c4',.5);D.forEach((p,i)=>{const r=right(B,i);dot(p,r?'#ffc93d':'#8b969e',B[i].c,r);if(U[i]&&!r&&right(v,i))G.arrow(V.add(p,[0,0,.05]),V.add(U[i],[0,0,-.09]),.007,'#57d39b')});G.label('bf',[-.95,-.5,.14],'قبل');G.label('af',[-.95,-.5,.84],'بعد')}},
+ steps:[{k:'explore',q:'',goals:[],init(){const Q=byId(id),old=load(Q.key);if(old){Q.st='old';Q.done=old;sheet.innerHTML=`<h2>${post?'أكملتِ هذه المرحلة على هذا الجهاز.':'سجّلتِ كوكبتك قبل الرحلة على هذا الجهاز.'}</h2><p class="s">${post?'يمكنك مشاهدة كوكبتك، أو إعادة العبارات.':'نحتفظ بإجاباتك الأولى حتى تكون المقارنة صادقة. طالبة أخرى؟ ابدئي من «طالبة جديدة» في صفحة الأنشطة.'}</p><div class="row"><button class="go" id="se">شاهدي الكوكبة</button>${post?'<button id="re">أعيدي العبارات</button>':'<button id="re">كل الأنشطة</button>'}</div>`;$('se').onclick=()=>Q.sky();$('re').onclick=()=>{if(post){Q.reset();Q.ask()}else hub()}}else Q.ask()}}]});
+const PRE=quiz(13,false),POST=quiz(14,true);
+const byId=n=>n===0?A0:n===13?PRE:n===14?POST:ACTS[n-1];

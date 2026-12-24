@@ -72,13 +72,18 @@ textarea{width:100%;min-height:74px;border:2px solid var(--ink);border-radius:12
 .tb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:112px;margin-bottom:6px}.tb>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12.5px;line-height:1.5}.tb i{width:70%;height:3px;background:#2a84bd;border-radius:5px 5px 0 0;transition:height .4s}
 .fuel{--f:0%;width:100%;min-height:60px;font-size:19px;margin-bottom:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff;background:linear-gradient(to left,#1d6b4f var(--f),#d8431f 0)!important}.fuel:disabled{opacity:1}
 figure{float:right;width:128px;margin:0 0 4px 12px;text-align:center}figure img{display:block;width:128px;height:auto;border-radius:12px}figcaption{font-size:12px;line-height:1.4;margin-top:3px;color:var(--soft)}#st{display:flow-root}
+.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{flex:1;height:7px;border-radius:9px;background:#d3ccbb}.dots .d{background:#3a7ea6}.dots .n{background:var(--hot)}
+#sheet .say{font-size:19px;font-weight:600;line-height:1.65;margin:0 0 12px}.say mark{background:#f6c9b8;color:inherit;border-radius:6px;padding:0 5px;text-decoration:line-through}.say .fixed{background:#c6e6d3;border-radius:6px;padding:0 5px}
+.ga{background:#1f7fb5!important;border-color:#1f7fb5!important;color:#fff!important;font-size:18px}.gb{background:#a85c0c!important;border-color:#a85c0c!important;color:#fff!important;font-size:18px}#say{margin-top:8px}
+.bar{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}.bar i{height:16px;background:#ddd6c5;border-radius:9px;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px}
+#cd{display:block;width:100%;height:44px;font:inherit;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0 12px;margin:2px 0 8px}
 #card{position:fixed;inset:0;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
 #card svg{width:min(92vw,66vh);height:auto}#card p{margin:0;max-width:52ch}
 </style>
 <section id="sheet" aria-live="polite"><h1>رحلة استكشاف الفضاء</h1><p>اثنا عشر نشاطًا تقفين فيها أمام الفضاء، وتفكرين مثل العالمات.</p></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="engine.js?v=5"></script>
-<script src="activities.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="engine.js?v=6"></script>
+<script src="activities.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

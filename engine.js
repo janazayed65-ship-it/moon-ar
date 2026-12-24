@@ -214,7 +214,7 @@ cv.onpointermove=e=>{if(!fingers.has(e.pointerId))return;const r=cv.getBoundingC
  if(grab.z){const[a,b]=[...fingers.values()];if(b&&!anchored)zoom=clamp(grab.zoom*Math.hypot(a[0]-b[0],a[1]-b[1])/grab.z,.6,3);return}
  if(grab.h){const q=onPlane(x,y,grab.h.p[2]);if(q)grab.h.drag(q[0]+0,q[1]);return}
  if(grab.view){yaw+=(x-grab.x)*.008;pitch=clamp(pitch-(y-grab.y)*.006,.12,1.42)}grab.x=x;grab.y=y};
-cv.onpointerup=cv.onpointercancel=e=>{const g=grab;fingers.delete(e.pointerId);grab=null;if(!g||g.h||g.z||!pose||e.type!=='pointerup')return;if(Math.hypot(g.x-g.x0,g.y-g.y0)>8)return;
+cv.onpointerup=cv.onpointercancel=e=>{const g=grab;fingers.delete(e.pointerId);grab=null;if(g?.h){g.h.drop?.();return}if(!g||g.h||g.z||!pose||e.type!=='pointerup')return;if(Math.hypot(g.x-g.x0,g.y-g.y0)>8)return;
  let b=null,bd=1e9;for(const t of targets()){const q=proj(t.p),d=Math.hypot(q[0]-g.x,q[1]-g.y);if(d<Math.max(40,pxR(t.p,t.r)*1.3)&&d<bd){bd=d;b=t}}
  if(b)act.scan(b.id);else if(stepNow?.k==='explore'&&act.tap){const q=onPlane(g.x,g.y,act.ground||0);if(q)act.tap(q[0],q[1])}};
 const center=()=>onPlane(view.w/2,view.h*.45,act.ground||0);
