@@ -131,6 +131,7 @@ const PAINT={
  jupiter(c){PAINT.bands(c,['#e3c3a0','#b77a52','#efdcc2','#a8683f','#d9a679'],7);c.fillStyle='#c0452b';c.beginPath();c.ellipse(420,330,60,28,0,0,7);c.fill()},
  saturn(c){PAINT.bands(c,['#ead6a4','#d9bf85','#f2e4bd'],5)},
  neptune(c){PAINT.bands(c,['#3b6fd8','#2f5fc4','#5587e6'],9)},
+ uranus(c){PAINT.bands(c,['#a9e3e6','#9adadf','#b9ecec'],12)},
  pluto(c){c.fillStyle='#bfa88c';c.fillRect(0,0,1024,512);PAINT.blobs(c,['#8d6f55','#d9c7ad','#75543d'],24,30,60,13);c.fillStyle='#f1e8da';c.beginPath();c.ellipse(470,270,95,62,.3,0,7);c.ellipse(570,262,80,56,-.3,0,7);c.fill()},
  white(c){c.fillStyle='#fff';c.fillRect(0,0,1024,512);PAINT.blobs(c,['#e9e9e9','#f6f6f6','#dcdcdc'],60,20,50,21)}};
 const tex=n=>{if(TX[n])return TX[n];const c=document.createElement('canvas');c.width=1024;c.height=512;PAINT[n](c.getContext('2d'));const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);return TX[n]=t};
