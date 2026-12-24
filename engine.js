@@ -201,7 +201,17 @@ function roomPose(){let r,u,f;const a=look[0],e=look[1];
 function guide(){const el=$('dir'),k=room&&stepNow?.k==='explore'&&act.seek?.();if(!k||!pose){el.hidden=true;return}
  const q=proj(k.p),W=view.w,H=view.h;if(q[2]>0&&q[0]>40&&q[0]<W-40&&q[1]>70&&q[1]<H-40){el.hidden=true;return}
  const R=pose.R,c=[0,1,2].map(i=>R[0][i]*k.p[0]+R[1][i]*k.p[1]+R[2][i]*k.p[2]),h=Math.atan2(c[0],c[2]),v=Math.atan2(-c[1],Math.hypot(c[0],c[2])),d=Math.abs(h)>.3||Math.abs(h)>Math.abs(v)?(h>0?'r':'l'):v>0?'u':'d';
- el.hidden=false;el.className=d;const t={r:'→',l:'←',u:'↑',d:'↓'}[d];if(el.firstChild.textContent!==t)el.firstChild.textContent=t;if(el.lastChild.textContent!==k.n)el.lastChild.textContent=k.n}
+ el.hidden=false;el.className=d;const t={r:'→',l:'←',u:'↑',d:'↓'}[d];if(el.firstChild.textContent!==t)el.firstChild.textContent=t;const m={r:'لفّي يمينًا',l:'لفّي يسارًا',u:'ارفعي الجوال',d:'أنزلي الجوال'}[d]+' إلى '+k.n;if(el.lastChild.textContent!==m)el.lastChild.textContent=m}
+const heading=()=>Math.atan2(pose.R[0][2],pose.R[1][2]);
+const inView=p=>{if(!pose)return false;const q=proj(p);return q[2]>0&&q[0]>view.w*.1&&q[0]<view.w*.9&&q[1]>50&&q[1]<view.h-20};
+/* turn the view to the thing we are looking for, for someone who cannot turn around */
+function bring(){const k=act.seek?.();if(!k||!pose)return;let d=Math.atan2(k.p[0],k.p[1])-heading();d-=Math.round(d/TAU)*TAU;look[0]+=d;if(!oriT)look[1]=Math.atan2(k.p[2],Math.hypot(k.p[0],k.p[1]))}
+/* small map from above: the student in the middle, with the direction the phone faces */
+function radar(){const c=$('rad'),m=room&&stepNow?.k==='explore'&&act.radar?.();c.hidden=!m;if(!m||!pose)return;const x=c.getContext('2d'),S=c.width,k=S/2/m.r,X=p=>S/2+p[0]*k,Y=p=>S/2-(p[1]-m.y)*k,h=heading();x.clearRect(0,0,S,S);
+ x.strokeStyle='#ffffff55';x.lineWidth=2;for(const o of m.orbits){x.beginPath();x.arc(X(o),Y(o),o[2]*k,0,7);x.stroke()}
+ x.fillStyle='#57d39b66';x.beginPath();x.moveTo(X([0,0]),Y([0,0]));x.arc(X([0,0]),Y([0,0]),S*.3,h-Math.PI/2-.35,h-Math.PI/2+.35);x.fill();
+ for(const[p,col,r,half]of m.items){x.fillStyle=col;x.beginPath();x.arc(X(p),Y(p),r,0,7);x.fill();if(half){x.fillStyle='#4a5254';x.beginPath();x.arc(X(p),Y(p),r,0,Math.PI);x.fill()}}
+ x.fillStyle='#57d39b';x.beginPath();x.arc(X([0,0]),Y([0,0]),7,0,7);x.fill();x.fillStyle='#fff';x.font='600 19px sans-serif';x.textAlign='center';x.fillText('أنتِ',X([0,0]),Y([0,0])+27)}
 let scanId=null,scanT=0,lastT=0,lastD=0;
 function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.06,(ms-lastT)/1000);lastT=ms;now+=calm?0:dt;
  const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);view={w:W,h:H,k:1};if(!W||!H)return;
@@ -212,7 +222,7 @@ function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.06,(ms-lastT)
   $('toast').hidden=looking||anchored;
   if(looking&&ms-lookT>9000&&$('skip'))$('skip').hidden=false}
  else pose=floatPose();
- vid.style.opacity=room&&act?.dim?.()||1;act?.tick?.(dt);draw(W,H,dp);scan(dt);guide()}
+ vid.style.opacity=room&&act?.dim?.()||1;act?.tick?.(dt);draw(W,H,dp);scan(dt);guide();radar()}
 function draw(W,H,dp){if(!gl)return;if(cv.width!==(W*dp|0)||cv.height!==(H*dp|0)){cv.width=W*dp|0;cv.height=H*dp|0}
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);labUse=new Set();later=[];
  if(pose&&act){const{R,t}=pose,sx=2*cam.f*cam.s/W,sy=2*cam.f*cam.s/H,ox=2*(cam.cx*cam.s+cam.ox)/W-1,oy=1-2*(cam.cy*cam.s+cam.oy)/H,n=.05,fr=90,A=(fr+n)/(fr-n),B=-2*fr*n/(fr-n);
