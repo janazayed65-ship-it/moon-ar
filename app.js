@@ -8,12 +8,13 @@ const digits=n=>{if(n.nodeType===3){if(/\d/.test(n.data)&&n.parentNode?.nodeName
 new MutationObserver(m=>m.forEach(r=>r.type==='characterData'?digits(r.target):r.addedNodes.forEach(digits))).observe(document.body,{childList:true,subtree:true,characterData:true});
 let done=[];try{done=JSON.parse(localStorage.getItem('space-done')||'[]')}catch{}
 var stepNow=null;
+const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}};
 const win=(t,x,paint)=>{$('win').hidden=t===null;if(t===null)return;$('wt').textContent=t;$('wx').textContent=x||'';$('wc').hidden=!paint;if(paint){const c=$('wc').getContext('2d');c.clearRect(0,0,184,184);paint(c,184)}};
 const flow={
  A:null,i:-1,tries:0,ans:{},text:'',hint:'',
  open(a){this.A=a;act=a;a.reset();this.i=-1;this.tries=0;this.ans={};this.text='';this.hint='';stepNow=null;orig=a.orig||[0,0,0];size=a.size||3.3;yaw=a.yaw??-.3;pitch=a.pitch??.85;zoom=1;turn0=null;win(null);
-  $('ttl').textContent=ar(a.id)+'. '+a.title;$('exit').hidden=false;if(location.hash!=='#a'+a.id)history.replaceState(null,'','#a'+a.id);
-  sheet.innerHTML=`<h1>${a.title}</h1><p class="s">المهارة: ${a.skill}. ${a.who}، ${ar(a.min)} ${a.min<11?'دقائق':'دقيقة'}.</p><p>${a.intro}</p>${a.warn?`<div class="box">${a.warn}</div>`:''}<p id="note" class="s" role="status" hidden></p><div class="row"><button class="go" id="bCam">ابدئي بالكاميرا</button><button id="b3d">ابدئي بلا كاميرا</button></div>`;
+  $('ttl').textContent=(a.id?ar(a.id)+'. ':'')+a.title;$('exit').hidden=false;if(location.hash!=='#a'+a.id)history.replaceState(null,'','#a'+a.id);
+  sheet.innerHTML=`<h1>${a.title}</h1><p class="s">${a.meta||`المهارة: ${a.skill}. ${a.who}، ${ar(a.min)} ${a.min<11?'دقائق':'دقيقة'}.`}</p><p>${a.intro}</p>${a.warn?`<div class="box">${a.warn}</div>`:''}<p id="note" class="s" role="status" hidden></p><div class="row"><button class="go" id="bCam">ابدئي بالكاميرا</button><button id="b3d">ابدئي بلا كاميرا</button></div>`;
   $('bCam').onclick=async e=>{if(await openCam(e.currentTarget,t=>{$('note').textContent=t;$('note').hidden=false})){if(anchored){this.next();return}looking=true;lookT=performance.now();$('aim').hidden=false;
    sheet.innerHTML='<h2>وجّهي الكاميرا إلى المربع الأسود في البطاقة.</h2><p class="s">اجعليه كاملًا داخل الإطار، في مكان مضيء.</p><div class="row"><button id="skip" hidden>تابعي بلا بطاقة</button></div>';
    $('skip').onclick=()=>{looking=false;$('aim').hidden=true;this.next()}}};
@@ -29,25 +30,27 @@ const flow={
   this.got=s.goals.map(()=>false);$('ok').onclick=()=>{win(null);this.A.leave?.();this.next()};s.init?.()},
  goal(i){if(stepNow?.k!=='explore'||this.got[i])return;this.got[i]=true;sheet.querySelectorAll('.goals li')[i].classList.add('d');if(this.got.every(Boolean))$('ok').disabled=false},
  why(s,h){sheet.innerHTML=h+`<h2>${s.q}</h2><div class="opts">${shuffle(s.opts.length).map(i=>`<button data-i="${i}">${s.opts[i][0]}</button>`).join('')}</div>`;sheet.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{this.ans.why=+b.dataset.i;this.next()})},
- write(s,h){sheet.innerHTML=h+`<h2>${s.q}</h2><textarea id="tx" aria-label="إجابتك" placeholder="${s.ph||'اكتبي جملة أو جملتين'}"></textarea><div class="row"><button class="go" id="ok">تابعي</button></div>`;$('tx').value=this.text;$('ok').onclick=()=>{this.text=$('tx').value.trim();this.next()}},
+ write(s,h){sheet.innerHTML=h+`<h2>${s.q}</h2><textarea id="tx" aria-label="إجابتك" placeholder="${s.ph||'اكتبي جملة أو جملتين'}"></textarea><div class="row"><button class="go" id="ok">تابعي</button></div>`;$('tx').value=s.key?keep(s.key):this.text;$('ok').onclick=()=>{const v=$('tx').value.trim();if(s.key)keep(s.key,v);else this.text=v;this.next()}},
+ end(){const q=keep('space-q');if(!done.includes(0)){done.push(0);keep('space-done',JSON.stringify(done))}
+  sheet.innerHTML=`<h2>أنتِ الآن في الفضاء، يا قائدة المهمة.</h2><p>من هنا تبدأ رحلتك: من الأرض إلى القمر والكواكب والنجوم والمجرات.</p>${q?`<div class="box"><b>سؤالك العلمي</b><br>${esc(q)}<br><span class="s">سيعود إليك في نهاية الرحلة.</span></div>`:''}<div class="row"><button class="go" id="nx">إلى النشاط الأول</button><button id="ag">إقلاع مرة أخرى</button></div>`;$('nx').onclick=()=>this.open(ACTS[0]);$('ag').onclick=()=>{this.i=2;this.show()}},
  result(){stepNow={k:'result'};this.tries++;const A=this.A,st=A.steps,fin=st.filter(s=>s.ok!==undefined),w=st.find(s=>s.k==='why');
   const claim=fin.every(s=>JSON.stringify(this.ans[s.id])===JSON.stringify(s.ok)),why=!w||this.ans.why===0,full=claim&&why,last=full||this.tries>1;
   const pre=st.find(s=>s.pre),post=pre&&st.find(s=>s.id===pre.pre),moved=pre&&full&&JSON.stringify(this.ans[pre.id])!==JSON.stringify(this.ans[post.id]);
   const T=full?['إجابة مكتملة','#1d6b4f',A.fb[0]+(moved?' وغيّرتِ رأيك عندما ظهر الدليل، وهذا تفكير علمي.':'')]:claim?['إجابة جزئية','#8a5a00','الإجابة صحيحة، والدليل يحتاج مراجعة. '+(w.opts[this.ans.why][1]||'')]:why&&w?['إجابة جزئية','#8a5a00','الدليل الذي اخترته صحيح، لكن إجابتك لا تتفق معه. '+(A.near?.(this.ans)||A.fb[1])]:['تحتاجين إلى محاولة أخرى','#a8330f',(A.near?.(this.ans)||'')+' '+(w?w.opts[this.ans.why][1]||'':'')];
   const mine=this.text&&last?`<div class="box"><b>ما كتبتِه</b><br>${esc(this.text)}<br><span class="s">قارنيه بالإجابة المتوقعة: هل ذكرتِ السبب والدليل؟</span></div>`:'';
-  const i=ACTS.indexOf(A),nx=ACTS[i+1];
-  sheet.innerHTML=`<span class="tag" style="background:${T[1]}">${T[0]}</span><p>${T[2]}</p>`+(last?`${mine}<div class="box"><b>الإجابة المتوقعة</b><br>${A.model}</div>${full&&A.more?`<div class="box"><b>فكري أكثر</b><br>${A.more}</div>`:''}<div class="row"><button class="go" id="nx">${nx?'النشاط التالي':'كل الأنشطة'}</button><button id="ex">عودي إلى المشهد</button></div>`:`<div class="row"><button class="go" id="rt">حاولي مرة ثانية</button></div>`);
+  const i=ACTS.indexOf(A),nx=ACTS[i+1],q=!nx&&keep('space-q');
+  sheet.innerHTML=`<span class="tag" style="background:${T[1]}">${T[0]}</span><p>${T[2]}</p>`+(last?`${mine}<div class="box"><b>الإجابة المتوقعة</b><br>${A.model}</div>${full&&A.more?`<div class="box"><b>فكري أكثر</b><br>${A.more}</div>`:''}${q?`<div class="box"><b>سؤالك يوم الإقلاع</b><br>${esc(q)}<br><span class="s">ما الذي تعرفينه عنه الآن بعد هذه الرحلة؟</span></div>`:''}<div class="row"><button class="go" id="nx">${nx?'النشاط التالي':'كل الأنشطة'}</button><button id="ex">عودي إلى المشهد</button></div>`:`<div class="row"><button class="go" id="rt">حاولي مرة ثانية</button></div>`);
   sheet.scrollTop=0;
   if(last){if(!done.includes(A.id)){done.push(A.id);try{localStorage.setItem('space-done',JSON.stringify(done))}catch{}}
    $('nx').onclick=()=>nx?this.open(nx):hub();$('ex').onclick=()=>{this.i=st.findIndex(s=>s.k==='explore');this.show()}}
   else $('rt').onclick=()=>{this.hint=A.hint;this.i=st.findIndex(s=>s.k==='explore');this.show()}}
 };
-function hub(){stopCam();mode='hub';act=HUB;stepNow=null;orig=[0,0,0];size=3.7;yaw=-.3;pitch=.75;zoom=1;win(null);$('exit').hidden=true;$('ttl').textContent='رحلة استكشاف الفضاء';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+function hub(){hush();stopCam();mode='hub';act=HUB;stepNow=null;orig=[0,0,0];size=3.7;yaw=-.3;pitch=.75;zoom=1;win(null);$('exit').hidden=true;$('ttl').textContent='رحلة استكشاف الفضاء';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  const li=a=>`<button data-a="${a.id}" class="${done.includes(a.id)?'done':''}"><i>${ar(a.id)}</i><span>${a.title}<small>${a.line}</small></span><em>${a.skill}</em></button>`;
- sheet.innerHTML=`<h1>اختاري مهمتك</h1><p>بطاقة واحدة تشغّل كل الأنشطة. ${done.length?`أنجزتِ ${ar(done.length)} من ${ar(12)}.`:''}</p><div class="row"><button id="bCard">اعرضي بطاقة المسح</button></div><h3>الدرس الأول: الأرض والنظام الشمسي</h3><div class="list">${ACTS.slice(0,6).map(li).join('')}</div><h3>الدرس الثاني: الفضاء والنجوم والمجرات</h3><div class="list">${ACTS.slice(6,11).map(li).join('')}</div><h3>مشروع الختام</h3><div class="list">${ACTS.slice(11).map(li).join('')}</div>`;sheet.scrollTop=0;
- $('bCard').onclick=()=>{$('card').hidden=false;$('cClose').focus()};sheet.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>flow.open(ACTS[b.dataset.a-1]))}
+ sheet.innerHTML=`<h1>اختاري مهمتك</h1><p>بطاقة واحدة تشغّل كل الأنشطة. ${done.filter(Boolean).length?`أنجزتِ ${ar(done.filter(Boolean).length)} من ${ar(12)}.`:''}</p><div class="row"><button class="go" id="b0">${done.includes(0)?'منصة الإطلاق':'ابدئي من منصة الإطلاق'}</button><button id="bCard">اعرضي بطاقة المسح</button></div><h3>الدرس الأول: الأرض والنظام الشمسي</h3><div class="list">${ACTS.slice(0,6).map(li).join('')}</div><h3>الدرس الثاني: الفضاء والنجوم والمجرات</h3><div class="list">${ACTS.slice(6,11).map(li).join('')}</div><h3>مشروع الختام</h3><div class="list">${ACTS.slice(11).map(li).join('')}</div>`;sheet.scrollTop=0;
+ $('b0').onclick=()=>flow.open(A0);$('bCard').onclick=()=>{$('card').hidden=false;$('cClose').focus()};sheet.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>flow.open(ACTS[b.dataset.a-1]))}
 $('cClose').onclick=()=>{$('card').hidden=true};$('exit').onclick=hub;
-const route=()=>{const m=/^#a(\d+)$/.exec(location.hash);const a=m&&ACTS[m[1]-1];a?flow.A!==a||act!==a?flow.open(a):0:hub()};
+const route=()=>{const m=/^#a(\d+)$/.exec(location.hash);const a=m&&byId(+m[1]);a?flow.A!==a||act!==a?flow.open(a):0:hub()};
 addEventListener('hashchange',route);
 const so=new ResizeObserver(()=>$('stage').style.setProperty('--sh',Math.max(0,sheet.offsetHeight-22)+'px'));so.observe(sheet);
 route();if(!gl){const p=document.createElement('p');p.textContent='هذا المتصفح لا يدعم الرسم ثلاثي الأبعاد.';sheet.prepend(p)}

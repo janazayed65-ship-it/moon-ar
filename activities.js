@@ -259,3 +259,50 @@ const A12={id:12,title:'المستعمرة الفضائية',skill:'إصدار �
  model:'المريخ هو الأنسب غالبًا: سطحه صلب، وعند قطبيه جليد، وله فصول. ويلزم توفير الهواء والدفء والحماية. يقبل اختيار الزهرة أو عطارد إذا عالج الفريق المخاطر بأدلة، ولا يصلح المشتري لأنه بلا سطح صلب. والمعلمة هي من تقيّم الدفاع.',more:'سُمح لكن بخمس وحدات فقط. ما الوحدة التي استغنيتن عنها؟ وهل تدافعن عن هذا القرار الآن؟'};
 
 const ACTS=[A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12];
+
+/* ---------- مشهد الافتتاح: منصة الإطلاق ---------- */
+{const r=rnd(63),g=()=>r()+r()+r()-1.5,o=[],q=[];for(let i=0;i<420;i++){const a=r()*TAU,d=Math.sqrt(r());o.push(d*Math.cos(a),d*Math.sin(a),r()*.35,...hex(['#ffffff','#e4e2dc','#cfcac0'][i%3]))}store('smoke',o);
+ for(let i=0;i<260;i++){const v=V.norm([g(),g(),g()]);q.push(...V.mul(v,.9+r()*.4),...hex(['#ffffff','#cfe2ff','#ffeec2'][i%3]))}store('sky',q)}
+let audio=null;
+const rumble=()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.();const n=audio.sampleRate*6,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.06;d[i]=l}const s=audio.createBufferSource(),g=audio.createGain(),t=audio.currentTime;s.buffer=b;g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(.9,t+.6);g.gain.linearRampToValueAtTime(.001,t+5.6);s.connect(g).connect(audio.destination);s.start();navigator.vibrate?.([120,60,300])}catch{}};
+const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch{}};
+const HERO=[['الأمير سلطان بن سلمان','17 يونيو 1985','أول رائد فضاء عربي ومسلم. انطلق على متن المكوك ديسكفري ضمن طاقم من 7 رواد، وشارك في مهمة إطلاق القمر الصناعي عربسات. استمرت رحلته 7 أيام تقريبًا.','قمر عربسات'],
+ ['ريانة برناوي','21 مايو 2023','أول رائدة فضاء سعودية، وباحثة في السرطان والخلايا الجذعية. سافرت إلى محطة الفضاء الدولية، وشاركت هناك في تجارب علمية في الجاذبية الصغرى.','خلية المختبر'],
+ ['علي القرني','21 مايو 2023','طيار مقاتل في القوات الجوية السعودية. سافر مع ريانة في المهمة نفسها، وتحدث من المحطة مع طلاب في المملكة، وشارك في تجربة الطائرات الورقية في الفضاء.','طائرة ورقية']];
+const A0={id:0,title:'منصة الإطلاق',meta:`تمهيد الفصل، ${ar(8)} دقائق.`,size:2.7,orig:[0,0,.42],pitch:1.02,yaw:-.25,line:'قصص رواد الفضاء السعوديين، ثم الإقلاع',
+ intro:'سبقكِ رواد سعوديون إلى الفضاء، واليوم أنتِ قائدة المهمة. التقطي قصصهم، واكتبي سؤالك العلمي، ثم أطلقي الصاروخ.',
+ reset(){this.seen={};this.on=-1;this.fuel=0;this.hold=0;this.cd=0;this.t=-1;this.sp=0;hush()},
+ P:[[-.86,-.12,.72],[.86,-.2,.66],[.5,.62,1.02]],
+ targets(){return stepNow?.lift?[]:this.P.map((p,i)=>({id:i,p,r:.17}))},
+ scan(i){this.seen[i]=1;this.on=i;hush();const h=HERO[i],e=$('st');if(e){e.innerHTML=`<b>${h[0]}</b><br><span class="s">${h[1]}</span><br>${h[2]}`;const b=$('say');b.hidden=!arVoice();b.onclick=()=>{hush();const u=new SpeechSynthesisUtterance(h[0]+'. '+h[2]);u.lang='ar-SA';u.voice=arVoice();u.rate=.92;speechSynthesis.speak(u)}}flow.goal(i)},
+ leave(){hush()},
+ launch(){if(this.cd||this.t>=0)return;this.cd=3.6;$('fu').disabled=true},
+ tick(dt){if(!stepNow?.lift&&stepNow?.k!=='end')return;
+  if(this.hold&&!this.cd&&this.t<0){this.fuel=Math.min(1,this.fuel+dt/2);if(this.fuel>=1){this.hold=0;flow.goal(0);this.launch()}}
+  if(this.cd>0){this.cd-=dt;const n=Math.ceil(this.cd-.6);set('fu',n>0?ar(n):'انطلاق!');if(this.cd<=0){this.cd=0;this.t=0;rumble();set('msg','ارفعي الجوال وتابعي الصاروخ!')}}
+  else if(this.t<0&&$('fu')){$('fu').style.setProperty('--f',this.fuel*100+'%');set('msg',this.fuel>0?`الوقود ${ar(Math.round(this.fuel*100))}٪`:'اضغطي على الزر واستمري حتى يمتلئ الوقود.')}
+  if(this.t>=0&&this.t<5){this.t+=dt;if(this.t>=5){flow.goal(1);flow.next()}}
+  if(this.t>=5)this.sp=Math.min(1,this.sp+dt*.9)},
+ rocket(p,d,s,fire){const b=basis(d),at=(x,y,z)=>V.add(p,V.add(V.add(V.mul(b[0],x*s),V.mul(b[1],y*s)),V.mul(b[2],z*s)));
+  G.tube(at(0,0,0),at(0,0,.52),.115*s,'#f4f0e6');G.tube(at(0,0,.09),at(0,0,.15),.118*s,'#1d6b4f');G.cone(at(0,0,.52),at(0,0,.76),.115*s,'#d8431f');G.ball(at(0,-.108,.4),.04*s,'white',{col:'#2b8fd6'});G.ball(at(.108,0,.4),.034*s,'white',{col:'#2b8fd6'});
+  for(let i=0;i<4;i++){const a=i*TAU/4+.78,u=[Math.cos(a),Math.sin(a),0],w=V.add(V.mul(b[0],u[0]),V.mul(b[1],u[1])),v=V.cross(b[2],w);G.box(at(u[0]*.15,u[1]*.15,.07),[.055*s,.01*s,.085*s],'#d8431f',{B:[w,v,b[2]]})}
+  G.tube(at(0,0,-.05),at(0,0,0),.07*s,'#5c646b');if(fire){const f=.85+.15*Math.sin(now*50);G.cone(at(0,0,-.04),at(0,0,-.04-.62*f*fire),.1*s,'#ff8a1f',.75);G.cone(at(0,0,-.04),at(0,0,-.04-.36*f*fire),.06*s,'#fff2b0',.9);G.glow(at(0,0,-.16),.34*s,'#ffb52e',.8*fire)}},
+ draw(){if(this.sp>0){const k=this.sp,z=.62,a=now*.7+(calm?1:0),c=[0,0,z];G.shadow(0,0,.6);G.points('sky',c,1.15,spinB(0,now*.05),.03,k);G.ball(c,.46*k+.001,'earth',{B:spinB(.41,now*.25),dir:[.7,-.6,.35]});const q=t=>V.add(c,[.86*Math.cos(t),.86*Math.sin(t),.24*Math.cos(t)]),v=V.sub(q(a+.02),q(a));for(let i=1;i<14;i++)G.ball(q(a-.16-i*.09),.014*(1-i/15),'white',{col:'#ffc93d'});this.rocket(q(a),v,.34,.5);return}
+  const t=Math.max(0,this.t),h=this.t<0?0:.115*t*t,sh=this.t>=0&&t<1.2?.008*Math.sin(now*70):0;G.shadow(0,0,.8);
+  G.tube([0,0,0],[0,0,.05],.52,'#8b918c');G.disc([0,0,.051],.52,'#aab0ab');G.ring([0,0,.055],.4,.03,'#d8431f',{dash:26});G.tube([0,0,.05],[0,0,.1],.15,'#5c646b');
+  for(const[x,y]of[[.2,.2],[.34,.2],[.2,.34],[.34,.34]])G.tube([x,y,.05],[x,y,.98],.012,'#c0452b');for(let i=0;i<7;i++){const z=.12+i*.14;G.tube([.2,.2,z],[.34,.34,z],.008,'#c0452b');G.tube([.34,.2,z],[.2,.34,z],.008,'#c0452b');G.tube([.2,.2,z],[.34,.2,z+.13],.007,'#c0452b')}
+  if(t<.4){G.tube([.2,.2,.62],[.09,.07,.62],.014,'#e8edf0');G.tube([.2,.2,.36],[.09,.07,.36],.014,'#e8edf0')}
+  const fire=this.t>=0?1:this.cd>0&&this.cd<1?1-this.cd:0;this.rocket([sh,0,.13+h],[0,0,1],1,fire);
+  if(fire){const s=this.t<0?.3:Math.min(1.25,.35+t*.4);G.points('smoke',[0,0,.04],s,spinB(0,now*.4),.2,clamp(1-(t-2.4)/2.2,0,.7))}
+  if(stepNow?.lift||stepNow?.k==='end')return;
+  this.P.forEach((p,i)=>{const c=V.add(p,[0,0,.03*Math.sin(now*1.6+i*2)]),on=this.seen[i];G.shadow(p[0],p[1],.16);G.tube([p[0],p[1],0],V.add(c,[0,0,-.17]),.004,'#8b9a9c',{a:.7,flat:1});
+   if(i===0){const b=globe([0,0,1],[Math.cos(now*.5),Math.sin(now*.5),0],0);G.box(c,[.06,.06,.08],'#d9b24a',{B:b});for(const s of[-1,1])G.box(V.add(c,V.mul(b[1],s*.17)),[.004,.09,.055],'#2f5fc4',{B:b});G.dome(V.add(c,[0,0,.08]),.045,'#e8edf0',1,.6)}
+   if(i===1){G.ball(V.add(c,[.02,-.01,0]),.055,'white',{col:'#7a3f8f'});for(let k=0;k<6;k++)G.ball(V.add(c,pol(.095,k*1.05+now*.3,.05*Math.sin(k*2.3))),.018,'white',{col:k%2?'#57d39b':'#ff8ac2'});G.blob(c,[.15,.15,.14],'#ffc4dc',.6)}
+   if(i===2){const w=.35*Math.sin(now*1.2),B=[V.norm([.707,w*.4,.707]),V.norm(V.cross([-.707,0,.707],[.707,w*.4,.707])),[-.707,0,.707]];G.box(c,[.105,.004,.105],'#1d6b4f',{B:[[.707,0,.707],[0,1,0],[-.707,0,.707]]});G.tube(V.add(c,[0,-.008,.145]),V.add(c,[0,-.008,-.145]),.005,'#ffffff');G.tube(V.add(c,[-.145,-.008,0]),V.add(c,[.145,-.008,0]),.005,'#ffffff');for(let k=1;k<6;k++)G.ball(V.add(c,[.035*Math.sin(now*3+k),0,-.15-.045*k]),.013,'white',{col:'#d8431f'})}
+   G.label('h'+i,V.add(c,[0,0,.24]),on?HERO[i][0]:HERO[i][3],on?'ok':'')})},
+ steps:[{k:'explore',q:'صوّبي الدائرة نحو كل رمز، أو المسيه، لتعرفي قصته.',goals:['قمر عربسات','خلية المختبر','طائرة ورقية'],ui:'<div class="box" id="st" role="status">ثلاثة رموز حول الصاروخ، ولكل رمز بطل أو بطلة.</div><button id="say" hidden style="margin-bottom:8px">استمعي إلى القصة</button>'},
+  {k:'write',key:'space-q',q:'لو كنتِ رائدة الفضاء السعودية القادمة، ما السؤال العلمي الذي ستأخذينه معك؟',ph:'مثال: كيف تنمو النباتات بلا جاذبية؟'},
+  {k:'explore',lift:1,q:'أنتِ قائدة المهمة. املئي الوقود وأطلقي الصاروخ.',goals:['الوقود','الإقلاع'],ui:'<button id="fu" class="go fuel">اضغطي مطولًا للوقود</button><p class="s" id="msg" role="status"></p>',init(){const A=A0,b=$('fu');A.reset();$('ok').hidden=true;b.onpointerdown=e=>{e.preventDefault();A.hold=1};for(const n of['onpointerup','onpointercancel','onpointerleave'])b[n]=()=>{A.hold=0};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&!A.cd&&A.t<0){A.fuel=1;flow.goal(0);A.launch()}}}},
+  {k:'end'}]};
+const byId=n=>n===0?A0:ACTS[n-1];

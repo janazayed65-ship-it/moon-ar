@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>رحلة استكشاف الفضاء</title>
-<meta name="claude:search" content="اثنا عشر نشاط واقع معزز لفصل استكشاف الفضاء، الصف الأول المتوسط. توجه الطالبة الكاميرا إلى بطاقة مطبوعة فتظهر الفصول والكسوف والمد والكواكب والنجوم والمجرات، وتفكر تفكيرًا ناقدًا ثم تقرأ تغذية راجعة. شاشة داكنة بمجسمات ثلاثية الأبعاد. AR space science activities.">
+<meta name="claude:search" content="مشهد إطلاق صاروخ مع قصص رواد الفضاء السعوديين، واثنا عشر نشاط واقع معزز لفصل استكشاف الفضاء، الصف الأول المتوسط. توجه الطالبة الكاميرا إلى بطاقة مطبوعة فتظهر الفصول والكسوف والمد والكواكب والنجوم والمجرات، وتفكر تفكيرًا ناقدًا ثم تقرأ تغذية راجعة. شاشة داكنة بمجسمات ثلاثية الأبعاد. AR space science activities.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
@@ -70,13 +70,14 @@ textarea{width:100%;min-height:74px;border:2px solid var(--ink);border-radius:12
 .list i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}.list .done i{background:var(--good)}
 .list small{display:block;font-weight:400;color:var(--soft);font-size:13px}.list em{font-style:normal;font-size:12.5px;background:#e6e0d0;border-radius:6px;padding:1px 8px}
 .tb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:112px;margin-bottom:6px}.tb>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12.5px;line-height:1.5}.tb i{width:70%;height:3px;background:#2a84bd;border-radius:5px 5px 0 0;transition:height .4s}
+.fuel{--f:0%;width:100%;min-height:60px;font-size:19px;margin-bottom:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff;background:linear-gradient(to left,#1d6b4f var(--f),#d8431f 0)!important}.fuel:disabled{opacity:1}
 #card{position:fixed;inset:0;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
 #card svg{width:min(92vw,66vh);height:auto}#card p{margin:0;max-width:52ch}
 </style>
 <section id="sheet" aria-live="polite"><h1>رحلة استكشاف الفضاء</h1><p>اثنا عشر نشاطًا تقفين فيها أمام الفضاء، وتفكرين مثل العالمات.</p></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="engine.js"></script>
-<script src="activities.js"></script>
-<script src="app.js"></script>
+<script src="engine.js?v=4"></script>
+<script src="activities.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
