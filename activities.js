@@ -273,9 +273,9 @@ const HERO=[['الأمير سلطان بن سلمان','17 يونيو 1985','أ�
 const A0={id:0,title:'منصة الإطلاق',meta:`تمهيد الفصل، ${ar(8)} دقائق.`,size:2.7,orig:[0,0,.42],pitch:1.02,yaw:-.25,line:'قصص رواد الفضاء السعوديين، ثم الإقلاع',
  intro:'سبقكِ رواد سعوديون إلى الفضاء، واليوم أنتِ قائدة المهمة. التقطي قصصهم، واكتبي سؤالك العلمي، ثم أطلقي الصاروخ.',
  reset(){this.seen={};this.on=-1;this.fuel=0;this.hold=0;this.cd=0;this.t=-1;this.sp=0;hush()},
- P:[[-.86,-.12,.72],[.86,-.2,.66],[.5,.62,1.02]],
+ P:[[-.86,.1,.6],[.86,.1,.58],[-.3,-.86,.42]],
  targets(){return stepNow?.lift?[]:this.P.map((p,i)=>({id:i,p,r:.17}))},
- scan(i){this.seen[i]=1;this.on=i;hush();const h=HERO[i],e=$('st');if(e){e.innerHTML=`<b>${h[0]}</b><br><span class="s">${h[1]}</span><br>${h[2]}`;const b=$('say');b.hidden=!arVoice();b.onclick=()=>{hush();const u=new SpeechSynthesisUtterance(h[0]+'. '+h[2]);u.lang='ar-SA';u.voice=arVoice();u.rate=.92;speechSynthesis.speak(u)}}flow.goal(i)},
+ scan(i){this.seen[i]=1;this.on=i;hush();const h=HERO[i],e=$('st');if(e){e.innerHTML=`<figure><img src="${i?'photo-2023':'photo-1985'}.jpg" width="128" height="134" alt="${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}"><figcaption>${i?'علي القرني وريانة برناوي':'الأمير سلطان بن سلمان'}</figcaption></figure><b>${h[0]}</b><br><span class="s">${h[1]}</span><br>${h[2]}`;const b=$('say');b.hidden=!arVoice();b.onclick=()=>{hush();const u=new SpeechSynthesisUtterance(h[0]+'. '+h[2]);u.lang='ar-SA';u.voice=arVoice();u.rate=.92;speechSynthesis.speak(u)}}flow.goal(i)},
  leave(){hush()},
  launch(){if(this.cd||this.t>=0)return;this.cd=3.6;$('fu').disabled=true},
  tick(dt){if(!stepNow?.lift&&stepNow?.k!=='end')return;
@@ -301,7 +301,7 @@ const A0={id:0,title:'منصة الإطلاق',meta:`تمهيد الفصل، ${a
    if(i===1){G.ball(V.add(c,[.02,-.01,0]),.055,'white',{col:'#7a3f8f'});for(let k=0;k<6;k++)G.ball(V.add(c,pol(.095,k*1.05+now*.3,.05*Math.sin(k*2.3))),.018,'white',{col:k%2?'#57d39b':'#ff8ac2'});G.blob(c,[.15,.15,.14],'#ffc4dc',.6)}
    if(i===2){const w=.35*Math.sin(now*1.2),B=[V.norm([.707,w*.4,.707]),V.norm(V.cross([-.707,0,.707],[.707,w*.4,.707])),[-.707,0,.707]];G.box(c,[.105,.004,.105],'#1d6b4f',{B:[[.707,0,.707],[0,1,0],[-.707,0,.707]]});G.tube(V.add(c,[0,-.008,.145]),V.add(c,[0,-.008,-.145]),.005,'#ffffff');G.tube(V.add(c,[-.145,-.008,0]),V.add(c,[.145,-.008,0]),.005,'#ffffff');for(let k=1;k<6;k++)G.ball(V.add(c,[.035*Math.sin(now*3+k),0,-.15-.045*k]),.013,'white',{col:'#d8431f'})}
    G.label('h'+i,V.add(c,[0,0,.24]),on?HERO[i][0]:HERO[i][3],on?'ok':'')})},
- steps:[{k:'explore',q:'صوّبي الدائرة نحو كل رمز، أو المسيه، لتعرفي قصته.',goals:['قمر عربسات','خلية المختبر','طائرة ورقية'],ui:'<div class="box" id="st" role="status">ثلاثة رموز حول الصاروخ، ولكل رمز بطل أو بطلة.</div><button id="say" hidden style="margin-bottom:8px">استمعي إلى القصة</button>'},
+ steps:[{k:'explore',q:'صوّبي الدائرة نحو كل رمز، أو المسيه، لتعرفي قصته.',goals:['قمر عربسات','خلية المختبر','طائرة ورقية'],ui:'<div class="box" id="st" role="status">ثلاثة رموز حول الصاروخ، ولكل رمز بطل أو بطلة.</div><button id="say" hidden style="margin-bottom:8px">استمعي إلى القصة</button>',how:'الصور من كتاب العلوم، وزارة التعليم، ص 40.'},
   {k:'write',key:'space-q',q:'لو كنتِ رائدة الفضاء السعودية القادمة، ما السؤال العلمي الذي ستأخذينه معك؟',ph:'مثال: كيف تنمو النباتات بلا جاذبية؟'},
   {k:'explore',lift:1,q:'أنتِ قائدة المهمة. املئي الوقود وأطلقي الصاروخ.',goals:['الوقود','الإقلاع'],ui:'<button id="fu" class="go fuel">اضغطي مطولًا للوقود</button><p class="s" id="msg" role="status"></p>',init(){const A=A0,b=$('fu');A.reset();$('ok').hidden=true;b.onpointerdown=e=>{e.preventDefault();A.hold=1};for(const n of['onpointerup','onpointercancel','onpointerleave'])b[n]=()=>{A.hold=0};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&!A.cd&&A.t<0){A.fuel=1;flow.goal(0);A.launch()}}}},
   {k:'end'}]};
