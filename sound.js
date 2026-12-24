@@ -97,6 +97,8 @@ const icon=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
  r.onclick=()=>{try{if(speechSynthesis.speaking){hush();return}}catch{}speak(readSheet())};
  const v=()=>{r.hidden=!arVoice()};v();try{speechSynthesis.addEventListener('voiceschanged',v)}catch{}}
 addEventListener('pointerdown',()=>snd.start(),true);
+/* الآيفون لا ينطق إلا إذا بدأ أول كلام بلمسة، فنفتح القناة بعبارة صامتة */
+addEventListener('click',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ar-SA';speechSynthesis.speak(u)}catch{}},{once:true,capture:true});
 /* زر: نقرة خفيفة. الأزرار التي لها صوت خاص لا تنقر */
 const QUIET=new Set(['mute','read','say','fu','mt','lv','r0','r1','r2','r3','m1','m2','m3','up','br','g0','g1','pt','ok']);
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&!(QUIET.has(b.id)&&!(b.id[0]==='g'&&act===A10)&&!(b.id==='ok'&&stepNow?.k!=='explore')))snd.play('tap')},true);

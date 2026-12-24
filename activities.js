@@ -265,10 +265,12 @@ const ACTS=[A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12];
  for(let i=0;i<260;i++){const v=V.norm([g(),g(),g()]);q.push(...V.mul(v,.9+r()*.4),...hex(['#ffffff','#cfe2ff','#ffeec2'][i%3]))}store('sky',q)}
 let audio=null;
 const rumble=()=>{if(!snd.on)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.();const n=audio.sampleRate*6,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.06;d[i]=l}const s=audio.createBufferSource(),g=audio.createGain(),t=audio.currentTime;s.buffer=b;g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(.3,t+.5);g.gain.linearRampToValueAtTime(.9,t+2.4);g.gain.linearRampToValueAtTime(.001,t+5.6);s.connect(g).connect(audio.destination);s.start();navigator.vibrate?.([120,60,300])}catch{}};
-const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+let utt=null,uttT=0;
+const hush=()=>{clearTimeout(uttT);try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}};
 /* نفضّل صوتًا نسائيًا سعوديًا إن وُجد في الجهاز */
 const arVoice=()=>{try{const r=v=>(/zariyah|laila|layla|salma|hoda|mariam|amina|fatima|(^|\W)female/i.test(v.name)?4:/majed|maged|tarik|naayf|hamed|shakir|(^|\W)male/i.test(v.name)?0:2)+(/^ar[-_]SA/i.test(v.lang)?1:0);return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang)).sort((a,b)=>r(b)-r(a))[0]}catch{}};
-const speak=(t,pitch=1,rate=.92)=>{hush();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.voice=arVoice();u.rate=rate;u.pitch=pitch;speechSynthesis.speak(u);return u};
+const speak=(t,pitch=1,rate=.92)=>{/* بعض المتصفحات تُسقط الكلام إذا جاء فور الإلغاء، لذلك ننتظر لحظة */
+ let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch{}hush();const u=utt=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.voice=arVoice()||null;u.rate=rate;u.pitch=pitch;const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch{}};if(busy)uttT=setTimeout(go,90);else go();return u};
 const HERO=[['الأمير سلطان بن سلمان','17 يونيو 1985','أول رائد فضاء عربي ومسلم. انطلق على متن المكوك ديسكفري ضمن طاقم من 7 رواد، وشارك في مهمة إطلاق القمر الصناعي عربسات. استمرت رحلته 7 أيام تقريبًا.','قمر عربسات'],
  ['ريانة برناوي','21 مايو 2023','أول رائدة فضاء سعودية، وباحثة في السرطان والخلايا الجذعية. سافرت إلى محطة الفضاء الدولية، وشاركت هناك في تجارب علمية في الجاذبية الصغرى.','خلية المختبر'],
  ['علي القرني','21 مايو 2023','طيار مقاتل في القوات الجوية السعودية. سافر مع ريانة في المهمة نفسها، وتحدث من المحطة مع طلاب في المملكة، وشارك في تجربة الطائرات الورقية في الفضاء.','طائرة ورقية']];
