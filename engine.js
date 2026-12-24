@@ -196,7 +196,7 @@ function roomPose(){let r,u,f;const a=look[0],e=look[1];
   const t=oriOff-look[0],c=Math.cos(t),s=Math.sin(t),z=v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];r=z(X);u=z(U);f=z(F)}
  else{r=[Math.cos(a),-Math.sin(a),0];f=[Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)];u=V.cross(r,f)}
  const W=view.w,H=view.h,vw=vid.videoWidth,vh=vid.videoHeight;if(mode==='ar'&&vw){const s=Math.max(W/vw,H/vh);cam={f:.88*Math.max(vw,vh),cx:vw/2,cy:vh/2,s,ox:(W-vw*s)/2,oy:(H-vh*s)/2}}else cam={f:1.55*Math.min(W,H*1.2),cx:W/2,cy:H/2,s:1,ox:0,oy:0};
- return{R:[0,1,2].map(j=>[r[j],-u[j],f[j]]),t:[0,0,0]}}
+ const R=[0,1,2].map(j=>[r[j],-u[j],f[j]]);return{R,t:V.mul(R[1],act?.back||0)}}
 /* arrow at the edge of the screen that points to something outside the view */
 function guide(){const el=$('dir'),k=room&&stepNow?.k==='explore'&&act.seek?.();if(!k||!pose){el.hidden=true;return}
  const q=proj(k.p),W=view.w,H=view.h;if(q[2]>0&&q[0]>40&&q[0]<W-40&&q[1]>70&&q[1]<H-40){el.hidden=true;return}
@@ -231,7 +231,7 @@ function draw(W,H,dp){if(!gl)return;if(cv.width!==(W*dp|0)||cv.height!==(H*dp|0)
  for(const k in labs)if(!labUse.has(k)){labs[k].remove();delete labs[k]}}
 /* aiming: hold the ring over a target for a moment; a tap does the same */
 const targets=()=>act?.targets&&stepNow?.k==='explore'&&pose?act.targets():[];
-function scan(dt){const T=targets(),el=$('ret');el.hidden=!(T.length&&(room||mode==='ar'&&anchored));if(el.hidden){scanT=0;return}
+function scan(dt){const T=targets(),el=$('ret');el.hidden=!(T.length&&!act.tapOnly&&(room||mode==='ar'&&anchored));if(el.hidden){scanT=0;return}
  const x=view.w/2,y=view.h*.45;let best=null,bd=1e9;for(const t of T){const q=proj(t.p),d=Math.hypot(q[0]-x,q[1]-y);if(d<Math.max(34,pxR(t.p,t.r)*1.15)&&d<bd){bd=d;best=t}}
  if(best?.id!==scanId){scanId=best?.id??null;scanT=0;el.classList.remove('hit')}
  if(best&&scanT>=0){scanT+=dt;if(scanT>.8){scanT=-1;el.classList.add('hit');act.scan(best.id)}}el.style.setProperty('--p',scanT<0?1:scanT/.8)}
