@@ -314,10 +314,10 @@ const SAY=[
  ['وجه القمر الذي يواجه الأرض هو نفسه دائمًا.',1,'يدور القمر حول نفسه وحول الأرض في المدة نفسها، فنرى وجهًا واحدًا.',2,46],
  ['يحدث خسوف القمر عندما يقع القمر بين الأرض والشمس.',0,'في الخسوف تقع الأرض في الوسط فيسقط ظلها على القمر. أما القمر في الوسط فيسبب كسوف الشمس.',3,48,['يقع القمر بين الأرض والشمس',['تقع الأرض بين القمر والشمس','تقع الشمس بين الأرض والقمر']]],
  ['تتعرض أماكن مختلفة من الأرض لحدوث المد والجزر في أثناء دوران الأرض حول نفسها.',1,'مع دوران الأرض تمر الأماكن المختلفة بمناطق ارتفاع الماء ثم انخفاضه.',4,49],
- ['تتخذ مدارات الكواكب حول الشمس شكلًا إهليلجيًا.',1,'مدارات الكواكب إهليلجية، أي بيضية قليلًا، بسبب جاذبية الشمس.',0,50],
- ['تعد وحدة الكيلومتر أنسب الوحدات لقياس المسافات في المجموعة الشمسية.',0,'المسافات كبيرة جدًا على الكيلومتر، لذلك نستخدم الوحدة الفلكية، وهي 150 مليون كم.',0,50,['وحدة الكيلومتر',['الوحدة الفلكية','وحدة المتر']]],
+ ['تتخذ مدارات الكواكب حول الشمس شكلًا إهليلجيًا.',1,'مدارات الكواكب إهليلجية، أي بيضية قليلًا، بسبب جاذبية الشمس.',15,50],
+ ['تعد وحدة الكيلومتر أنسب الوحدات لقياس المسافات في المجموعة الشمسية.',0,'المسافات كبيرة جدًا على الكيلومتر، لذلك نستخدم الوحدة الفلكية، وهي 150 مليون كم.',15,50,['وحدة الكيلومتر',['الوحدة الفلكية','وحدة المتر']]],
  ['المريخ هو الكوكب الثالث من المجموعة الشمسية ويطلق عليه اسم الكوكب الأزرق.',0,'الأرض هي الكوكب الثالث، وهي الكوكب الأزرق. المريخ هو الرابع، ويسمى الكوكب الأحمر.',5,51,['المريخ هو',['الأرض هي','الزهرة هي']]],
- ['المجموعات النجمية هي تجمعات من النجوم تتخذ أشكالًا محددة في السماء.',1,'مثل الدب الأكبر والدب الأصغر وذات الكرسي.',0,59],
+ ['المجموعات النجمية هي تجمعات من النجوم تتخذ أشكالًا محددة في السماء.',1,'مثل الدب الأكبر والدب الأصغر وذات الكرسي.',16,59],
  ['يعكس لون النجم درجة حرارته.',1,'النجوم الزرقاء أعلى حرارة، والصفراء متوسطة، والحمراء أقل حرارة.',8,60],
  ['يستخدم العلماء الوحدات الفلكية لقياس المسافات بين المجرات.',0,'المسافات بين المجرات هائلة، فنستخدم السنة الضوئية: ما يقطعه الضوء في سنة كاملة.',11,64,['الوحدات الفلكية',['السنوات الضوئية','الكيلومترات']]]];
 /* مجسم صغير لكل عبارة */
@@ -362,14 +362,14 @@ const quiz=(id,post)=>({id,post,key:post?'space-post':'space-pre',title:post?'ك
  at(i,up){const z=this.st==='sky'?(up?(post&&this.B?.84:.6):.14):1.12,k=this.st==='sky'?.88:.34;return this.st==='sky'?[SK[i][0]*k,SK[i][1]*k,z]:[SK[i][0]*k,SK[i][1]*.22+.75,z+SK[i][1]*.2]},
  sky(){this.st='sky';this.rt=0;this.sel=-1;win(null);if(this.done)this.v=this.done;this.B=post?load('space-pre'):null;const v=this.v,B=this.B,n=x=>x.filter((_,i)=>right(x,i)).length;
   if(!post){const s=v.filter(x=>x.c===2).length;sheet.innerHTML=`<h2>هذه كوكبتك قبل الرحلة.</h2><p>النجوم اللامعة إجابات تأكدتِ منها (${s})، والخافتة إجابات خمّنتِها. أي نجومك سيبقى مكانه؟ سنعرف في نهاية الرحلة.</p><div class="box" id="st" role="status">صوّبي الدائرة نحو نجم، أو المسيه، لتري عبارته.</div><div class="row"><button class="go" id="nx">إلى النشاط الأول</button><button id="hb">كل الأنشطة</button></div>`;$('nx').onclick=()=>flow.open(ACTS[0]);$('hb').onclick=hub;return}
-  const b=B?n(B):0,a=n(v),up=B?SAY.map((_,i)=>i).filter(i=>!right(B,i)&&right(v,i)):[],myth=up.filter(i=>B[i].c===2),left=SAY.map((_,i)=>i).filter(i=>!right(v,i)),fx=v.filter(x=>x.f).length,acts=left.map(i=>SAY[i][3]).filter(Boolean),pages=[...new Set(left.filter(i=>!SAY[i][3]).map(i=>SAY[i][4]))];
+  const b=B?n(B):0,a=n(v),up=B?SAY.map((_,i)=>i).filter(i=>!right(B,i)&&right(v,i)):[],myth=up.filter(i=>B[i].c===2),left=SAY.map((_,i)=>i).filter(i=>!right(v,i)),fx=v.filter(x=>x.f).length,acts=[...new Set(left.map(i=>SAY[i][3]).filter(Boolean))],pages=[...new Set(left.filter(i=>!SAY[i][3]).map(i=>SAY[i][4]))];
   const bar=(t,x,c)=>`<div class="bar"><span>${t}</span><i><u style="width:${x*10}%;background:${c}"></u></i><b>${x} من 10</b></div>`;
   sheet.innerHTML=`<h2>${B?a>b?`ارتفعت كوكبتك من ${b} إلى ${a}.`:a===b?'كوكبتك ثابتة. المسي نجومها لتعرفي أين تتقدمين.':'بعض النجوم خفتت. المسيها لتعرفي السبب.':'هذه كوكبتك بعد الرحلة.'}</h2>${B?bar('قبل',b,'#7d8b95'):''}${bar('بعد',a,'#e0a21a')}
    <div class="box" id="st" role="status">الذهبي إجابة صحيحة، والرمادي يحتاج إلى مراجعة. صوّبي الدائرة نحو نجم، أو المسيه.</div>
    ${B?up.length?`<p>غيّرتِ رأيك إلى الصواب في ${days(up.length)}.${myth.length?` وكنتِ متأكدة من ${days(myth.length)} منها قبل الرحلة، وتغيير رأي كنتِ واثقة منه من أصعب أنواع التعلم.`:''}</p>`:'':'<p class="s">لا توجد نتيجة «قبل الرحلة» على هذا الجهاز، لذلك تظهر نتيجة واحدة.</p>'}${fx?`<p>صلّحتِ ${days(fx)} من 5 عبارات خاطئة.</p>`:''}
-   ${acts.length?`<p><b>راجعي هذه الأنشطة:</b></p><div class="row t" style="margin-bottom:10px">${acts.map(n=>`<button data-v="${n}">نشاط ${n}</button>`).join('')}</div>`:''}${pages.length?`<p><b>راجعي في الكتاب:</b> ص ${pages.join('، ص ')}</p>`:''}
+   ${acts.length?`<p><b>راجعي هذه الأنشطة:</b></p><div class="row t" style="margin-bottom:10px">${acts.map(n=>`<button data-v="${n}">${byId(n).title}</button>`).join('')}</div>`:''}${pages.length?`<p><b>راجعي في الكتاب:</b> ص ${pages.join('، ص ')}</p>`:''}
    <label class="s" for="cd">رمز الطالبة (اختياري، بلا اسم)</label><input id="cd" maxlength="12" autocomplete="off"><div class="row"><button class="go" id="cp">انسخي النتيجة للمعلمة</button><button id="hb">كل الأنشطة</button></div><p class="s" id="cs" role="status"></p>`;
-  sheet.scrollTop=0;sheet.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>flow.open(ACTS[x.dataset.v-1]));$('hb').onclick=hub;
+  sheet.scrollTop=0;sheet.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>flow.open(byId(+x.dataset.v)));$('hb').onclick=hub;
   $('cp').onclick=async()=>{const L=x=>x.map((q,i)=>`${i+1}${right(x,i)?'✓':'✗'}${q.c+1}`).join(' '),t=`رحلة استكشاف الفضاء\nالرمز: ${$('cd').value.trim()||'-'}\nقبل: ${B?b:'-'} من 10\nبعد: ${a} من 10\nتفاصيل قبل: ${B?L(B):'-'}\nتفاصيل بعد: ${L(v)}\n(رقم العبارة، ثم صح أو خطأ، ثم التأكد من 1 إلى 3)`;
    try{await navigator.clipboard.writeText(t);set('cs','تم النسخ. الصقيها في رسالة إلى معلمتك.')}catch{const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.setAttribute('aria-label','النتيجة');$('cs').replaceChildren('حددي النص وانسخيه:',x);x.select()}}},
  star(i){this.sel=i;const e=$('st');if(!e)return;const s=SAY[i],l=x=>`${x[i].a?'موافقة':'غير موافقة'} (${SURE[x[i].c]})`;e.innerHTML=`<b>العبارة ${i+1}:</b> ${s[0]}<br><span class="s">${post?(this.B?`قبل: ${l(this.B)}${right(this.B,i)?' ✓':' ✗'}<br>`:'')+`بعد: ${l(this.v)}${right(this.v,i)?' ✓':' ✗'}<br>${s[2]}`:`رأيك الآن: ${l(this.v)}`}</span>`},
@@ -384,4 +384,66 @@ const quiz=(id,post)=>({id,post,key:post?'space-post':'space-pre',title:post?'ك
   if(B){const D=SK.map((_,i)=>this.at(i,0));L(D,'#7fa6c4',.5);D.forEach((p,i)=>{const r=right(B,i);dot(p,r?'#ffc93d':'#8b969e',B[i].c,r);if(U[i]&&!r&&right(v,i))G.arrow(V.add(p,[0,0,.05]),V.add(U[i],[0,0,-.09]),.007,'#57d39b')});G.label('bf',[-.95,-.5,.14],'قبل');G.label('af',[-.95,-.5,.84],'بعد')}},
  steps:[{k:'explore',q:'',goals:[],init(){const Q=byId(id),old=load(Q.key);if(old){Q.st='old';Q.done=old;sheet.innerHTML=`<h2>${post?'أكملتِ هذه المرحلة على هذا الجهاز.':'سجّلتِ كوكبتك قبل الرحلة على هذا الجهاز.'}</h2><p class="s">${post?'يمكنك مشاهدة كوكبتك، أو إعادة العبارات.':'نحتفظ بإجاباتك الأولى حتى تكون المقارنة صادقة. طالبة أخرى؟ ابدئي من «طالبة جديدة» في صفحة الأنشطة.'}</p><div class="row"><button class="go" id="se">شاهدي الكوكبة</button>${post?'<button id="re">أعيدي العبارات</button>':'<button id="re">كل الأنشطة</button>'}</div>`;$('se').onclick=()=>Q.sky();$('re').onclick=()=>{if(post){Q.reset();Q.ask()}else hub()}}else Q.ask()}}]});
 const PRE=quiz(13,false),POST=quiz(14,true);
-const byId=n=>n===0?A0:n===13?PRE:n===14?POST:ACTS[n-1];
+
+/* ---------- نشاطان إضافيان للعبارات 5 و6 و8 ---------- */
+const GM=.54,SUNP=[0,0,.36],R0=.55;
+const TAPE=[['الأرض',1,'earth',.075],['المشتري',5.2,'jupiter',.15],['زحل',9.5,'saturn',.12],['أورانوس',19.2,'neptune',.09],['نبتون',30.07,'neptune',.09]];
+const tx=u=>-1.4+2.85*Math.pow(u/30.07,.42),tu=x=>30.07*Math.pow(clamp((x+1.4)/2.85,0,1),1/.42);
+const A15={id:15,extra:1,title:'صانعة المدارات',skill:'الاستنتاج',who:'فردي',min:10,line:'اقذفي كوكبًا، ثم مدّي شريط القياس',size:3.3,orig:[0,0,.36],pitch:.72,yaw:0,
+ intro:'لماذا لا تسقط الكواكب في الشمس ولا تهرب منها؟ وما شكل مدارها؟ وبأي وحدة نقيس بُعدها؟ جرّبي بنفسك.',
+ reset(){this.v=[0,.8*Math.sqrt(GM/R0)];this.b=null;this.tr=[];this.end='';this.u=1;this.hit={}},
+ vc:Math.sqrt(GM/R0),tip(){return[R0+this.v[0]*.42,this.v[1]*.42,SUNP[2]]},
+ aim(){const k=Math.hypot(...this.v)/this.vc;if($('sp'))$('sp').value=k;set('spv',k<.65?'بطيئة':k<1.38?'متوسطة':'سريعة جدًا')},
+ go(){this.b={p:[R0,0],v:[...this.v],a:0,th:0};this.tr=[];this.end='';set('nt','راقبي المسار.')},
+ stop(t,g){this.end=t;set('nt',t);if(g!==undefined)flow.goal(g)},
+ tick(dt){const b=this.b;if(!b||this.end==='x'||stepNow?.part!==1)return;if(b.off)return;let n=8,h=Math.min(dt,.05)/n;const acc=p=>{const d=Math.hypot(...p),k=-GM/(d*d*d);return[p[0]*k,p[1]*k]};
+  while(n--){let a=acc(b.p);b.v[0]+=a[0]*h/2;b.v[1]+=a[1]*h/2;b.p[0]+=b.v[0]*h;b.p[1]+=b.v[1]*h;a=acc(b.p);b.v[0]+=a[0]*h/2;b.v[1]+=a[1]*h/2;const t=Math.atan2(b.p[1],b.p[0]);let d=t-b.th;d-=Math.round(d/TAU)*TAU;b.a+=d;b.th=t;const q=Math.hypot(...b.p);if(q<.15){b.off=1;this.stop('سقط الكوكب: سرعته قليلة فغلبته جاذبية الشمس.',1);return}if(q>2.6){const E=(b.v[0]**2+b.v[1]**2)/2-GM/q;if(E>=0){b.off=1;this.stop('هرب الكوكب: سرعته كبيرة جدًا على جاذبية الشمس.',2);return}}}
+  const L=this.tr[this.tr.length-1];if(!L||Math.hypot(b.p[0]-L[0],b.p[1]-L[1])>.045){this.tr.push([...b.p]);if(this.tr.length>230)this.tr.shift()}
+  if(!b.ok&&Math.abs(b.a)>=TAU){b.ok=1;const q=[R0,0],v2=this.v[0]**2+this.v[1]**2,ax=1/(2/R0-v2/GM),hh=R0*this.v[1],e=Math.sqrt(Math.max(0,1-hh*hh/(GM*ax)));this.stop(e<.08?'مدار مغلق يكاد يكون دائرة. غيّري السرعة قليلًا ولاحظي شكله.':'مدار إهليلجي، والشمس ليست في وسطه تمامًا.',e<.08?undefined:0)}},
+ mv(x){let u=tu(clamp(x,-1.3,1.45));for(const t of TAPE)if(Math.abs(tx(t[1])-x)<.07)u=t[1];this.u=u;const t=TAPE.find(t=>t[1]===u);if($('ta'))$('ta').value=tx(u);set('tav',t?t[0]:'...');
+  const km=u===1?150:Math.round(u*149.6),K=(km*1e6).toLocaleString('en-US').replace(/,/g,'\u066c');set('km',K+' كم');set('au',(u<10?u.toFixed(1).replace('.0',''):String(Math.round(u)))+' وحدة فلكية');if(t)flow.goal({'الأرض':0,'المشتري':1,'نبتون':2}[t[0]]??-1)},
+ grabs(){return stepNow?.part===2?[{p:[tx(this.u),-.32,.3],r:.1,drag:x=>this.mv(x)}]:[{p:this.tip(),r:.1,drag:(x,y)=>{let a=(x-R0)/.42,b=y/.42;const m=Math.hypot(a,b),M=1.62*this.vc;if(m>M){a*=M/m;b*=M/m}this.v=[a,b];this.aim()}}]},
+ draw(){const z=SUNP[2];
+  if(stepNow?.part===2){G.sunball([-1.55,0,.34],.2);TAPE.forEach(([n,u,t,q],i)=>{const p=[tx(u),0,.34],on=this.u===u;G.ball(p,q,t,{B:spinB(.4,now*.4),sun:[-1.55,0,.34],col:n==='أورانوس'?'#b9f2ee':'#ffffff'});if(n==='زحل')G.ring(p,q*1.75,.045,'#e8d3a0',{B:basis([.1,-.45,.9])});G.shadow(p[0],0,q*1.3);G.label('p'+i,V.add(p,[0,0,q+.1+(i%2?.16:0)]),n,on?'ok':'')});
+   const e=[tx(this.u),-.32,.3];G.tube([-1.55,-.32,.3],e,.016,'#ffc93d');G.box([-1.55,-.32,.3],[.05,.05,.07],'#d8431f');G.ball(e,.055,'white',{col:'#d8431f'});G.tube(e,[e[0],0,.3],.006,'#ffffff',{flat:1});for(const k of[1,5,10,20,30])G.tube([tx(k),-.36,.3],[tx(k),-.28,.3],.006,'#17211f');G.label('e',V.add(e,[0,-.1,-.12]),`${this.u<10?this.u.toFixed(1).replace('.0',''):Math.round(this.u)} و.ف`,'hot');return}
+  G.shadow(0,0,.4);G.sunball(SUNP,.14);if(stepNow?.part!==1){const c=.32;for(let i=0;i<60;i++){const t=i/60*TAU;G.ball([-c+1.1*Math.cos(t),.86*Math.sin(t),z],.012,'white',{col:'#ff5c29'})}const t=now*.8;G.ball([-c+1.1*Math.cos(t),.86*Math.sin(t),z],.09,'earth',{B:spinB(.41,now),sun:SUNP});return}
+  const b=this.b,p=b?[b.p[0],b.p[1],z]:[R0,0,z];this.tr.forEach((q,i)=>{if(i%2===0)G.ball([q[0],q[1],z],.013,'white',{col:'#ff5c29'})});if(!(b?.off&&Math.hypot(...b.p)<.2)){G.ball(p,.085,'earth',{B:spinB(.41,now),sun:SUNP});G.shadow(p[0],p[1],.11)}
+  const t=this.tip();if(Math.hypot(...this.v)>.15)G.arrow([R0,0,z],t,.013,'#57d39b');G.ball(t,.05,'white',{col:'#1d6b4f'});G.label('t',V.add(t,[0,0,.08]),'اسحبي السهم')},
+ steps:[{k:'one',id:'p',pre:'c',q:'ما شكل مدارات الكواكب حول الشمس في رأيك؟',opts:['دائرة تامة','شكل إهليلجي، أي بيضي قليلًا','خط مستقيم']},
+  {k:'explore',part:1,q:'اسحبي السهم لتحددي سرعة الكوكب واتجاهه، ثم أطلقيه.',goals:['مدار مغلق','سقوط في الشمس','هروب بعيد'],ui:slide('sp',.35,1.6,.01,.8,'السرعة')+'<button id="lg" class="go" style="width:100%;margin-bottom:6px">أطلقي الكوكب</button><p class="s" id="nt" role="status"></p>',init(){const A=A15;A.reset();$('sp').oninput=e=>{A.v=[0,+e.target.value*A.vc];A.aim()};$('lg').onclick=()=>A.go();A.aim()}},
+  {k:'explore',part:2,q:'مدّي الشريط من الشمس إلى الكواكب، وقارني بين الوحدتين.',goals:['الأرض','المشتري','نبتون'],ui:slide('ta',-1.3,1.45,.005,-.7,'نهاية الشريط')+'<div class="two"><div><small>بالكيلومتر</small><b id="km"></b></div><div><small>بالوحدة الفلكية</small><b id="au"></b></div></div>',how:'المسافات مضغوطة هنا لتظهر الكواكب كلها، وليست وفق مقياس الرسم.',init(){const A=A15;$('ta').oninput=e=>A.mv(+e.target.value);A.mv(-1)}},
+  {k:'one',id:'c',ok:1,q:'بعد التجربة: ما شكل مدارات الكواكب؟',opts:['دائرة تامة','شكل إهليلجي، أي بيضي قليلًا','خط مستقيم']},
+  {k:'map',id:'m',ok:[0,1,1],q:'اختاري الوحدة الأنسب لكل مسافة.',items:['من بيتك إلى المدرسة','من الشمس إلى زحل','من الأرض إلى المشتري'],opts:['كيلومتر','وحدة فلكية']},
+  {k:'why',q:'لماذا نستخدم الوحدة الفلكية داخل النظام الشمسي؟',opts:[['لأن المسافات كبيرة جدًا، فتصبح أرقامها بالكيلومتر طويلة وصعبة المقارنة.'],['لأن الكيلومتر لا يعمل في الفضاء.','الكيلومتر صحيح في كل مكان، ورأيتِ القياس به. المشكلة في طول الرقم.'],['لأن الوحدة الفلكية أصغر من الكيلومتر.','العكس: الوحدة الفلكية تساوي 150 مليون كم تقريبًا.']]}],
+ fb:['استنتجتِ شكل المدار من التجربة، واخترتِ الوحدة المناسبة للمسافة.','أطلقي الكوكب بسرعة متوسطة وانظري إلى أثره.'],near:a=>a.c!==1?'أطلقي الكوكب بسرعة متوسطة، وانظري إلى الأثر البرتقالي: هل بُعده عن الشمس ثابت؟':'قارني طول الرقمين في شريط القياس: أيهما أسهل للمقارنة؟',hint:'أطلقي الكوكب بسرعة متوسطة: هل بُعده عن الشمس ثابت طوال الدورة؟',
+ model:'مدارات الكواكب إهليلجية، أي بيضية قليلًا وقريبة من الدائرة. جاذبية الشمس تمنع الكوكب من الهروب، وسرعته تمنعه من السقوط. ونقيس المسافات في النظام الشمسي بالوحدة الفلكية، وهي متوسط بُعد الأرض عن الشمس: 150 مليون كم تقريبًا.',more:'نبتون يبعد 30 وحدة فلكية تقريبًا. كم مرة يساوي ذلك بُعد الأرض عن الشمس؟'};
+
+const SN=V.norm([0,-.77,.64]),SX=[1,0,0],SZ=V.cross(SX,V.mul(SN,-1)).map(v=>v);
+const CON=[{n:'الدب الأكبر',t:'هذه المغرفة الكبرى، وهي جزء من الدب الأكبر، وسمّاها العرب بنات نعش الكبرى.',s:[[-.72,.2],[-.44,.26],[-.22,.16],[.02,.08],[.08,-.16],[.5,-.18],[.52,.1]],c:3},
+ {n:'ذات الكرسي',t:'خمسة نجوم لامعة تشبه الحرف W.',s:[[-.5,.16],[-.24,-.2],[.02,.08],[.28,-.22],[.52,.2]]},
+ {n:'الدب الأصغر',t:'في طرف ذيله النجم القطبي، ونعرف به اتجاه الشمال.',s:[[-.56,.36],[-.34,.24],[-.14,.14],[.08,.1],[.14,-.16],[.44,-.12],[.38,.14]],c:3}];
+const LYR=[104,83,83,81,83,80,123];
+const A16={id:16,extra:1,title:'راسمة السماء',skill:'التحليل',who:'ثنائي',min:10,line:'صلي النجوم، ثم انظري إليها من الجانب',size:2.75,orig:[0,.1,.45],pitch:.88,yaw:0,
+ intro:'رأى القدماء في النجوم دببة وملوكًا. صلي النجوم لتكتشفي ثلاث مجموعات، ثم اكتشفي سرًا لا يظهر من الأرض.',
+ reset(){this.c=0;this.k=0;this.got=[0,0,0];this.w=0},
+ at(c,i,d=0){const q=CON[c].s[i];return V.add(V.add(V.add([0,-.1,.42],V.mul(SX,q[0]*1.25)),V.mul(SZ,q[1]*1.25)),V.mul(SN,-d))},
+ dep(i){return(LYR[i]-80)/43*1.1-.2},
+ targets(){return stepNow?.part===1&&this.k<CON[this.c].s.length?[{id:this.k,p:this.at(this.c,this.k),r:.07}]:[]},
+ scan(i){if(i!==this.k)return;this.k++;navigator.vibrate?.(15);const C=CON[this.c];if(this.k===C.s.length){this.got[this.c]=1;flow.goal(this.c);set('nt',C.t);for(let j=0;j<3;j++)$('c'+j).textContent=this.got[j]?CON[j].n:'السماء '+(j+1)}else set('nt',`النجم ${this.k} من ${C.s.length}. اتبعي النجم النابض.`)},
+ tick(){if(stepNow?.part!==2||!pose)return;const e=V.norm(V.sub(eye(),[0,-.1,.42])),a=Math.acos(clamp(V.dot(e,SN),-1,1))/D2R;this.w=a;if(a<24)flow.goal(0);if(a>44)flow.goal(1);const t=a<24?'المغرفة واضحة':a>44?'تفرّق الشكل!':'الشكل يتغير';if(t!==this.lt){this.lt=t;win('ما ترينه',t)}},
+ draw(){const p2=stepNow?.part===2,c=p2||stepNow?.part!==1?0:this.c,C=CON[c],n=p2||stepNow?.part!==1?C.s.length:this.k,P=C.s.map((_,i)=>this.at(c,i,p2?this.dep(i):0));
+  if(!p2){const r=rnd(50+c);for(let i=0;i<34;i++){const x=(r()-.5)*2,y=(r()-.5)*1.1;G.ball(V.add(V.add([0,-.07,.42],V.mul(SX,x)),V.mul(SZ,y)),.007+.005*r(),'white',{col:'#9fb4d0'})}}
+  P.forEach((p,i)=>{const nx=stepNow?.part===1&&i===this.k,k=nx?1+.35*Math.sin(now*6):1;G.ball(p,.026*k,'white',{col:nx?'#ffc93d':'#ffffff'});G.glow(p,(nx?.13:.075)*k,nx?'#ffc93d':'#bcd3ff',.75);if(nx)G.label('nx',V.add(p,[0,0,.07]),this.k?'التالي':'ابدئي من هنا','hot')});
+  for(let i=1;i<n;i++)G.tube(P[i-1],P[i],.006,'#8fc0ff',{flat:1});if(C.c!==undefined&&n===C.s.length)G.tube(P[n-1],P[C.c],.006,'#8fc0ff',{flat:1});
+  if(stepNow?.part===1&&this.got[c]&&this.k===C.s.length)G.label('nm',V.add([0,-.1,.42],V.mul(SZ,-.5)),C.n,'ok');
+  if(p2){P.forEach((p,i)=>{const f=this.at(0,i,-.35);if(this.w>38){G.tube(f,p,.003,'#ff9e0d',{flat:1,a:.7});if(i===0||i===5||i===6)G.label('d'+i,V.add(p,[0,0,.05]),`${i===5?'نحو 80':LYR[i]} سنة ضوئية`)}})}},
+ steps:[{k:'one',id:'p',pre:'c',q:'هل النجوم في المجموعة الواحدة متجاورة فعلًا في الفضاء؟',opts:['نعم، متجاورة','لا، تبدو كذلك من الأرض فقط']},
+  {k:'explore',part:1,q:'صوّبي الدائرة نحو النجم النابض، أو المسيه، لتصلي المجموعة.',goals:['السماء 1','السماء 2','السماء 3'],ui:'<div class="row t"><button id="c0">السماء 1</button><button id="c1">السماء 2</button><button id="c2">السماء 3</button></div><p class="s" id="nt" role="status">اتبعي النجم النابض.</p>',init(){const A=A16,b=n=>{A.c=n;A.k=A.got[n]?CON[n].s.length:0;scanId=null;press(['c0','c1','c2'],n);set('nt',A.got[n]?CON[n].t:'اتبعي النجم النابض.')};A.got=[0,0,0];[0,1,2].forEach(n=>$('c'+n).onclick=()=>b(n));b(0)}},
+  {k:'explore',part:2,q:'انظري إلى المغرفة من الأمام، ثم تحركي إلى جانب البطاقة.',goals:['من الأمام','من الجانب'],how:'بلا كاميرا: اسحبي الشاشة يمينًا ويسارًا. الأبعاد الحقيقية تقريبية.',init(){A16.lt=''}},
+  {k:'map',id:'m',ok:[0,1,2],q:'سمّي كل مجموعة من وصفها.',items:['سبعة نجوم منها على شكل مغرفة كبيرة','خمسة نجوم تشبه الحرف W','في طرف ذيله النجم القطبي'],opts:['الدب الأكبر','ذات الكرسي','الدب الأصغر']},
+  {k:'one',id:'c',ok:1,q:'هل نجوم المجموعة الواحدة متجاورة في الفضاء؟',opts:['نعم، متجاورة','لا، تبدو كذلك من الأرض فقط']},
+  {k:'why',q:'ما الدليل الذي رأيته؟',opts:[['عندما نظرنا من الجانب تفرّق الشكل، لأن بُعد كل نجم عن الأرض مختلف.'],['النجوم موصولة بخطوط في السماء.','الخطوط رسمناها نحن لنتذكر الشكل، ولا توجد في السماء.'],['النجوم كلها بالحجم نفسه.','الحجم لا يخبرنا عن المسافة بينها. راجعي ما ظهر من الجانب.']]}],
+ fb:['ميّزتِ المجموعات من أشكالها، وفرّقتِ بين ما يبدو وما هو حقيقي.','انظري إلى المغرفة من الجانب مرة أخرى.'],near:a=>a.c!==1?'انظري من الجانب: هل بقيت النجوم متجاورة؟':'عدّي النجوم في كل شكل: أيها سبعة؟ وأيها خمسة؟',hint:'انظري من الأمام ثم من الجانب: ما الذي حدث لشكل المغرفة؟',
+ model:'المجموعات النجمية تجمعات من النجوم تظهر لنا بأشكال محددة في السماء، مثل الدب الأكبر والدب الأصغر وذات الكرسي. تبدو متجاورة من الأرض، لكن أبعادها عنا مختلفة.',more:'تبدو المجموعات متحركة في أثناء الليل. ما الذي يتحرك فعلًا؟ (الأرض تدور حول نفسها).'};
+const byId=n=>({0:A0,13:PRE,14:POST,15:A15,16:A16})[n]||ACTS[n-1];
+const SEQ=[A1,A2,A3,A4,A15,A5,A6,A7,A16,A8,A9,A10,A11,A12];
