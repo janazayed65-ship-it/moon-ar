@@ -5,7 +5,7 @@ const norm360=a=>((a%TAU)+TAU)%TAU, gap=(a,b)=>Math.abs(norm360(a-b+Math.PI)-Mat
 const sunRays=(x=1.42,z=.36)=>{for(const y of[-.6,0,.6])G.arrow([x+.45,y,z],[x,y,z],.022,'#ff9e0d');G.label('sun',[x+.2,-.9,z],'ضوء الشمس')};
 const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};
 const slide=(id,min,max,step,val,lab)=>`<label class="r" for="${id}"><span>${lab}</span><b id="${id}v"></b></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
-const press=(list,on)=>list.forEach((id,i)=>{$(id).classList.toggle('on',i===on);$(id).setAttribute('aria-pressed',i===on)});
+const press=(list,on)=>list.forEach((id,i)=>{const e=$(id);if(!e)return;e.classList.toggle('on',i===on);e.setAttribute('aria-pressed',i===on)});
 /* moon phase as seen from the northern hemisphere */
 const PH=['محاق','هلال جديد','تربيع أول','أحدب أول','بدر','أحدب أخير','تربيع أخير','هلال أخير'];
 const phName=f=>{const d=a=>Math.abs(((f-a+.5)%1+1)%1-.5);for(const[a,i]of[[0,0],[.25,2],[.5,4],[.75,6]])if(d(a)<.03)return PH[i];return PH[f<.25?1:f<.5?3:f<.75?5:7]};
