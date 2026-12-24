@@ -184,16 +184,35 @@ function track(){const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const 
   if(q){const g=3.3/size;q={R:q.R,t:V.mul(q.t,1/g)};pose=shift(q);anchored=true;
    const a=Math.atan2(q.R[0][1],q.R[0][0]);if(turn0!==null&&act?.turn&&stepNow?.k==='explore'){let d=a-turn0;d-=Math.round(d/TAU)*TAU;if(Math.abs(d)>.004&&Math.abs(d)<.6)act.turn(d)}turn0=a}}
  else{corners=null;anchored=false;turn0=null}}
+/* room mode: the viewer stands at the origin (x right, y forward, z up) and the phone's motion sensors turn the view */
+let room=false,ori=null,oriT=null,look=[0,0],oriOff=0,recenter=true;
+function onOri(e){if(e.alpha===null||e.beta===null||e.gamma===null)return;const a=e.alpha*D2R,b=e.beta*D2R,g=e.gamma*D2R,cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
+ const X=[cA*cG-sA*sB*sG,cG*sA+cA*sB*sG,-cB*sG],Y=[-cB*sA,cA*cB,sB],Z=[cG*sA*sB+cA*sG,sA*sG-cA*cG*sB,cB*cG],q=(screen.orientation?.angle??window.orientation??0)*D2R,c=Math.cos(q),s=Math.sin(q);
+ oriT=[V.sub(V.mul(X,c),V.mul(Y,s)),V.add(V.mul(X,s),V.mul(Y,c)),V.mul(Z,-1)]}
+async function askMotion(){try{if(typeof DeviceOrientationEvent!=='undefined')await DeviceOrientationEvent.requestPermission?.()}catch{}addEventListener('deviceorientation',onOri)}
+function roomPose(){let r,u,f;const a=look[0],e=look[1];
+ if(oriT){if(!ori)ori=oriT.map(v=>[...v]);let F=V.norm(V.add(ori[2],V.mul(V.sub(oriT[2],ori[2]),.35))),U=V.add(ori[1],V.mul(V.sub(oriT[1],ori[1]),.35)),X=V.norm(V.cross(F,U));U=V.cross(X,F);ori=[X,U,F];
+  if(recenter){const h=Math.abs(F[2])<.85?F:U;oriOff=Math.atan2(h[0],h[1]);look=[0,0];recenter=false}
+  const t=oriOff-look[0],c=Math.cos(t),s=Math.sin(t),z=v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];r=z(X);u=z(U);f=z(F)}
+ else{r=[Math.cos(a),-Math.sin(a),0];f=[Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)];u=V.cross(r,f)}
+ const W=view.w,H=view.h,vw=vid.videoWidth,vh=vid.videoHeight;if(mode==='ar'&&vw){const s=Math.max(W/vw,H/vh);cam={f:.88*Math.max(vw,vh),cx:vw/2,cy:vh/2,s,ox:(W-vw*s)/2,oy:(H-vh*s)/2}}else cam={f:1.55*Math.min(W,H*1.2),cx:W/2,cy:H/2,s:1,ox:0,oy:0};
+ return{R:[0,1,2].map(j=>[r[j],-u[j],f[j]]),t:[0,0,0]}}
+/* arrow at the edge of the screen that points to something outside the view */
+function guide(){const el=$('dir'),k=room&&stepNow?.k==='explore'&&act.seek?.();if(!k||!pose){el.hidden=true;return}
+ const q=proj(k.p),W=view.w,H=view.h;if(q[2]>0&&q[0]>40&&q[0]<W-40&&q[1]>70&&q[1]<H-40){el.hidden=true;return}
+ const R=pose.R,c=[0,1,2].map(i=>R[0][i]*k.p[0]+R[1][i]*k.p[1]+R[2][i]*k.p[2]),h=Math.atan2(c[0],c[2]),v=Math.atan2(-c[1],Math.hypot(c[0],c[2])),d=Math.abs(h)>.3||Math.abs(h)>Math.abs(v)?(h>0?'r':'l'):v>0?'u':'d';
+ el.hidden=false;el.className=d;const t={r:'→',l:'←',u:'↑',d:'↓'}[d];if(el.firstChild.textContent!==t)el.firstChild.textContent=t;if(el.lastChild.textContent!==k.n)el.lastChild.textContent=k.n}
 let scanId=null,scanT=0,lastT=0,lastD=0;
 function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.06,(ms-lastT)/1000);lastT=ms;now+=calm?0:dt;
  const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);view={w:W,h:H,k:1};if(!W||!H)return;
- if(mode==='ar'){if(ms-lastD>45){lastD=ms;track()}
+ if(room){anchored=false;corners=null;pose=roomPose();const t=$('toast');t.hidden=!!oriT||stepNow?.k!=='explore';t.textContent='اسحبي الشاشة لتلفّي حولك.'}
+ else if(mode==='ar'){$('toast').textContent='وجّهي الكاميرا إلى البطاقة ليثبت النموذج عليها.';if(ms-lastD>45){lastD=ms;track()}
   if(anchored&&looking){looking=false;$('aim').hidden=true;flow.next()}
   if(!anchored)pose=looking?null:floatPose();
   $('toast').hidden=looking||anchored;
   if(looking&&ms-lookT>9000&&$('skip'))$('skip').hidden=false}
  else pose=floatPose();
- act?.tick?.(dt);draw(W,H,dp);scan(dt)}
+ vid.style.opacity=room&&act?.dim?.()||1;act?.tick?.(dt);draw(W,H,dp);scan(dt);guide()}
 function draw(W,H,dp){if(!gl)return;if(cv.width!==(W*dp|0)||cv.height!==(H*dp|0)){cv.width=W*dp|0;cv.height=H*dp|0}
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);labUse=new Set();later=[];
  if(pose&&act){const{R,t}=pose,sx=2*cam.f*cam.s/W,sy=2*cam.f*cam.s/H,ox=2*(cam.cx*cam.s+cam.ox)/W-1,oy=1-2*(cam.cy*cam.s+cam.oy)/H,n=.05,fr=90,A=(fr+n)/(fr-n),B=-2*fr*n/(fr-n);
@@ -202,7 +221,7 @@ function draw(W,H,dp){if(!gl)return;if(cv.width!==(W*dp|0)||cv.height!==(H*dp|0)
  for(const k in labs)if(!labUse.has(k)){labs[k].remove();delete labs[k]}}
 /* aiming: hold the ring over a target for a moment; a tap does the same */
 const targets=()=>act?.targets&&stepNow?.k==='explore'&&pose?act.targets():[];
-function scan(dt){const T=targets(),el=$('ret');el.hidden=!(T.length&&mode==='ar'&&anchored);if(el.hidden){scanT=0;return}
+function scan(dt){const T=targets(),el=$('ret');el.hidden=!(T.length&&(room||mode==='ar'&&anchored));if(el.hidden){scanT=0;return}
  const x=view.w/2,y=view.h*.45;let best=null,bd=1e9;for(const t of T){const q=proj(t.p),d=Math.hypot(q[0]-x,q[1]-y);if(d<Math.max(34,pxR(t.p,t.r)*1.15)&&d<bd){bd=d;best=t}}
  if(best?.id!==scanId){scanId=best?.id??null;scanT=0;el.classList.remove('hit')}
  if(best&&scanT>=0){scanT+=dt;if(scanT>.8){scanT=-1;el.classList.add('hit');act.scan(best.id)}}el.style.setProperty('--p',scanT<0?1:scanT/.8)}
@@ -214,7 +233,7 @@ cv.onpointerdown=e=>{if(!pose||!act)return;const r=cv.getBoundingClientRect(),x=
 cv.onpointermove=e=>{if(!fingers.has(e.pointerId))return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;fingers.set(e.pointerId,[x,y]);if(!grab||!pose)return;
  if(grab.z){const[a,b]=[...fingers.values()];if(b&&!anchored)zoom=clamp(grab.zoom*Math.hypot(a[0]-b[0],a[1]-b[1])/grab.z,.6,3);return}
  if(grab.h){const q=onPlane(x,y,grab.h.p[2]);if(q)grab.h.drag(q[0]+0,q[1]);return}
- if(grab.view){yaw+=(x-grab.x)*.008;pitch=clamp(pitch-(y-grab.y)*.006,.12,1.42)}grab.x=x;grab.y=y};
+ if(grab.view&&room){look[0]-=(x-grab.x)*.005;look[1]=clamp(look[1]+(y-grab.y)*.005,-1.3,1.45)}else if(grab.view){yaw+=(x-grab.x)*.008;pitch=clamp(pitch-(y-grab.y)*.006,.12,1.42)}grab.x=x;grab.y=y};
 cv.onpointerup=cv.onpointercancel=e=>{const g=grab;fingers.delete(e.pointerId);grab=null;if(g?.h){g.h.drop?.();return}if(!g||g.h||g.z||!pose||e.type!=='pointerup')return;if(Math.hypot(g.x-g.x0,g.y-g.y0)>8)return;
  let b=null,bd=1e9;for(const t of targets()){const q=proj(t.p),d=Math.hypot(q[0]-g.x,q[1]-g.y);if(d<Math.max(40,pxR(t.p,t.r)*1.3)&&d<bd){bd=d;b=t}}
  if(b)act.scan(b.id);else if(stepNow?.k==='explore'&&act.tap){const q=onPlane(g.x,g.y,act.ground||0);if(q)act.tap(q[0],q[1])}};

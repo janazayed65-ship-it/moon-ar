@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>رحلة استكشاف الفضاء</title>
-<meta name="claude:search" content="مشهد إطلاق صاروخ مع قصص رواد الفضاء السعوديين، وخمسة عشر نشاط واقع معزز لفصل استكشاف الفضاء، الصف الأول المتوسط. توجه الطالبة الكاميرا إلى بطاقة مطبوعة فتظهر الفصول والكسوف والمد والكواكب والنجوم والمجرات، وتفكر تفكيرًا ناقدًا ثم تقرأ تغذية راجعة. شاشة داكنة بمجسمات ثلاثية الأبعاد. AR space science activities.">
+<meta name="claude:search" content="مشهد إطلاق صاروخ مع قصص رواد الفضاء السعوديين، وسبعة عشر نشاط واقع معزز لفصل استكشاف الفضاء، الصف الأول المتوسط. توجه الطالبة الكاميرا إلى بطاقة مطبوعة فتظهر الفصول والكسوف والمد والكواكب والنجوم والمجرات، وتفكر تفكيرًا ناقدًا ثم تقرأ تغذية راجعة. شاشة داكنة بمجسمات ثلاثية الأبعاد. AR space science activities.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #aim i:nth-child(3){bottom:0;left:0;border-width:0 0 5px 5px}#aim i:nth-child(4){bottom:0;right:0;border-width:0 5px 5px 0}
 #ret{--p:0;position:absolute;left:50%;top:45%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:conic-gradient(#ff6b45 calc(var(--p)*360deg),#ffffff90 0);-webkit-mask:radial-gradient(circle,#000 4px,#0000 5px 25px,#000 26px);mask:radial-gradient(circle,#000 4px,#0000 5px 25px,#000 26px)}
 #ret.hit{background:#57d39b}
+#dir{position:absolute;display:flex;gap:8px;align-items:center;background:#d8431f;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;pointer-events:none}#dir[hidden]{display:none}#dir b{font-size:24px;line-height:1}#dir.r{right:10px;top:45%;flex-direction:row-reverse}#dir.l{left:10px;top:45%;flex-direction:row-reverse}#dir.r{flex-direction:row}#dir.u{left:50%;top:66px;transform:translateX(-50%)}#dir.d{left:50%;bottom:34px;transform:translateX(-50%)}
 #toast{position:absolute;top:62px;right:12px;max-width:calc(100% - 24px);background:#0f1719dd;border-radius:10px;padding:5px 12px;font-size:14px}
 </style>
 <main id="stage" aria-label="مشهد الواقع المعزز">
@@ -46,6 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div id="aim" hidden><i></i><i></i><i></i><i></i></div><div id="ret" hidden></div>
   <div id="top"><b id="ttl">رحلة استكشاف الفضاء</b><button id="exit" hidden>كل الأنشطة</button></div>
   <div id="win" hidden><span id="wt"></span><canvas id="wc" width="184" height="184"></canvas><strong id="wx"></strong></div>
+  <div id="dir" hidden><b></b><span></span></div>
   <div id="toast" role="status" hidden>وجّهي الكاميرا إلى البطاقة ليثبت النموذج عليها.</div>
 </main>
 <style>
@@ -82,10 +84,10 @@ figure{float:right;width:128px;margin:0 0 4px 12px;text-align:center}figure img{
 #card{position:fixed;inset:0;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
 #card svg{width:min(92vw,66vh);height:auto}#card p{margin:0;max-width:52ch}
 </style>
-<section id="sheet" aria-live="polite"><h1>رحلة استكشاف الفضاء</h1><p>خمسة عشر نشاطًا تقفين فيها أمام الفضاء، وتفكرين مثل العالمات.</p></section>
+<section id="sheet" aria-live="polite"><h1>رحلة استكشاف الفضاء</h1><p>سبعة عشر نشاطًا تقفين فيها أمام الفضاء، وتفكرين مثل العالمات.</p></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="engine.js?v=8"></script>
-<script src="activities.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="engine.js?v=9"></script>
+<script src="activities.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
