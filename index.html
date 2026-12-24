@@ -30,6 +30,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .lab.hot{background:var(--hot)}.lab.ok{background:var(--good)}
 #top{position:absolute;top:0;inset-inline:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;pointer-events:none}
 #top>*{pointer-events:auto}#top b{background:#0f1719cc;border-radius:10px;padding:4px 12px}
+#tools{display:flex;gap:6px;flex:none}#read,#mute{width:44px;padding:0}
 #top button{background:#0f1719cc;color:#fff;border-color:#ffffff88}
 #win{position:absolute;bottom:32px;right:12px;pointer-events:none;background:#0b0f10ee;border:2px solid #f4f0e6;border-radius:14px;padding:7px 9px;text-align:center;font-size:13px;line-height:1.4;width:138px}
 #win canvas{display:block;width:92px;height:92px;margin:4px auto}#win strong{display:block;font-size:15px}
@@ -46,7 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <main id="stage" aria-label="مشهد الواقع المعزز">
   <video id="cam" playsinline muted hidden></video><canvas id="gl"></canvas><div id="labels"></div>
   <div id="aim" hidden><i></i><i></i><i></i><i></i></div><div id="ret" hidden></div>
-  <div id="top"><b id="ttl">رحلة استكشاف الفضاء</b><button id="exit" hidden>كل الأنشطة</button></div>
+  <div id="top"><b id="ttl">رحلة استكشاف الفضاء</b><span id="tools"><button id="read" aria-label="اقرئي لي الشاشة" hidden></button><button id="mute" aria-label="كتم الصوت"></button><button id="exit" hidden>كل الأنشطة</button></span></div>
   <div id="win" hidden><span id="wt"></span><canvas id="wc" width="184" height="184"></canvas><strong id="wx"></strong></div>
   <canvas id="rad" width="208" height="208" aria-hidden="true" hidden></canvas>
   <div id="dir" hidden><b></b><span></span></div>
@@ -88,8 +89,9 @@ figure{float:right;width:128px;margin:0 0 4px 12px;text-align:center}figure img{
 </style>
 <section id="sheet" aria-live="polite"><h1>رحلة استكشاف الفضاء</h1><p>اثنان وعشرون نشاطًا تقفين فيها أمام الفضاء، وتفكرين مثل العالمات.</p></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="engine.js?v=14"></script>
-<script src="activities.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="engine.js?v=15"></script>
+<script src="activities.js?v=15"></script>
+<script src="sound.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
