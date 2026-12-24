@@ -74,7 +74,7 @@ const SON={8:A=>200*Math.pow(5,(A.T-3000)/12000),22:A=>880*Math.pow(2,-A.err()*4
  hook(A17,'tick',s=>s.ft,(s,o)=>{if(s.f>=0&&o<1.7&&s.ft>=1.7)P(SOL[s.f][4]?'land':'gas')});
  hook(A18,'begin',null,()=>P('alarm'));hook(A18,'push',s=>!!s.b&&!s.end,(s,ok,k)=>ok&&P('thrust',k>0));
  hook(A18,'tick',s=>s.end,(s,e)=>{if(!e&&s.end)P(Math.hypot(...s.b.p)<1?'fall':'away')});
- hook(A20,'ask',null,s=>{P('robot');snd.later(()=>{if(act===s&&s.st==='ask'&&arVoice())speak(s.c.t,.55)},650)});
+ hook(A20,'ask',null,s=>{P('robot');snd.later(()=>{if(act===s&&s.st==='ask'&&snd.on&&arVoice())speak(s.c.t,.55)},650)});
  hook(A20,'judge',null,s=>P(s.st==='proof'?'robotOk':'no'));
  hook(A20,'scan',s=>s.st,(s,b)=>{if(b==='proof'&&s.st!=='end')P(s.st==='proof'?'no':'robotSad')});hook(A20,'end',null,()=>P('robotOk'));
  hook(A21,'set',s=>s.b,(s,b)=>{if(s.b!==b)P('band',s.b)});hook(A21,'shoot',null,(s,_,b)=>P('band',b));
@@ -92,7 +92,7 @@ const readSheet=()=>{const out=[];sheet.querySelectorAll('h1,h2,p,.box,.tag,.opt
 const icon=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto">${p}</svg>`;
 {const b=$('mute'),r=$('read'),SP='<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>';try{snd.on=localStorage.getItem('space-snd')!=='0'}catch{}
  const paint=()=>{b.innerHTML=icon(SP+(snd.on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'));b.setAttribute('aria-label',snd.on?'كتم الصوت':'تشغيل الصوت');b.setAttribute('aria-pressed',!snd.on)};paint();
- b.onclick=()=>{if(snd.on){hush();snd.bg(null);snd.on=false;if(audio)audio.suspend?.()}else{snd.on=true;snd.start();SFX.goal(1)}try{localStorage.setItem('space-snd',snd.on?'1':'0')}catch{}paint()};
+ b.onclick=()=>{if(snd.on){hush();window.tutorHide?.();snd.bg(null);snd.on=false;if(audio)audio.suspend?.()}else{snd.on=true;snd.start();SFX.goal(1)}try{localStorage.setItem('space-snd',snd.on?'1':'0')}catch{}paint()};
  r.innerHTML=icon('<path d="M4 5h9M4 10h7M4 15h5" /><path d="M13 14v3h2l3 2.5v-8L15 14z" fill="currentColor"/><path d="M20.5 13.5a3.5 3.5 0 0 1 0 4"/>');
  r.onclick=()=>{try{if(speechSynthesis.speaking){hush();return}}catch{}speak(readSheet())};
  const v=()=>{r.hidden=!arVoice()};v();try{speechSynthesis.addEventListener('voiceschanged',v)}catch{}}
