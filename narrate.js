@@ -14,13 +14,14 @@ const NAR={on:false,run:0,key:'',list:[],a:null,el:null,
  mount(key,list){this.halt();this.key=key;this.list=list;this.face(false);const b=$('nr');if(!b)return;b.onclick=()=>{if(b.classList.contains('on')){this.on=false;this.halt()}else{this.on=true;this.start()}};if(this.on)this.w=setTimeout(()=>this.start(),450)},
  msg(t){const m=$('nm');if(m){m.textContent=t;m.hidden=!t}},
  none(){this.halt();this.on=false;const u=navigator.userAgent;this.msg('لا يوجد صوت عربي في هذا الجهاز. '+(/android/i.test(u)?'أضيفي اللغة العربية من إعدادات الجوال، في قسم «تحويل النص إلى كلام».':/iphone|ipad/i.test(u)?'أضيفي صوتًا عربيًا من الإعدادات، في قسم «المحتوى المنطوق» ضمن تسهيلات الاستخدام.':'افتحي الرابط في متصفح Edge، أو على جوالك.'))},
+ late(){this.halt();this.on=false;this.msg('لم يبدأ الصوت. تأكدي من الإنترنت ومن رفع صوت الجوال، ثم اضغطي الزر مرة ثانية.')},
  start(){this.halt();const me=this.run;this.msg('');this.face(true);
   if(NCLIP[this.key]){const a=this.a=new Audio(NCLIP[this.key]);a.onended=()=>{if(me===this.run)this.halt()};a.play().catch(()=>{if(me===this.run)this.talk(me)});return}
   this.talk(me)},
  talk(me){let vs=[];try{vs=speechSynthesis.getVoices()}catch{}if(!window.speechSynthesis||vs.length&&!arVoice())return this.none();
   const L=typeof this.list==='function'?this.list():this.list,Q=[];for(const x of L)(this.say(x.t).match(/[^.؟!:]+[.؟!:]*/g)||[]).forEach((t,i)=>t.trim()&&Q.push({t:t.trim(),el:x.el,f:i?null:x.f}));
   let i=0,began=false;const next=()=>{if(me!==this.run)return;if(i>=Q.length){this.halt();return}const q=Q[i++];q.f?.();if(q.el!==this.el)this.mark(q.el);let ok=false;const u=speak(q.t,1,.9),go=()=>{if(ok||me!==this.run)return;ok=true;clearTimeout(this.w);this.w=setTimeout(next,140)};u.onstart=()=>{began=true};u.onend=go;
-   u.onerror=()=>{if(me===this.run&&!began)this.none();else go()};clearTimeout(this.w);this.w=setTimeout(()=>{if(me!==this.run||ok)return;if(!began)this.none();else go()},began?4000+q.t.length*160:4000)};next()}
+   u.onerror=()=>{if(me===this.run&&!began)this.late();else go()};clearTimeout(this.w);this.w=setTimeout(()=>{if(me!==this.run||ok)return;if(!began)this.late();else go()},began?4000+q.t.length*160:8000)};next()}
 };
 addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA')NAR.halt()});
 addEventListener('visibilitychange',()=>{if(document.hidden)NAR.halt()});
