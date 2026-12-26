@@ -1,11 +1,16 @@
 /* قارئ الشرح: يقرأ خطوات الجلسة جملة جملة، ويظلل ما يقرؤه.
-   لاستخدام صوت مسجّل: ضعي الملف في مجلد voice واكتبي اسمه هنا، مثل 's1-4a':'voice/s1-4a.mp3'.
-   المفاتيح: s1-1 إلى s1-9، والشرح جزآن: s1-4a وs1-4b. */
+   الملفات المسجلة في مجلد voice. كل خطوة لها ملف أو أكثر بالترتيب.
+   في خطوة الفصول ينتقل المجسم إلى الفصل المكتوب مع الملف (0 الصيف، 1 الخريف، 2 الشتاء، 3 الربيع).
+   خطوة بلا ملف تُقرأ بصوت الجهاز. */
 "use strict";
-const NCLIP={};
+const NCLIP={'s1-1':['s1-1'],'s1-2':['s1-2'],'s1-3':['s1-3'],'s1-4a':['s1-4a'],'s1-4b':['s1-4b'],'s1-5':['s1-5'],'s1-6':['s1-6a',['s1-6b',0],['s1-6c',1],['s1-6d',2],['s1-6e',3],'s1-6f'],'s1-7':['s1-7'],'s1-8':['s1-8'],'s1-9':['s1-9']};
+/* الجلسات 2 إلى 10 والأنشطة: الأسماء تضاف هنا بعد وصول ملفاتها */
+const NDONE=[];for(const k of NDONE)NCLIP[k]=[k];
 const NAR={on:false,run:0,key:'',list:[],a:null,el:null,
- btn(){return `<div class="nar"><button id="nr" aria-pressed="false"></button><p id="nm" role="status" hidden></p></div>`},
- face(p){const b=$('nr');if(!b)return;b.setAttribute('aria-pressed',p);b.classList.toggle('on',p);b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${p?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg><span>${p?'أوقفي القراءة':'استمعي إلى هذه الخطوة'}</span>`},
+ /* الجلسات 2 إلى 10 والأنشطة يظهر زرها عندما يصل ملفها فقط */
+ can(k){return !!NCLIP[k]},
+ btn(t='استمعي إلى هذه الخطوة'){this.lab=t;return `<div class="nar"><button id="nr" aria-pressed="false"></button><p id="nm" role="status" hidden></p></div>`},
+ face(p){const b=$('nr');if(!b)return;b.setAttribute('aria-pressed',p);b.classList.toggle('on',p);b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${p?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg><span>${p?'أوقفي القراءة':this.lab}</span>`},
  mark(e){this.el?.classList.remove('rdg');this.el=e||null;if(e){e.classList.add('rdg');e.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}},
  halt(){this.run++;clearTimeout(this.w);this.a?.pause();this.a=null;hush();this.mark(null);this.face(false)},
  say(t){return t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/(\d)[.٫](?=\d)/g,'$1 فاصلة ').replace(/(^|\s)ص (?=\d)/g,'$1صفحة ').replace(/(\d)\s*[–-]\s*(\d)/g,'$1 إلى $2').replace(/[«»()▾◀✓]/g,' ').replace(/…/g,'').replace(/\s+/g,' ').trim()},
@@ -16,7 +21,7 @@ const NAR={on:false,run:0,key:'',list:[],a:null,el:null,
  none(){this.halt();this.on=false;const u=navigator.userAgent;this.msg('لا يوجد صوت عربي في هذا الجهاز. '+(/android/i.test(u)?'أضيفي اللغة العربية من إعدادات الجوال، في قسم «تحويل النص إلى كلام».':/iphone|ipad/i.test(u)?'أضيفي صوتًا عربيًا من الإعدادات، في قسم «المحتوى المنطوق» ضمن تسهيلات الاستخدام.':'افتحي الرابط في متصفح Edge، أو على جوالك.'))},
  late(){this.halt();this.on=false;this.msg('لم يبدأ الصوت. تأكدي من الإنترنت ومن رفع صوت الجوال، ثم اضغطي الزر مرة ثانية.')},
  start(){this.halt();const me=this.run;this.msg('');this.face(true);
-  if(NCLIP[this.key]){const a=this.a=new Audio(NCLIP[this.key]);a.onended=()=>{if(me===this.run)this.halt()};a.play().catch(()=>{if(me===this.run)this.talk(me)});return}
+  const C=NCLIP[this.key];if(C){if(act===LEC&&LEC.sc!=='sea'&&!LEC.play)$('pl')?.click();const a=this.a=new Audio();a.preload='auto';let i=0;const go=()=>{if(me!==this.run)return;if(i>=C.length)return this.halt();const[f,k]=[].concat(C[i++]);if(k!==undefined&&act===LEC)LEC.season(k);a.src='voice/'+f+'.mp3';a.play().catch(()=>{if(me===this.run&&this.a){this.a=null;this.talk(me)}})};a.onended=go;go();return}
   this.talk(me)},
  talk(me){let vs=[];try{vs=speechSynthesis.getVoices()}catch{}if(!window.speechSynthesis||vs.length&&!arVoice())return this.none();
   const L=typeof this.list==='function'?this.list():this.list,Q=[];for(const x of L)(this.say(x.t).match(/[^.؟!:]+[.؟!:]*/g)||[]).forEach((t,i)=>t.trim()&&Q.push({t:t.trim(),el:x.el,f:i?null:x.f}));

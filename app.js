@@ -14,13 +14,14 @@ const flow={
  A:null,i:-1,tries:0,ans:{},text:'',hint:'',
  open(a){if(LES.divert(a))return;LES.scene();NAR.halt();snd.play('open');room=!!a.room;look=[0,0];recenter=true;scanId=null;this.A=a;act=a;a.reset();this.i=-1;this.tries=0;this.ans={};this.text='';this.hint='';stepNow=null;orig=a.orig||[0,0,0];size=a.size||3.3;yaw=a.yaw??-.3;pitch=a.pitch??.85;zoom=1;turn0=null;win(null);
   $('ttl').textContent=(a.id&&a.id<13?ar(a.id)+'. ':'')+a.title;$('exit').hidden=false;$('exit').textContent=LES.ctx?'إلى الجلسة':'كل الأنشطة';if(location.hash!=='#a'+a.id)history.replaceState(null,'','#a'+a.id);
-  sheet.innerHTML=`<h1>${a.title}</h1><p class="s">${a.meta||`المهارة: ${a.skill}. ${a.who}، ${ar(a.min)} ${a.min<11?'دقائق':'دقيقة'}.`}</p><p>${a.intro}</p>${a.adapt?ADAPT.top(a):''}${a.warn?`<div class="box">${a.warn}</div>`:''}<p id="note" class="s" role="status" hidden></p><div class="row"><button class="go" id="bCam">ابدئي بالكاميرا</button><button id="b3d">ابدئي بلا كاميرا${room?' (لن تري غرفتك)':''}</button></div>`;
+  sheet.innerHTML=(NAR.can('a'+a.id)?NAR.btn('استمعي إلى المهمة'):'')+`<h1>${a.title}</h1><p class="s">${a.meta||`المهارة: ${a.skill}. ${a.who}، ${ar(a.min)} ${a.min<11?'دقائق':'دقيقة'}.`}</p><p>${a.intro}</p>${a.adapt?ADAPT.top(a):''}${a.warn?`<div class="box">${a.warn}</div>`:''}<p id="note" class="s" role="status" hidden></p><div class="row"><button class="go" id="bCam">ابدئي بالكاميرا</button><button id="b3d">ابدئي بلا كاميرا${room?' (لن تري غرفتك)':''}</button></div>`;
+  if(NAR.can('a'+a.id))NAR.mount('a'+a.id,()=>NAR.collect(sheet));
   if(a.adapt)ADAPT.wire(a);
   $('bCam').onclick=async e=>{const b=e.currentTarget;if(room)await askMotion();if(await openCam(b,t=>{$('note').textContent=t;$('note').hidden=false})){if(anchored||room){recenter=true;$('toast').hidden=true;this.next();return}looking=true;lookT=performance.now();$('aim').hidden=false;
    sheet.innerHTML='<h2>وجّهي الكاميرا إلى المربع الأسود في البطاقة.</h2><p class="s">اجعليه كاملًا داخل الإطار، في مكان مضيء.</p><div class="row"><button id="skip" hidden>تابعي بلا بطاقة</button></div>';
    $('skip').onclick=()=>{looking=false;$('aim').hidden=true;this.next()}}};
   $('b3d').onclick=async()=>{stopCam();if(room){await askMotion();recenter=true}mode='3d';this.next()};sheet.scrollTop=0},
- next(){hush();this.i++;this.show()},
+ next(){NAR.halt();this.i++;this.show()},
  show(){const s=stepNow=this.A.steps[this.i];sheet.scrollTop=0;if(!s)return this.result();const h=this.hint?`<div class="box">${this.hint}</div>`:'';if(s.k!=='explore')this.hint='';this[s.k](s,h)},
  one(s,h){const pic=s.pics;sheet.innerHTML=h+`<h2>${s.q}</h2>${s.sub?`<p class="s">${s.sub}</p>`:''}<div class="${pic?'pics':'opts'}">${s.opts.map((o,i)=>`<button data-i="${i}">${pic?'<canvas width="88" height="88"></canvas>':''}${o}</button>`).join('')}</div>`;
   sheet.querySelectorAll('[data-i]').forEach(b=>{if(pic)pic[b.dataset.i](b.firstChild);b.onclick=()=>{this.ans[s.id]=+b.dataset.i;this.next()}})},
