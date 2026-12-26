@@ -60,7 +60,7 @@ function hub(){if(LES.ctx)return LES.back();LES.scene();hush();window.tutorHide?
  $('b0').onclick=()=>flow.open(A0);$('bRoom').onclick=()=>flow.open(A19);$('bBot').onclick=()=>flow.open(A20);$('bCard').onclick=()=>{$('card').hidden=false;$('cClose').focus()};sheet.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>flow.open(byId(+b.dataset.a)))}
 $('cClose').onclick=()=>{$('card').hidden=true};$('exit').onclick=()=>act===HUB||act===LEC?LES.go(''):hub();
 const route=()=>{const h=location.hash,m=/^#a(\d+)$/.exec(h),a=m&&byId(+m[1]),s=/^#s(\d+)(?:-(\d+))?$/.exec(h),n=LES.next;LES.next=null;LES.ctx=n&&a&&a.id===n.a?n:null;
- if(a){if(flow.A!==a||act!==a)flow.open(a)}else if(s)LES.show(+s[1],+s[2]||0);else if(h==='#list')hub();else if(h==='#me')LES.me();else if(/^#t\d$/.test(h))LES.teacher(+h[2]);else LES.home()};
+ if(a){if(flow.A!==a||act!==a)flow.open(a)}else if(s)LES.show(+s[1],+s[2]||0);else if(h==='#list')hub();else if(h==='#me')LES.me();else if(/^#t\d+$/.test(h))LES.teacher(+h.slice(2));else if(h==='#cert')LES.cert();else if(h==='#hi'||!h&&!WEL.seen())WEL.open();else LES.home()};
 addEventListener('hashchange',route);
 const so=new ResizeObserver(()=>$('stage').style.setProperty('--sh',Math.max(0,sheet.offsetHeight-22)+'px'));so.observe(sheet);
 route();if(!gl){const p=document.createElement('p');p.textContent='هذا المتصفح لا يدعم الرسم ثلاثي الأبعاد.';sheet.prepend(p)}

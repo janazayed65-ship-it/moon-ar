@@ -11,7 +11,7 @@ const SES=[
  {t:'السماء والنجوم',g:'ما الذي يخبرنا به لون النجم؟',p:'59–60',a:[16,8,18],c:['#ffe58a','#d99a12'],full:1},
  {t:'حياة النجوم والمجرات',g:'هل تعيش النجوم إلى الأبد؟',p:'60–63',a:[9,10],c:['#ff9d7a','#b23a2c'],full:1},
  {t:'رسالة من الماضي',g:'هل يمكن أن نرى نجمًا لم يعد موجودًا؟',p:'56 و64–65',a:[11,14,20],c:['#cfa9f0','#643f9e'],full:1},
- {t:'مستعمرتنا الفضائية',g:'أين نعيش إذا غادرنا الأرض؟',p:'66–67',a:[12],c:['#ef8a5c','#96391c']}];
+ {t:'مستعمرتنا الفضائية',g:'أين نعيش إذا غادرنا الأرض؟',p:'66–67',a:[12],c:['#ef8a5c','#96391c'],full:1}];
 const STEP1=['الأهداف','التهيئة','الانطلاق','الشرح','النشاط','الفصول','الخلاصة','التقويم','الختام'];
 const STP={1:STEP1};
 const FN={1:['goals','warm','launch','lec','act1','sea','sum','quiz','end']};
@@ -64,9 +64,10 @@ const LES={ctx:null,st:{},sub:0,s:1,
  home(){const P=SES.map((_,i)=>this.pct(i)),cur=P.findIndex(x=>x<1),n=P.filter(x=>x===1).length,H=112,X=i=>i%2?22:78;
   let d='';SES.forEach((_,i)=>{const x=X(i),y=i*H+56;d+=i?` C${X(i-1)} ${y-H*.45} ${x} ${y-H*.55} ${x} ${y}`:`M${x} ${y}`});
   const row=(S,i)=>`<button class="stn ${i%2?'ev':''} ${P[i]===1?'dn':''}" style="top:${i*H}px" data-go="#s${i+1}"><i style="--a:${S.c[0]};--b:${S.c[1]};--p:${Math.round(P[i]*100)}">${art(i)}<em>${P[i]===1?'✓':i+1}</em>${i===cur?'<svg class="rk" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2c9 9 11 20 11 30v10H9V32C9 22 11 11 20 2z" fill="#f4f0e6"/><circle cx="20" cy="24" r="5" fill="#2a84bd"/><path d="M9 32 2 46l7-3zM31 32l7 14-7-3z" fill="#d8431f"/><path d="M14 43h12l-6 15z" fill="#ffb52e"/></svg>':''}</i><span><b>${S.t}</b><small>${S.g}</small></span></button>`;
-  this.page(`<header class="hd"><h1>رحلة استكشاف الفضاء</h1><p>عشر محطات، من الأرض إلى أبعد المجرات. ${n?`أكملتِ ${n===1?'واحدة':n===2?'اثنتين':n} منها.`:'محطتك الأولى تنتظرك.'}</p><button class="go" data-go="#s${(cur<0?0:cur)+1}">${P[cur<0?0:cur]>0?'أكملي':'ابدئي'}: ${SES[cur<0?0:cur].t}</button></header>
+  this.page(`<header class="hd"><h1>رحلة استكشاف الفضاء</h1><p>عشر محطات، من الأرض إلى أبعد المجرات. ${n?n===SES.length?'أكملتِها كلها. أحسنتِ!':`أكملتِ ${n===1?'واحدة':n===2?'اثنتين':n} منها.`:'محطتك الأولى تنتظرك.'}</p><button class="go" data-go="${cur<0?'#cert':'#s'+(cur+1)}">${cur<0?'شهادتي':`${P[cur]>0?'أكملي':'ابدئي'}: ${SES[cur].t}`}</button></header>
+  <button class="lp0" data-go="#a0"><svg viewBox="0 0 80 80" aria-hidden="true">${WLC[2].i}</svg><span><b>منصة الإطلاق</b><small>${this.did(0)?'أقلعتِ من هنا. أطلقي الصاروخ مرة أخرى متى شئتِ.':'من هنا يبدأ كل شيء: عبّئي الوقود، وأطلقي الصاروخ.'}</small></span></button>
   <div class="map1" style="height:${SES.length*H}px"><svg viewBox="0 0 100 ${SES.length*H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#f4f0e6" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${SES.map(row).join('')}</div>
-  <div class="tiles"><button data-go="#me"><b>ملفي</b><small>مساري وإجاباتي وسؤالي العلمي</small></button><button data-go="#list"><b>كل الأنشطة</b><small>22 نشاطًا بالواقع المعزز</small></button><button id="bk"><b>بطاقة المسح</b><small>المربع الأسود الذي تظهر فوقه المجسمات</small></button><button data-go="#t1"><b>ركن المعلمة</b><small>الاستراتيجيات وخطوات التنفيذ</small></button></div>
+  <div class="tiles"><button data-go="#me"><b>ملفي</b><small>مساري وإجاباتي وسؤالي العلمي</small></button><button data-go="#list"><b>كل الأنشطة</b><small>22 نشاطًا بالواقع المعزز</small></button><button id="bk"><b>بطاقة المسح</b><small>المربع الأسود الذي تظهر فوقه المجسمات</small></button><button data-go="#hi"><b>جولة الترحيب</b><small>المعلمة نورة تعرّفك بالرحلة</small></button><button data-go="#cert"><b>شهادتي</b><small>تظهر بعد إنهاء المحطات العشر</small></button><button data-go="#t1"><b>ركن المعلمة</b><small>الاستراتيجيات وخطوات التنفيذ</small></button></div>
   <div id="inst" class="note" hidden><b>أضيفي الرحلة إلى شاشة جوالك</b><p id="instt"></p><button id="insb" hidden>أضيفي التطبيق</button></div>`,'home');
   $('bk').onclick=()=>{$('card').hidden=false;$('cClose').focus()};PWA.paint()},
  /* ---- الجلسة ---- */
@@ -142,7 +143,7 @@ const LES={ctx:null,st:{},sub:0,s:1,
   <section class="cd"><h2>قبل الحصة</h2><ul class="ob">${T.b.map(x=>`<li>${x}</li>`).join('')}</ul></section>
   <section class="cd"><h2>الإجابات المتوقعة</h2><p>في دليل المعلمة فقط، لأن هذا التطبيق مفتوح للطالبات.</p></section>`,'les')}
 };
-const wipeAll=()=>{for(const k of['space-done','space-q','space-pre','space-post','space-adapt','space-les'])try{localStorage.removeItem(k)}catch{}done=[];ADAPT.read();LES.read();flow.text=''};
+const wipeAll=()=>{for(const k of['space-done','space-q','space-pre','space-post','space-adapt','space-les','space-hi'])try{localStorage.removeItem(k)}catch{}done=[];ADAPT.read();LES.read();flow.text=''};
 /* ---- التثبيت على الجوال ---- */
 const PWA={ev:null,on:/github\.io$|^127\.|^localhost/.test(location.hostname),
  paint(){const b=$('inst');if(!b||!this.on||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(!ios&&!this.ev)return;b.hidden=false;
