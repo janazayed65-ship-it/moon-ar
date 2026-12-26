@@ -4,8 +4,8 @@
    إن تعذر تشغيل الملف قرأ الجهاز النص بصوته. */
 "use strict";
 const NCLIP={'s1-1':['s1-1'],'s1-2':['s1-2'],'s1-3':['s1-3'],'s1-4a':['s1-4a'],'s1-4b':['s1-4b'],'s1-5':['s1-5'],'s1-6':['s1-6a',['s1-6b',0],['s1-6c',1],['s1-6d',2],['s1-6e',3],'s1-6f'],'s1-7':['s1-7'],'s1-8':['s1-8'],'s1-9':['s1-9']};
-/* الجلستان 2 و3 والأنشطة وأهداف الجلسات: ملف واحد لكل صفحة، واسمه هو رمزها */
-const NDONE=['s2','s2-2','s2-3','s2-4','s2-5','s2-6','s2-6b','s2-7','s2-7b','s2-8','s2-9','s2-10','s2-11','s3','s3-2','s3-3','s3-4','s3-4b','s3-5','s3-5b','s3-6','s3-7','s3-8','s3-9','s3-10','s4','s5','s6','s7','s8','s9','s10','a0','a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24','a25'];for(const k of NDONE)NCLIP[k]=[k];
+/* الجلسات من 2 إلى 4 والأنشطة وأهداف الجلسات: ملف واحد لكل صفحة، واسمه هو رمزها */
+const NDONE=['s2','s2-2','s2-3','s2-4','s2-5','s2-6','s2-7','s2-8','s2-9','s2-10','s2-11','s3','s3-2','s3-3','s3-4','s3-5','s3-6','s3-7','s3-8','s3-9','s3-10','s4','s4-2','s4-3','s4-4','s4-5','s4-6','s4-7','s4-8','s4-9','s4-10','s5','s6','s7','s8','s9','s10','a0','a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24','a25'];for(const k of NDONE)NCLIP[k]=[k];
 const NAR={on:false,run:0,key:'',list:[],a:null,el:null,
  /* الجلسات 2 إلى 10 والأنشطة يظهر زرها عندما يصل ملفها فقط */
  can(k){return !!NCLIP[k]},
@@ -20,7 +20,7 @@ const NAR={on:false,run:0,key:'',list:[],a:null,el:null,
  msg(t){const m=$('nm');if(m){m.textContent=t;m.hidden=!t}},
  none(){this.halt();this.on=false;const u=navigator.userAgent;this.msg('لا يوجد صوت عربي في هذا الجهاز. '+(/android/i.test(u)?'أضيفي اللغة العربية من إعدادات الجوال، في قسم «تحويل النص إلى كلام».':/iphone|ipad/i.test(u)?'أضيفي صوتًا عربيًا من الإعدادات، في قسم «المحتوى المنطوق» ضمن تسهيلات الاستخدام.':'افتحي الرابط في متصفح Edge، أو على جوالك.'))},
  late(){this.halt();this.on=false;this.msg('لم يبدأ الصوت. تأكدي من الإنترنت ومن رفع صوت الجوال، ثم اضغطي الزر مرة ثانية.')},
- start(){this.halt();const me=this.run;this.msg('');this.face(true);
+ start(){this.halt();const me=this.run;this.msg('');this.face(true);if(DK.key&&this.key==='d'+DK.key)return DK.speak(me);
   const C=NCLIP[this.key];if(C){if(act===LEC&&LEC.sc!=='sea'&&!LEC.play)$('pl')?.click();const a=this.a=new Audio();a.preload='auto';let i=0;const go=()=>{if(me!==this.run)return;if(i>=C.length)return this.halt();const[f,k]=[].concat(C[i++]);if(k!==undefined&&act===LEC)LEC.season(k);a.src='voice/'+f+'.mp3';a.play().catch(()=>{if(me===this.run&&this.a){this.a=null;this.talk(me)}})};a.onended=go;go();return}
   this.talk(me)},
  talk(me){let vs=[];try{vs=speechSynthesis.getVoices()}catch{}if(!window.speechSynthesis||vs.length&&!arVoice())return this.none();
