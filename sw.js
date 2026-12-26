@@ -1,5 +1,5 @@
 /* الشبكة أولًا، والنسخة المحفوظة عند انقطاع الإنترنت */
-const C='space-v29',F=['./','index.html','engine.js?v=29','activities.js?v=29','sound.js?v=29','adapt.js?v=29','narrate.js?v=29','goals.js?v=29','theme.js?v=29','lessons.js?v=29','lesson2.js?v=29','lesson3.js?v=29','lesson4.js?v=29','deck.js?v=29','app.js?v=29','tutor.js?v=29','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
+const C='space-v30',F=['./','index.html','engine.js?v=30','activities.js?v=30','sound.js?v=30','adapt.js?v=30','narrate.js?v=30','goals.js?v=30','theme.js?v=30','lessons.js?v=30','lesson2.js?v=30','lesson3.js?v=30','lesson4.js?v=30','lesson5.js?v=30','deck.js?v=30','app.js?v=30','tutor.js?v=30','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('space-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
