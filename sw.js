@@ -1,5 +1,5 @@
 /* الشبكة أولًا، والنسخة المحفوظة عند انقطاع الإنترنت */
-const C='space-v24',F=['./','index.html','engine.js?v=24','activities.js?v=24','sound.js?v=24','adapt.js?v=24','narrate.js?v=24','goals.js?v=24','lessons.js?v=24','app.js?v=24','tutor.js?v=24','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
+const C='space-v25',F=['./','index.html','engine.js?v=25','activities.js?v=25','sound.js?v=25','adapt.js?v=25','narrate.js?v=25','goals.js?v=25','lessons.js?v=25','app.js?v=25','tutor.js?v=25','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('space-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
