@@ -1,19 +1,13 @@
 /* الصوت: كل المؤثرات مولّدة داخل المتصفح بلا ملفات. الأصوات للتوضيح، فالفضاء الحقيقي بلا صوت. */
 "use strict";
 const snd={on:true,ctx:null,out:null,log:[],
- start(){if(!this.on||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(this.ctx!==audio){this.ctx=audio;const c=audio.createDynamicsCompressor(),g=audio.createGain();g.gain.value=2.7;g.connect(c);c.connect(audio.destination);this.out=g;this.bed=this.vo=null}if(audio.state!=='running'&&audio.resume)audio.resume().catch(()=>{});return audio}catch{return null}},
+ start(){if(!this.on||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(this.ctx!==audio){this.ctx=audio;const c=audio.createDynamicsCompressor(),g=audio.createGain();g.gain.value=2.7;g.connect(c);c.connect(audio.destination);this.out=g;this.vo=null}if(audio.state!=='running'&&audio.resume)audio.resume().catch(()=>{});return audio}catch{return null}},
  route(node,pan){const c=this.ctx;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(this.out)}else node.connect(this.out)},
  tone(f,d=.2,o={}){const c=this.start();if(!c)return;const t=c.currentTime+(o.t||0),s=c.createOscillator(),g=c.createGain(),v=o.g??.2;s.type=o.type||'sine';s.frequency.setValueAtTime(f,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.a||.012));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);this.route(g,o.pan);s.start(t);s.stop(t+d+.03)},
  buf(){const c=this.ctx;if(this.nb?.sampleRate===c.sampleRate)return this.nb;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return this.nb=b},
  noise(d=.4,o={}){const c=this.start();if(!c)return;const t=c.currentTime+(o.t||0),s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=this.buf();s.loop=true;q.type=o.type||'bandpass';q.Q.value=o.q??.8;q.frequency.setValueAtTime(o.f||800,t);if(o.to)q.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.g??.25,t+(o.a||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(q);q.connect(g);this.route(g);s.start(t,Math.random());s.stop(t+d+.03)},
  /* نغمة مستمرة تتبع الشريط أو السحب، وتخفت وحدها عند التوقف */
- hum(f,v=.07,type='triangle'){const c=this.start();if(!c)return;const t=c.currentTime;if(!this.vo){const s=c.createOscillator(),g=c.createGain();g.gain.value=0;s.connect(g);g.connect(this.out);s.frequency.value=f;s.start();this.vo={s,g}}const{s,g}=this.vo;s.type=type;s.frequency.setTargetAtTime(f,t,.03);g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(v,t,.03);g.gain.setTargetAtTime(0,t+.16,.09);this.last='hum'},
- /* خلفية هادئة: همس فضاء أو بحر */
- bg(kind){if(this.bed&&this.bed.kind===kind)return;if(this.bed){const b=this.bed,t=this.ctx.currentTime;b.g.gain.cancelScheduledValues(t);b.g.gain.setTargetAtTime(0,t,.3);b.n.forEach(x=>x.stop(t+1.6));this.bed=null}if(!kind)return;const c=this.start();if(!c)return;const g=c.createGain(),n=[],t=c.currentTime;g.gain.value=0;g.connect(this.out);
-  const lfo=(rate,depth,param)=>{const l=c.createOscillator(),k=c.createGain();l.frequency.value=rate;k.gain.value=depth;l.connect(k);k.connect(param);l.start();n.push(l)};
-  if(kind==='sea'){const s=c.createBufferSource(),q=c.createBiquadFilter(),m=c.createGain();s.buffer=this.buf();s.loop=true;q.type='lowpass';q.frequency.value=700;m.gain.value=.55;s.connect(q);q.connect(m);m.connect(g);s.start();n.push(s);lfo(.13,.4,m.gain);g.gain.setTargetAtTime(.09,t,.8)}
-  else{for(const[f,v]of[[196,.5],[294,.32],[392.6,.22],[587,.1]]){const s=c.createOscillator(),m=c.createGain();s.type='sine';s.frequency.value=f;m.gain.value=v;s.connect(m);m.connect(g);s.start();n.push(s);lfo(.05+f/9000,v*.6,m.gain)}g.gain.setTargetAtTime(.028,t,1.2)}
-  this.bed={kind,g,n}},
+ hum(f,v=.07,type='triangle'){if(NAR.a)return;const c=this.start();if(!c)return;const t=c.currentTime;if(!this.vo){const s=c.createOscillator(),g=c.createGain();g.gain.value=0;s.connect(g);g.connect(this.out);s.frequency.value=f;s.start();this.vo={s,g}}const{s,g}=this.vo;s.type=type;s.frequency.setTargetAtTime(f,t,.03);g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(v,t,.03);g.gain.setTargetAtTime(0,t+.16,.09);this.last='hum'},
  play(k,x=0,pan=0){if(!this.on)return;if(!SFX[k])return;this.log.push(k);if(this.log.length>400)this.log.shift();SFX[k](x,pan)}};
 const N=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5,1567.98,1760],T=(f,d,o)=>snd.tone(f,d,o),Z=(d,o)=>snd.noise(d,o);
 const SFX={
@@ -92,7 +86,7 @@ const readSheet=()=>{const out=[];sheet.querySelectorAll('h1,h2,p,.box,.tag,.opt
 const icon=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto">${p}</svg>`;
 {const b=$('mute'),r=$('read'),SP='<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>';try{snd.on=localStorage.getItem('space-snd')!=='0'}catch{}
  const paint=()=>{b.innerHTML=icon(SP+(snd.on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'));b.setAttribute('aria-label',snd.on?'كتم الصوت':'تشغيل الصوت');b.setAttribute('aria-pressed',!snd.on)};paint();
- b.onclick=()=>{if(snd.on){hush();window.tutorHide?.();snd.bg(null);snd.on=false;if(audio)audio.suspend?.()}else{snd.on=true;snd.start();SFX.goal(1)}try{localStorage.setItem('space-snd',snd.on?'1':'0')}catch{}paint()};
+ b.onclick=()=>{if(snd.on){hush();window.tutorHide?.();snd.on=false;if(audio)audio.suspend?.()}else{snd.on=true;snd.start();SFX.goal(1)}try{localStorage.setItem('space-snd',snd.on?'1':'0')}catch{}paint()};
  r.innerHTML=icon('<path d="M4 5h9M4 10h7M4 15h5" /><path d="M13 14v3h2l3 2.5v-8L15 14z" fill="currentColor"/><path d="M20.5 13.5a3.5 3.5 0 0 1 0 4"/>');
  r.onclick=()=>{try{if(speechSynthesis.speaking){hush();return}}catch{}speak(readSheet())};
  const v=()=>{r.hidden=!arVoice()};v();try{speechSynthesis.addEventListener('voiceschanged',v)}catch{}}
@@ -104,8 +98,6 @@ const QUIET=new Set(['mute','read','say','fu','mt','lv','r0','r1','r2','r3','m1'
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&!(QUIET.has(b.id)&&!(b.id[0]==='g'&&act===A10)&&!(b.id==='ok'&&stepNow?.k!=='explore')))snd.play('tap')},true);
 addEventListener('visibilitychange',()=>{if(document.hidden){hush();audio?.suspend?.()}else if(snd.on)audio?.resume?.()});
 {let el=null,old=0,wait=0;setInterval(()=>{if(!snd.on||document.hidden||!snd.ctx)return;
-  let talk=false;try{talk=speechSynthesis.speaking}catch{}
-  snd.bg(mode==='hub'||!stepNow||talk?null:act===A4?'sea':[A20,PRE,POST].includes(act)||act===A0&&act.t>=0&&act.t<5?null:'space');
   const i=stepNow?.k==='explore'?sheet.querySelector('input[type=range]'):null;if(i!==el){el=i;old=i?+i.value:0}
   else if(i&&+i.value!==old){old=+i.value;const f=(old-i.min)/(i.max-i.min||1),h=SON[act.id]?SON[act.id](act,f):220*Math.pow(2.6,f);if(h)snd.hum(clamp(h,120,1500))}
   /* نبضة من جهة الجسم الخارج عن الشاشة: يمين أو يسار */

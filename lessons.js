@@ -51,8 +51,8 @@ const LES={ctx:null,st:{},sub:0,s:1,
  pct(i){const S=SES[i];if(S.full){const s=this.st['s'+(i+1)];return !s?0:s.end?1:Math.min(.95,(s.see.filter(Boolean).length)/STP[i+1].length)}return S.a.filter(n=>this.did(n)).length/S.a.length},
  go(h){if(location.hash===h||h===''&&!location.hash)route();else if(h==='')location.hash='#home';else location.hash=h},
  /* صفحة كاملة فوق المشهد */
- page(html,cls=''){this.ctx=null;NAR.halt();window.tutorHide?.();stopCam();room=false;mode='off';win(null);act=HUB;flow.A=null;stepNow=null;LEC.play=0;$('stage').hidden=true;sheet.hidden=true;sheet.innerHTML='';const a=pg();a.hidden=false;a.className=cls;a.innerHTML=`<div class="w">${html}</div>`;a.scrollTop=0;document.title='رحلة استكشاف الفضاء';a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>this.go(b.dataset.go));a.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>this.run(+b.dataset.run));},
- scene(){if(!pg().hidden){pg().hidden=true;pg().innerHTML=''}$('stage').hidden=false;sheet.hidden=false;$('read').hidden=!arVoice()},
+ page(html,cls=''){this.ctx=null;theme();NAR.halt();window.tutorHide?.();stopCam();room=false;mode='off';win(null);act=HUB;flow.A=null;stepNow=null;LEC.play=0;$('stage').hidden=true;sheet.hidden=true;sheet.innerHTML='';const a=pg();a.hidden=false;a.className=cls;a.innerHTML=`<div class="w">${html}</div>`;a.scrollTop=0;document.title='رحلة استكشاف الفضاء';a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>this.go(b.dataset.go));a.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>this.run(+b.dataset.run));},
+ scene(){theme();if(!pg().hidden){pg().hidden=true;pg().innerHTML=''}$('stage').hidden=false;sheet.hidden=false;$('read').hidden=!arVoice()},
  run(n){const m=/^#s(\d+)(?:-(\d+))?/.exec(location.hash);this.next={s:m?+m[1]:1,step:m&&m[2]?+m[2]:0,a:n};this.go('#a'+n)},
  back(){this.ctx=null;history.back()},
  /* نشاط فُتح من جلسة: كل طريق للخروج يعيد إلى الجلسة */
