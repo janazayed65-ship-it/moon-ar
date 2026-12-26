@@ -2,7 +2,7 @@
    كل عنصر في الرسم له data-t: نسبة من زمن المقطع يظهر عندها. الملفات: voice/s0-1.mp3 إلى s0-7.mp3 */
 "use strict";
 /* المعلمة نورة: الرسمة الكاملة في صفحة index داخل #tut، ونأخذها منها بمعرّفات ألوان جديدة */
-const NORA=(id,box)=>{const h=$('tut').querySelector('svg').innerHTML.replace(/^<path[^>]*>(<\/path>)?/,'').replace('id="tutm"','class="mth"').replace(/nt([a-z])(?=[")])/g,id+'$1');return box==='0 0 80 80'?`<svg viewBox="44 10 112 112" width="80" height="80">${h}</svg>`:h};
+const NORA=(id,box)=>{const h=$('tut').querySelector('svg').innerHTML.replace(/^<path[^>]*>(<\/path>)?/,'').replace('id="tutm"','class="mth"').replace(/nt([a-z])(?=[")])/g,id+'$1');return box==='0 0 80 80'?`<svg viewBox="45 20 110 110" width="80" height="80">${h}</svg>`:h};
 const at=(t,s,c='')=>`<g class="el ${c}" data-t="${t}">${s}</g>`;
 const wst=`<g fill="#fff">${[[24,30],[70,16],[128,34],[196,14],[250,36],[300,20],[292,80],[18,92]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1+i%3*.6}" opacity=".8"/>`).join('')}</g>`;
 const RKT='<path d="M160 40c17 17 21 38 21 58v22h-42V98c0-20 4-41 21-58z" fill="#f4f0e6"/><path d="M160 40c9 9 14.500 19 17.500 30h-35c3-11 8.500-21 17.500-30z" fill="#d8431f"/><circle cx="160" cy="88" r="9" fill="#2b8fd6" stroke="#17322b" stroke-width="3"/><path d="M139 96l-17 28 17-5zM181 96l17 28-17-5z" fill="#d8431f"/><path d="M150 120h20v7h-20z" fill="#5c646b"/>';

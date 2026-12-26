@@ -1,5 +1,5 @@
 /* الشبكة أولًا، والنسخة المحفوظة عند انقطاع الإنترنت */
-const C='space-v39',F=['./','index.html','engine.js?v=39','activities.js?v=39','sound.js?v=39','adapt.js?v=39','narrate.js?v=39','goals.js?v=39','theme.js?v=39','lessons.js?v=39','lesson2.js?v=39','lesson3.js?v=39','lesson4.js?v=39','lesson5.js?v=39','lesson6.js?v=39','lesson7.js?v=39','lesson8.js?v=39','lesson9.js?v=39','lesson10.js?v=39','deck.js?v=39','welcome.js?v=39','app.js?v=39','tutor.js?v=39','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
+const C='space-v40',F=['./','index.html','engine.js?v=40','activities.js?v=40','sound.js?v=40','adapt.js?v=40','narrate.js?v=40','goals.js?v=40','theme.js?v=40','lessons.js?v=40','lesson2.js?v=40','lesson3.js?v=40','lesson4.js?v=40','lesson5.js?v=40','lesson6.js?v=40','lesson7.js?v=40','lesson8.js?v=40','lesson9.js?v=40','lesson10.js?v=40','deck.js?v=40','welcome.js?v=40','app.js?v=40','tutor.js?v=40','photo-1985.jpg','photo-2023.jpg','icon-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('space-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
