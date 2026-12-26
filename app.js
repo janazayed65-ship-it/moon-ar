@@ -12,7 +12,7 @@ const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';local
 const win=(t,x,paint)=>{$('win').hidden=t===null;if(t===null)return;$('wt').textContent=t;$('wx').textContent=x||'';$('wc').hidden=!paint;if(paint){const c=$('wc').getContext('2d');c.clearRect(0,0,184,184);paint(c,184)}};
 const flow={
  A:null,i:-1,tries:0,ans:{},text:'',hint:'',
- open(a){if(LES.divert(a))return;LES.scene();hush();snd.play('open');room=!!a.room;look=[0,0];recenter=true;scanId=null;this.A=a;act=a;a.reset();this.i=-1;this.tries=0;this.ans={};this.text='';this.hint='';stepNow=null;orig=a.orig||[0,0,0];size=a.size||3.3;yaw=a.yaw??-.3;pitch=a.pitch??.85;zoom=1;turn0=null;win(null);
+ open(a){if(LES.divert(a))return;LES.scene();NAR.halt();snd.play('open');room=!!a.room;look=[0,0];recenter=true;scanId=null;this.A=a;act=a;a.reset();this.i=-1;this.tries=0;this.ans={};this.text='';this.hint='';stepNow=null;orig=a.orig||[0,0,0];size=a.size||3.3;yaw=a.yaw??-.3;pitch=a.pitch??.85;zoom=1;turn0=null;win(null);
   $('ttl').textContent=(a.id&&a.id<13?ar(a.id)+'. ':'')+a.title;$('exit').hidden=false;$('exit').textContent=LES.ctx?'إلى الجلسة':'كل الأنشطة';if(location.hash!=='#a'+a.id)history.replaceState(null,'','#a'+a.id);
   sheet.innerHTML=`<h1>${a.title}</h1><p class="s">${a.meta||`المهارة: ${a.skill}. ${a.who}، ${ar(a.min)} ${a.min<11?'دقائق':'دقيقة'}.`}</p><p>${a.intro}</p>${a.adapt?ADAPT.top(a):''}${a.warn?`<div class="box">${a.warn}</div>`:''}<p id="note" class="s" role="status" hidden></p><div class="row"><button class="go" id="bCam">ابدئي بالكاميرا</button><button id="b3d">ابدئي بلا كاميرا${room?' (لن تري غرفتك)':''}</button></div>`;
   if(a.adapt)ADAPT.wire(a);
