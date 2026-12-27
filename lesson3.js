@@ -41,7 +41,7 @@ LEC.tour={h:'جولة بين الكواكب',tx:'اختاري كوكبًا، و�
 Object.assign(LES,{
  g3(){this.one(`<section class="cd hero">${art(2)}<h1>${SES[2].t}</h1><p>${SES[2].g}</p><p class="s">الدرس الأول: الأرض والنظام الشمسي. كتاب العلوم، ص 49–54.</p></section>${this.gl(3)}`,'ابدئي الجلسة','s3')},
  w3(){const o=['نعم','لا','لست متأكدة'],st=this.cs();this.one(`<section class="cd"><h1>أين ذهب الماء؟</h1><p>شاطئ واحد في يوم واحد. بين الصورتين ساعات قليلة فقط.</p><canvas id="mv" width="640" height="250" role="img" aria-label="شاطئ واحد: في الصورة الأولى الماء مرتفع، وفي الثانية الماء منخفض ومتراجع" style="display:block;width:100%;border-radius:12px;margin-bottom:10px"></canvas>${this.field('wf','ما تفسيرك الأول؟','أعتقد أن الماء …')}</section>
-  <section class="cd"><h2>سؤال للرحلة</h2><p>هل تستطيع مركبة أن تهبط على كل الكواكب؟ اختاري رأيك الآن، وسنعود إليه في نهاية الجلسة.</p><div class="ch">${o.map((t,i)=>`<button data-o="${i}" aria-pressed="${st.op===i}" class="${st.op===i?'on':''}">${t}</button>`).join('')}</div></section>`);
+  <section class="cd"><h2>سؤال للرحلة</h2><p>هل تستطيع مركبة أن تهبط على كل الكواكب؟ اختاري رأيك الآن، وسنعود إليه في نهاية الجلسة.</p>${QP[3]}<div class="ch">${o.map((t,i)=>`<button data-o="${i}" aria-pressed="${st.op===i}" class="${st.op===i?'on':''}">${t}</button>`).join('')}</div></section>`);
   const x=$('mv').getContext('2d');x.fillStyle='#f4f0e6';x.fillRect(0,0,640,250);beach(x,326,314,250,1);beach(x,0,314,250,-1);this.pick('o','op',()=>snd.play('goal',1));this.bind(['wf'])},
  tide3(){this.lecture('tide',()=>this.go('#s3-2'),()=>this.go('#s3-4'))},
  tour3(){this.lecture('tour',()=>this.go('#s3-5'),()=>this.go('#s3-7'))},

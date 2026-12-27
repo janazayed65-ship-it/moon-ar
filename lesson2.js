@@ -45,7 +45,7 @@ LEC.gap={h:'كم يبعد القمر عن الأرض؟',tx:'هذا نموذج ب
 Object.assign(LES,{
  g2(){this.one(`<section class="cd hero">${art(1)}<h1>القمر وظواهره</h1><p>${SES[1].g}</p><p class="s">الدرس الأول: الأرض والنظام الشمسي. كتاب العلوم، ص 46–48.</p></section>${this.gl(2)}`,'ابدئي الجلسة','s2')},
  w2(){const o=['نعم','لا','لست متأكدة'],st=this.cs();this.one(`<section class="cd"><h1>هل يتغير شكل القمر فعلًا؟</h1><p>نراه هلالًا في ليلة، وبدرًا في ليلة أخرى. اختاري رأيك الآن، وسنعود إليه في نهاية الجلسة.</p><canvas id="mv" width="600" height="130" role="img" aria-label="هلال، ثم تربيع أول، ثم بدر، ثم تربيع أخير، ثم هلال أخير" style="display:block;width:100%;border-radius:12px;margin-bottom:10px"></canvas><div class="ch">${o.map((t,i)=>`<button data-o="${i}" aria-pressed="${st.op===i}" class="${st.op===i?'on':''}">${t}</button>`).join('')}</div></section>
-  <section class="cd"><h2>انظري إلى البدر</h2><p>ترين على وجهه بقعًا داكنة.</p>${this.field('dk','ما هذه البقع الداكنة في رأيك؟','أتوقع أنها …')}<p class="s">ستختبرين توقعك بعد قليل.</p></section>`);
+  <section class="cd"><h2>انظري إلى البدر</h2><p>ترين على وجهه بقعًا داكنة.</p>${QP[2]}${this.field('dk','ما هذه البقع الداكنة في رأيك؟','أتوقع أنها …')}<p class="s">ستختبرين توقعك بعد قليل.</p></section>`);
   const x=$('mv').getContext('2d');x.fillStyle='#0a1230';x.fillRect(0,0,600,130);x.fillStyle='#fff';for(let k=0;k<30;k++){x.beginPath();x.arc((k*97+31)%600,(k*53+9)%130,1+k%3*.5,0,7);x.fill()}[.1,.25,.5,.75,.9].forEach((f,i)=>{x.save();x.translate((4-i)*118+14,16);phase(x,98,f);x.restore()});this.pick('o','op',()=>snd.play('goal',1));this.bind(['dk'])},
  spin2(){this.lecture('spin',()=>this.go('#s2-2'),()=>this.go('#s2-4'))},
  ph2(){this.lecture('phs',()=>this.go('#s2-4'),()=>this.go('#s2-6'))},
