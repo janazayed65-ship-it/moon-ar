@@ -1,7 +1,8 @@
 /* محرك الواقع المعزز: التعرف على البطاقة، والرسم، والتفاعل. بلا مكتبات خارجية. */
 "use strict";
 const $=i=>document.getElementById(i), ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/([٠-٩])\.([٠-٩])/g,'$1٫$2');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const uiPref=(()=>{try{return JSON.parse(localStorage.getItem('space-ui'))||{}}catch{return{}}})();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!uiPref.mo;
 /* ---------- 1. Scan card pattern ---------- */
 const BITS=['1011','0100','0110','0001'];
 const code=BITS.join('');
@@ -177,7 +178,7 @@ function floatPose(){const W=view.w,H=view.h,f=1.1*Math.max(W,H);cam={f,cx:W/2,c
 let turn0=null;
 function track(){const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const W=view.w,H=view.h,k=480/Math.max(vw,vh),t=performance.now();
  small.width=Math.round(vw*k);small.height=Math.round(vh*k);sctx.drawImage(vid,0,0,small.width,small.height);
- const c=detect(sctx.getImageData(0,0,small.width,small.height).data,small.width,small.height);
+ const ip=sctx.getImageData(0,0,small.width,small.height).data,c=detect(ip,small.width,small.height);if(looking&&!c&&performance.now()-lookT>3500&&performance.now()-(track.t||0)>1500){track.t=performance.now();const e=$('lkh');if(e)e.textContent=lightTip(lightOf(ip,small.width,small.height))}
  if(c){const p=c.map(q=>[q[0]/k,q[1]/k]),mv=corners&&t-seen<400?Math.max(...p.map((q,i)=>Math.hypot(q[0]-corners[i][0],q[1]-corners[i][1]))):1e9,a=Math.min(1,.22+mv/(vw*.02));
   corners=corners&&mv<1e8?p.map((q,i)=>q.map((v,j)=>corners[i][j]+(v-corners[i][j])*a)):p;seen=t}
  if(corners&&t-seen<1200){const s=Math.max(W/vw,H/vh);cam={f:.88*Math.max(vw,vh),cx:vw/2,cy:vh/2,s,ox:(W-vw*s)/2,oy:(H-vh*s)/2};let q=poseOf(corners,cam.f,cam.cx,cam.cy);
@@ -213,8 +214,13 @@ function radar(){const c=$('rad'),m=room&&stepNow?.k==='explore'&&act.radar?.();
  for(const[p,col,r,half]of m.items){x.fillStyle=col;x.beginPath();x.arc(X(p),Y(p),r,0,7);x.fill();if(half){x.fillStyle='#4a5254';x.beginPath();x.arc(X(p),Y(p),r,0,Math.PI);x.fill()}}
  x.fillStyle='#57d39b';x.beginPath();x.arc(X([0,0]),Y([0,0]),7,0,7);x.fill();x.fillStyle='#fff';x.font='600 19px sans-serif';x.textAlign='center';x.fillText('أنتِ',X([0,0]),Y([0,0])+27)}
 let scanId=null,scanT=0,lastT=0,lastD=0;
+/* الجودة تنزل وحدها إذا بطؤ الرسم نحو ثانيتين، ولا تعود في الجلسة نفسها */
+const QL={q:2,s:0,n:0,dp(dt){if(uiPref.lite||window.UIlite?.())return 1;this.s+=dt;if(++this.n>=45){const m=this.s/this.n;if(m>.045&&this.q>1&&!document.hidden)this.q=Math.max(1,this.q-.5);this.s=this.n=0}return this.q}};
+/* سبب تعذر رؤية البطاقة: ظلام، أو لمعة، أو بُعد */
+const lightOf=(px,W,H)=>{let s=0,h=0,n=0;for(let y=H*.2|0;y<H*.8;y+=3)for(let x=W*.2|0;x<W*.8;x+=3){const i=(y*W+x)*4,v=(px[i]*77+px[i+1]*150+px[i+2]*29)>>8;s+=v;n++;if(v>250)h++}return{m:s/n,g:h/n}};
+const lightTip=l=>l.m<45?'المكان مظلم. أضيئي الغرفة، أو اقتربي من النافذة.':l.g>.06&&l.g<.6?'يوجد ضوء قوي على البطاقة. ميّليها قليلًا، أو ابتعدي عن المصباح.':'قرّبي الجوال حتى يملأ المربع نصف الإطار، وثبّتي يدك.';
 function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.06,(ms-lastT)/1000);lastT=ms;now+=calm?0:dt;
- const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);view={w:W,h:H,k:1};if(!W||!H)return;
+ const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(QL.dp(dt),devicePixelRatio||1);view={w:W,h:H,k:1};if(!W||!H)return;
  if(room){anchored=false;corners=null;pose=roomPose();const t=$('toast');t.hidden=!!oriT||stepNow?.k!=='explore';t.textContent='اسحبي الشاشة لتلفّي حولك.'}
  else if(mode==='ar'){$('toast').textContent='وجّهي الكاميرا إلى البطاقة ليثبت النموذج عليها.';if(ms-lastD>45){lastD=ms;track()}
   if(anchored&&looking){looking=false;$('aim').hidden=true;flow.next()}

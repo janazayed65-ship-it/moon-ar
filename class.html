@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الفصل: رحلة استكشاف الفضاء</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17211f;--soft:#4d5754;--line:#cfc9ba;--good:#1d6b4f;--hot:#b8371a;--mid:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:#ece6d8;color:var(--ink);font:16px/1.65 "Readex Pro","Segoe UI",Tahoma,sans-serif}
+main{max-width:1040px;margin:auto;padding:16px 16px 60px}h1{font-size:26px;line-height:1.35;margin:4px 0}h2{font-size:19px;margin:0 0 8px;line-height:1.45}h3{font-size:16px;margin:16px 0 6px}p{margin:0 0 9px}.s{color:var(--soft);font-size:14px}
+.cd{background:#fffdf6;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+button,.b{font:inherit;font-weight:600;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 16px;cursor:pointer}button.go{background:var(--good);border-color:var(--good);color:#fff}button.on{background:var(--ink);color:#fff}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #1f7fb5;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav.row{position:sticky;top:0;background:#ece6d8;padding:8px 0;z-index:2;margin-bottom:6px}
+textarea,select{font:inherit;width:100%;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:8px 12px}textarea{min-height:84px}select{min-height:44px}
+.tw{overflow-x:auto;margin:0 -4px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}thead th{background:#e6e0d0}td.n,th.n{text-align:center;white-space:nowrap}
+.g{background:#cfe6d8}.y{background:#f7e3b0}.r{background:#f3c9bc}.z{color:#6d756f}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.big div{background:#e6e0d0;border-radius:14px;padding:10px 14px}.big b{display:block;font-size:24px;line-height:1.3}
+.warn{border-inline-start:6px solid var(--mid);background:#fbeecb;border-radius:10px;padding:8px 14px;margin:0 0 10px}.demo{border-color:var(--hot);background:#f9dbd1;font-weight:600}
+[hidden]{display:none!important}
+.key{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px;border:1px solid var(--line)}
+@media print{nav,button,.no,#load{display:none!important}body{background:#fff}}
+</style></head><body><main>
+<p class="no"><a href="./#t1">عودة إلى ركن المعلمة</a></p>
+<h1>لوحة الفصل</h1><p class="s">تعمل داخل متصفحك فقط. لا تُرسل ملفات الطالبات إلى أي مكان، وتبقى على هذا الجهاز حتى تمسحيها.</p>
+<div id="dm" class="warn demo" hidden>بيانات تجريبية مصطنعة للتدرب على اللوحة. لا تستخدميها في بحث أو تقرير.</div>
+<section class="cd" id="load"><h2>أضيفي نتائج الطالبات</h2><p>كل طالبة ترسل ملفها من صفحة «ملفي». اختاري الملفات كلها مرة واحدة، أو ألصقي الرموز التي وصلتك.</p>
+<div class="row"><label class="b" for="fi" style="display:grid;place-items:center">اختاري الملفات</label><input type="file" id="fi" multiple accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="demo">جرّبي ببيانات تجريبية</button><button id="clr">امسحي بيانات الفصل</button></div>
+<details><summary>ألصقي الرموز</summary><textarea id="pt" placeholder="رمز في كل رسالة، ويبدأ بـ RHL" aria-label="رموز الطالبات"></textarea><button id="pa" style="margin-top:6px">أضيفي الرموز</button></details><p id="ms" role="status" style="margin-top:8px"></p></section>
+<nav class="row" id="nv"></nav><div id="vw"></div>
+</main><script src="class-data.js?v=42"></script><script src="class.js?v=42"></script></body></html>
