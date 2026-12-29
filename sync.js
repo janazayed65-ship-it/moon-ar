@@ -1,6 +1,6 @@
 /* إرسال النتيجة إلى شيت المعلمة. لا يعمل إلا إذا وُضع الرابط هنا، وضغطت الطالبة «اربطي نتيجتي بمعلمتي». */
 "use strict";
-const SYNC_URL=''||(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('sync'))||'';
+const SYNC_URL=(/^(localhost|127\.)/.test(location.hostname)?'':'https://script.google.com/macros/s/AKfycbz6XJBdDdfa01S1wq5JuIFBUsGbLKk44klYOZpVQZuRfilzIzu8vDzz43V50PS6kww/exec')||(/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('sync'))||'';
 const SY={busy:0,last:'',d:Object.assign({on:0,at:0,h:''},load0('space-sync')||{}),
  save(){keep('space-sync',JSON.stringify(this.d))},
  hash(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)},
