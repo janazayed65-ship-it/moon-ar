@@ -225,7 +225,7 @@ function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.06,(ms-lastT)
  else if(mode==='ar'){$('toast').textContent='وجّهي الكاميرا إلى البطاقة ليثبت النموذج عليها.';if(ms-lastD>45){lastD=ms;track()}
   if(anchored&&looking){looking=false;$('aim').hidden=true;flow.next()}
   if(!anchored)pose=looking?null:floatPose();
-  $('toast').hidden=looking||anchored;
+  $('toast').hidden=looking||anchored||!!act?.quiet?.();
   if(looking&&ms-lookT>9000&&$('skip'))$('skip').hidden=false}
  else pose=floatPose();
  vid.style.opacity=room&&act?.dim?.()||1;act?.tick?.(dt);draw(W,H,dp);scan(dt);guide();radar()}
