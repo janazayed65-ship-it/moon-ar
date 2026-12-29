@@ -15,14 +15,17 @@ textarea,select{font:inherit;width:100%;border:2px solid var(--ink);border-radiu
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.big div{background:#e6e0d0;border-radius:14px;padding:10px 14px}.big b{display:block;font-size:24px;line-height:1.3}
 .warn{border-inline-start:6px solid var(--mid);background:#fbeecb;border-radius:10px;padding:8px 14px;margin:0 0 10px}.demo{border-color:var(--hot);background:#f9dbd1;font-weight:600}
 [hidden]{display:none!important}
+summary{cursor:pointer;min-height:32px;line-height:32px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp div{background:#ece6d8;border-radius:14px;padding:14px 8px;text-align:center;font-size:15px;color:var(--soft)}.kp b{display:block;font-size:34px;line-height:1.25;color:var(--good);direction:ltr}.kb{display:grid;gap:10px;margin-top:12px}.kb button{min-height:52px}@media(min-width:700px){.kp{grid-template-columns:repeat(4,1fr)}.kb{grid-template-columns:1fr 1fr}}
+.ht{border-bottom:1px solid var(--line);padding:10px 0}.ht:last-child{border:0}.ht p{margin:0 0 4px}.ht div{display:flex;gap:10px;align-items:center;font-size:14px}.ht div>span:first-child{width:40px;color:var(--soft)}.mb{flex:1;max-width:420px;height:12px;border-radius:9px;background:#e6e0d0;overflow:hidden}.mb u{display:block;height:100%}
 .key{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px;border:1px solid var(--line)}
 @media print{nav,button,.no,#load{display:none!important}body{background:#fff}}
 </style></head><body><main>
 <p class="no"><a href="./#t1">عودة إلى ركن المعلمة</a></p>
 <h1>لوحة الفصل</h1><p class="s">تعمل داخل متصفحك فقط. لا تُرسل ملفات الطالبات إلى أي مكان، وتبقى على هذا الجهاز حتى تمسحيها.</p>
 <div id="dm" class="warn demo" hidden>بيانات تجريبية مصطنعة للتدرب على اللوحة. لا تستخدميها في بحث أو تقرير.</div>
-<section class="cd" id="load"><h2>أضيفي نتائج الطالبات</h2><p>كل طالبة ترسل ملفها من صفحة «ملفي». اختاري الملفات كلها مرة واحدة، أو ألصقي الرموز التي وصلتك.</p>
+<details class="cd" id="load" open><summary><b>أضيفي نتائج الطالبات</b></summary><p>كل طالبة ترسل ملفها من صفحة «ملفي». اختاري الملفات كلها مرة واحدة، أو ألصقي الرموز التي وصلتك. إذا كان الإرسال التلقائي يعمل، فانسخي عمود «رمز لوحة الفصل» من الشيت كله وألصقيه هنا.</p>
 <div class="row"><label class="b" for="fi" style="display:grid;place-items:center">اختاري الملفات</label><input type="file" id="fi" multiple accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="demo">جرّبي ببيانات تجريبية</button><button id="clr">امسحي بيانات الفصل</button></div>
-<details><summary>ألصقي الرموز</summary><textarea id="pt" placeholder="رمز في كل رسالة، ويبدأ بـ RHL" aria-label="رموز الطالبات"></textarea><button id="pa" style="margin-top:6px">أضيفي الرموز</button></details><p id="ms" role="status" style="margin-top:8px"></p></section>
+<details><summary>ألصقي الرموز</summary><textarea id="pt" placeholder="رمز في كل رسالة، ويبدأ بـ RHL" aria-label="رموز الطالبات"></textarea><button id="pa" style="margin-top:6px">أضيفي الرموز</button></details></details><p id="ms" role="status" class="s"></p>
 <nav class="row" id="nv"></nav><div id="vw"></div>
-</main><script src="class-data.js?v=43"></script><script src="class.js?v=43"></script></body></html>
+</main><script src="class-data.js?v=44"></script><script src="class.js?v=44"></script></body></html>

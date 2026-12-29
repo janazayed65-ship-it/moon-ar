@@ -144,7 +144,7 @@ const LES={ctx:null,st:{},sub:0,s:1,
   <section class="cd"><h2>الإجابات المتوقعة</h2><p>في دليل المعلمة فقط، لأن هذا التطبيق مفتوح للطالبات.</p></section>
   <section class="cd ok"><h2>لوحة الفصل</h2><p>اجمعي ملفات الطالبات في صفحة واحدة: من تحتاج إلى متابعة، والأسئلة الأصعب، والمقارنة بين القبلي والبعدي، وجدول للتحليل الإحصائي.</p><a class="lnk" href="class.html">افتحي لوحة الفصل</a></section>`,'les')}
 };
-const wipeAll=()=>{for(const k of['space-done','space-q','space-pre','space-post','space-adapt','space-les','space-hi','space-ev'])try{localStorage.removeItem(k)}catch{}done=[];ADAPT.read();LES.read();window.SMread?.();flow.text=''};
+const wipeAll=()=>{for(const k of['space-done','space-q','space-pre','space-post','space-adapt','space-les','space-hi','space-ev','space-sync'])try{localStorage.removeItem(k)}catch{}done=[];ADAPT.read();LES.read();window.SMread?.();window.SYreset?.();flow.text=''};
 /* ---- التثبيت على الجوال ---- */
 const PWA={ev:null,on:/github\.io$|^127\.|^localhost/.test(location.hostname),
  paint(){const b=$('inst');if(!b||!this.on||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(!ios&&!this.ev)return;b.hidden=false;
