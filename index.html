@@ -160,33 +160,61 @@ details.cd>summary{font-weight:700}
 .mo *,.mo *::before,.mo *::after{animation:none!important;transition:none!important}
 .gx{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin:8px 0}.gx button{padding:5px 3px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.35}.g3{grid-template-columns:repeat(3,1fr)}.gx canvas{width:64px;height:64px;border-radius:9px}.gx small{font-size:12px;text-align:center}.gx .on{outline:3px solid #1d6b4f;outline-offset:-1px}.gx .bad{outline:3px solid #d8431f;outline-offset:-1px}
 </style>
+<style>
+/* الشاشات العريضة: الدرس لوحة جانبية، والمجسم يملأ بقية الشاشة */
+.mw{display:none}
+@media(min-width:700px) and (orientation:landscape){
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--sky)}
+:root{--pw:clamp(330px,41vw,720px)}
+#stage{inset:0 calc(var(--pw) + 14px) 0 0;background:none}
+#sheet{inset:14px 14px 14px auto;width:var(--pw);max-width:none;height:fit-content;max-height:calc(100% - 28px);margin:auto 0;border-radius:20px}
+#aim{top:50%;width:min(60vh,34vw)}
+}
+@media(min-width:1000px) and (min-height:600px) and (orientation:landscape){
+#sheet{padding:22px 26px 24px;font-size:18px}
+#sheet h1{font-size:32px}#sheet h2{font-size:21px;margin-bottom:12px}#sheet h3{font-size:18px}#sheet .s{font-size:16px}#sheet .box,#sheet .opts button,#sheet .map span{font-size:17px}#sheet .goals li{font-size:15px}#sheet button{min-height:50px}#sheet .stp button{min-height:26px}
+.gx canvas{width:84px;height:84px}.gx small{font-size:14px}.gx{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.g3{grid-template-columns:repeat(3,1fr)}
+.lab{font-size:16px}#toast{font-size:16px}
+#app .w{max-width:min(1240px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:18px}
+#app .w>*{grid-column:1/-1}#app .w>section.cd{grid-column:auto}
+#app .w>section.cd:first-of-type:nth-last-of-type(odd),#app .w>section.cd.aya{grid-column:1/-1}
+#app .w>section.cd:only-of-type{justify-self:center;width:min(100%,880px)}
+#app h1{font-size:30px}#app h2{font-size:21px}#app .s,#app .stn1{font-size:16px}#app .cd{padding:20px 24px}#app .ft,#app .big{width:min(100%,760px);justify-self:center}#app .ft+.big{margin-top:10px}
+#app.home .w{grid-template-columns:1.5fr 1fr;align-items:center}#app.home .hd{grid-column:1;padding:20px 0 14px}#app.home .hd h1{font-size:40px!important}#app.home .hd .go{width:min(100%,440px)}#app.home .lp0{grid-column:2;margin:0}
+.map1{height:464px!important;margin:10px 0 14px}.map1>svg{display:none}.map1>.mw{display:block}
+.stn,.stn.ev{inset:auto;top:calc(var(--y)*1px)!important;left:calc(var(--x)*1%);width:19%;height:auto;transform:translateX(-50%);flex-direction:column;gap:12px;text-align:center}
+.stn i,.stn.ev i{margin:12px 0 0}.stn span{flex:none;width:100%;padding:7px 10px 9px}
+#app.home .tiles{grid-template-columns:repeat(5,1fr)}
+#app.welc .w{display:block;max-width:900px}
+}
+</style>
 <section id="app" hidden></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="engine.js?v=48"></script>
-<script src="activities.js?v=48"></script>
-<script src="train.js?v=48"></script>
-<script src="draw.js?v=48"></script>
-<script src="sound.js?v=48"></script>
-<script src="adapt.js?v=48"></script>
-<script src="narrate.js?v=48"></script>
-<script src="goals.js?v=48"></script>
-<script src="theme.js?v=48"></script>
-<script src="lessons.js?v=48"></script>
-<script src="lesson2.js?v=48"></script>
-<script src="lesson3.js?v=48"></script>
-<script src="lesson4.js?v=48"></script>
-<script src="lesson5.js?v=48"></script>
-<script src="lesson6.js?v=48"></script>
-<script src="lesson7.js?v=48"></script>
-<script src="lesson8.js?v=48"></script>
-<script src="lesson9.js?v=48"></script>
-<script src="lesson10.js?v=48"></script>
-<script src="deck.js?v=48"></script>
-<script src="welcome.js?v=48"></script>
-<script src="app.js?v=48"></script>
-<script src="tutor.js?v=48"></script>
-<script src="kb.js?v=48"></script>
-<script src="smart.js?v=48"></script>
-<script src="sync.js?v=48"></script>
+<script src="engine.js?v=49"></script>
+<script src="activities.js?v=49"></script>
+<script src="train.js?v=49"></script>
+<script src="draw.js?v=49"></script>
+<script src="sound.js?v=49"></script>
+<script src="adapt.js?v=49"></script>
+<script src="narrate.js?v=49"></script>
+<script src="goals.js?v=49"></script>
+<script src="theme.js?v=49"></script>
+<script src="lessons.js?v=49"></script>
+<script src="lesson2.js?v=49"></script>
+<script src="lesson3.js?v=49"></script>
+<script src="lesson4.js?v=49"></script>
+<script src="lesson5.js?v=49"></script>
+<script src="lesson6.js?v=49"></script>
+<script src="lesson7.js?v=49"></script>
+<script src="lesson8.js?v=49"></script>
+<script src="lesson9.js?v=49"></script>
+<script src="lesson10.js?v=49"></script>
+<script src="deck.js?v=49"></script>
+<script src="welcome.js?v=49"></script>
+<script src="app.js?v=49"></script>
+<script src="tutor.js?v=49"></script>
+<script src="kb.js?v=49"></script>
+<script src="smart.js?v=49"></script>
+<script src="sync.js?v=49"></script>
 </body>
 </html>
