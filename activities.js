@@ -664,25 +664,27 @@ const A23={id:23,extra:1,title:'جيولوجية القمر',skill:'التفسي
 
 const CS=[.38,0,.4],CP=t=>{const r=.58/(1+.62*Math.cos(t));return{r,p:[CS[0]+r*Math.cos(t),CS[1]+r*Math.sin(t),CS[2]]}};
 const ROCK=[['نيزك حديدي',-.75,'#6f7378','ينجذب بقوة'],['نيزك صخري',0,'#7a5a45','انجذابه ضعيف جدًا'],['صخري حديدي',.75,'#98805c','ينجذب، وهو نادر جدًا']];
-const A24={id:24,extra:1,title:'صائدة المذنبات',skill:'التقويم',who:'ثنائي',min:10,line:'لاحقي ذيل المذنب، ثم افحصي النيازك',size:3.1,orig:[.08,0,.4],pitch:.5,yaw:0,
+const A24={id:24,extra:1,title:'صائدة المذنبات',skill:'التقويم',who:'ثنائي',min:10,line:'لاحقي ذيل المذنب، ثم افحصي النيازك',size:3.45,orig:[.08,.2,.4],pitch:.5,yaw:0,
  intro:'قالت زميلتك: «ذيل المذنب مثل دخان السيارة، يكون خلفه دائمًا». هل كلامها صحيح؟ لاحقي مذنبًا واحكمي.',
  reset(){this.t=-Math.PI;this.mg=[0,-.75];this.near1=-1},
  go(t){this.t=clamp(t,-Math.PI,Math.PI);t=this.t;if($('ct'))$('ct').value=t;set('ctv',Math.abs(t)<.35?'أقرب نقطة':Math.abs(t)>2.6?'بعيد عن الشمس':t<0?'يقترب':'يبتعد');if(t>-1.9&&t<-.5)flow.goal(0);if(Math.abs(t)<.2)flow.goal(1);if(t>.5&&t<1.9)flow.goal(2);
-  const T=this.tail();win('طول الذيل',T<.1?'لا ذيل تقريبًا':T<.32?'ذيل قصير':'ذيل طويل')},
- tail(){return clamp(.68*Math.pow(.358/CP(this.t).r,1.4),0,.68)},
+  const T=this.tail();win(null);if(T>=.1)set('ctv',$('ctv').textContent+(T<.5?'، ذيل قصير':'، ذيل طويل'));this.say(t,T)},
+ say(t,T){const e=$('cs');if(!e)return;const all=[0,1,2].every(i=>flow.got[i]);e.innerHTML=(T<.1?'المذنب بعيد عن الشمس، فلا ذيل له تقريبًا.'+(t<0?' اسحبيه نحوها.':''):Math.abs(t)<.35?'المذنب في أقرب نقطة: ذيله أطول ما يكون، ويمتد إلى جانبه.':t<0?'المذنب يقترب من الشمس: ذيله يميل إلى <b>الخلف</b>.':'المذنب يبتعد عن الشمس: ذيله يميل إلى <b>الأمام</b>.')+(all?'<br><b>الخلاصة:</b> الرياح الشمسية تدفع الذيل، فيتجه دائمًا بعيدًا عن الشمس.':'')},
+ tail(){const q=clamp((Math.abs(this.t)-2.55)/.5,0,1);return .74*Math.pow(.358/CP(this.t).r,.75)*(1-q*q*(3-2*q)*.93)},
  mag(x,y){this.mg=[clamp(x,-1.2,1.2),clamp(y,-.95,.6)];let b=-1;ROCK.forEach((r,i)=>{if(Math.hypot(this.mg[0]-r[1],this.mg[1]-.15)<.42)b=i});if(b!==this.near1){this.near1=b;if(b>=0){flow.goal(b);win(ROCK[b][0],ROCK[b][3])}}},
  grabs(){return stepNow?.part===2?[{p:[...this.mg,.2],r:.16,drag:(x,y)=>this.mag(x,y)}]:[{p:CP(this.t).p,r:.12,drag:(x,y)=>{const a=Math.atan2(y-CS[1],x-CS[0]);if(Math.abs(a-this.t)<2.5)this.go(a)}}]},
  draw(){if(stepNow?.part===2)return this.lab();const t=stepNow?.part===1?this.t:((now*.45)%TAU)-Math.PI,{p}=CP(t),o=this.t;this.t=t;const L=this.tail();this.t=o;
   if(anchored)G.disc([.12,0,.004],1.42,'#0c1526',.7);for(let i=0;i<80;i++)G.ball(CP(i/80*TAU).p,.01,'white',{col:'#8fb0c4'});G.sunball(CS,.17);G.shadow(CS[0],0,.3);G.shadow(p[0],p[1],.12);
   if(stepNow?.part===1)for(let i=0;i<8;i++){const a=i/8*TAU+.2,q=.24+((now*.25+i*.13)%1)*.14;G.arrow(V.add(CS,pol(q,a)),V.add(CS,pol(q+.13,a)),.007,'#ffc93d')}
-  const d=V.norm(V.sub(p,CS));if(L>.05&&stepNow?.id!=='p'){const e=V.add(p,V.mul(d,L));const e2=V.add(p,V.mul(d,L*1.5));G.tail(p,e2,.09+L*.34,'#7fbcff',.95);G.tail(p,V.add(p,V.mul(d,L*1.15)),.05+L*.15,'#fff3da',.95);G.label('tl',V.add(e,V.mul(d,.08)),'الذيل')}
+  const d=V.norm(V.sub(p,CS));if(L>.05&&stepNow?.id!=='p'){const e=V.add(p,V.mul(d,L));const e2=V.add(p,V.mul(d,L*1.5));G.tail(p,e2,.17+L*.3,'#5aa8ff',1);G.tail(p,e2,.1+L*.2,'#8cc8ff',1);G.tail(p,V.add(p,V.mul(d,L*1.3)),.06+L*.13,'#fff3da',1);G.label('tl',V.add(e,V.mul(d,.1)),'الذيل')}
   G.rock(p,[.062,.052,.05],'#cfe2f0',basis([.3,.5+now%1*0,1]));G.glow(p,.1+L*.2,'#bfe6ff',.75);
-  if(stepNow?.part===1){const n=CP(t+.12).p,m=V.norm(V.sub(n,p));G.arrow(V.add(p,V.mul(m,.1)),V.add(p,V.mul(m,.36)),.013,'#57d39b');G.label('mv',V.add(p,V.mul(m,.44)),'اتجاه الحركة','ok');if(Math.abs(t)>1.2)G.label('sn',V.add(CS,[0,0,.24]),'الشمس')}},
+  if(stepNow?.part===1){const n=CP(t+.03).p,m=V.norm(V.sub(n,p)),D=V.len(V.sub(p,CS));G.arrow(V.add(p,V.mul(m,.1)),V.add(p,V.mul(m,.42)),.014,'#57d39b');G.label('mv',V.add(p,V.mul(m,.6)),'اتجاه الحركة','ok');
+   /* الرياح الشمسية بين الشمس والمذنب */ for(let i=0,k=Math.max(1,Math.round((D-.3)/.24));i<k;i++){const q=.22+((now*.3+i/k)%1)*Math.max(.02,D-.44);if(D>.5)G.arrow(V.add(CS,V.mul(d,q)),V.add(CS,V.mul(d,q+.13)),.012,'#ffd75e')}if(Math.abs(t)>1.2)G.label('sn',V.add(CS,[0,0,.24]),'الشمس')}},
  lab(){G.disc([0,.1,.004],1.25,'#c9a878');const m=this.mg;ROCK.forEach((r,i)=>{const on=this.near1===i,k=[.42,.03,.24][i],b=[r[1],.15,.13],p=on?V.add(b,V.mul(V.sub([m[0],m[1],.13],b),k)):b,w=[[.21,.17,.16],[.24,.19,.17],[.2,.21,.17]][i];
    G.shadow(p[0],p[1],.2);G.rock(p,w,r[2],basis([.3+i*.4,.5,1]));G.rock(V.add(p,[.09,-.07,.04]),[.13,.11,.11],r[2]);G.rock(V.add(p,[-.1,.04,.05]),[.11,.12,.1],r[2]);if(i===2)for(const[x,y]of[[.02,-.15],[-.08,-.1],[.13,-.13]])G.ball(V.add(p,[x,y,.1]),.036,'white',{col:'#dfe3e6'});if(i===0)G.glow(V.add(p,[-.03,-.05,.1]),.08,'#ffffff',.35);G.label('rk'+i,[r[1],.15,.5],on?r[0]:`عينة ${i+1}`,on?'ok':'')});
   const z=.12;for(const s of[-1,1]){G.box([m[0]+s*.11,m[1]-.07,z],[.05,.13,.055],s<0?'#d8431f':'#2f5fc4');G.box([m[0]+s*.11,m[1]+.09,z],[.052,.04,.058],'#e9edf0')}G.box([m[0]-.08,m[1]-.22,z],[.08,.05,.055],'#d8431f');G.box([m[0]+.08,m[1]-.22,z],[.08,.05,.055],'#2f5fc4');G.label('mg',[m[0],m[1]-.46,z],'اسحبي المغناطيس')},
  steps:[{k:'one',id:'p',pre:'c',q:'إلى أي جهة يتجه ذيل المذنب في رأيك؟',opts:['خلفه دائمًا، عكس اتجاه حركته','بعيدًا عن الشمس دائمًا','نحو الشمس دائمًا']},
-  {k:'explore',part:1,q:'اسحبي المذنب حول الشمس، وقارني اتجاه الذيل باتجاه الحركة.',goals:['وهو يقترب','أقرب نقطة','وهو يبتعد'],ui:slide('ct',-3.14,3.14,.01,-3.14,'رحلة المذنب'),how:'الأسهم الصفراء هي الرياح الشمسية، والسهم الأخضر اتجاه الحركة.',init(){const A=A24;$('ct').oninput=e=>A.go(+e.target.value);A.go(-Math.PI)}},
+  {k:'explore',part:1,q:'اسحبي المذنب حول الشمس، وقارني اتجاه الذيل باتجاه الحركة.',goals:['وهو يقترب','أقرب نقطة','وهو يبتعد'],ui:slide('ct',-3.14,3.14,.01,-3.14,'رحلة المذنب')+'<div class="box" id="cs" role="status" style="min-height:5.7em;margin-bottom:6px"></div>',how:'الأصفر: الرياح الشمسية. الأخضر: اتجاه الحركة.',init(){const A=A24;$('ct').oninput=e=>A.go(+e.target.value);A.go(-Math.PI)}},
   {k:'explore',part:2,q:'وصلت إلى مختبرك ثلاث عينات سقطت من الفضاء. قرّبي المغناطيس من كل عينة.',goals:['العينة 1','العينة 2','العينة 3'],ui:slide('mx',-1.1,1.1,.01,0,'موضع المغناطيس'),init(){const A=A24;A.mg=[0,-.75];A.near1=-1;$('mx').oninput=e=>A.mag(+e.target.value,-.18)}},
   {k:'one',id:'c',ok:1,q:'بعد المتابعة: إلى أي جهة يتجه الذيل؟',opts:['خلفه دائمًا، عكس اتجاه حركته','بعيدًا عن الشمس دائمًا','نحو الشمس دائمًا']},
   {k:'map',id:'m',ok:[0,1,0],q:'مذنب أم نيزك؟',items:['جليد وصخور يدور حول الشمس','قطعة من صخور وفلزات سقطت على الأرض','يتحول بعض ثلجه إلى بخار قرب الشمس'],opts:['مذنب','نيزك']},
