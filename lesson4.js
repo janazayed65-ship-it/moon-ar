@@ -16,7 +16,7 @@ LEC.au={h:'بأي وحدة نقيس المسافات؟',tx:'متوسط بُعد 
  init(L){L.play=0;this.x=0;SOL.forEach((_,i)=>{const b=$('o'+i);plPic(b.firstChild,i);b.onclick=()=>this.go(i)});this.go(2)},
  go(i){this.i=i;press(SOL.map((_,k)=>'o'+k),i);const a=AUP[i];see(`بُعد ${SOL[i][0]} عن الشمس`,i===2?'وحدة فلكية واحدة':`${a[1]} وحدة فلكية`,x=>plPic(x.canvas,i));set('zt',`بالكيلومتر: ${(+a[2]*1e6).toLocaleString('en-US').replace(/,/g,'\u066c')} كم تقريبًا.`)},
  tick(L,dt){const d=AUP[this.i][0]-this.x;if(Math.abs(d)>.005)this.x+=calm?d:Math.sign(d)*Math.min(Math.abs(d),dt*Math.max(1.2,Math.abs(d)*2.4))},
- draw(){const z=.3,e=[AX(this.x),-.3,z];G.sunball([-1.45,0,z],.075);SOL.forEach((q,i)=>{const p=[AX(AUP[i][0]),0,z],r=[.02,.028,.03,.024,.085,.075,.06,.058][i];G.ball(p,r,q[1],{B:spinB(.4,now*.4),dir:[-1,-.4,.5]});if(i===5)G.ring(p,r*1.8,.022,'#ead9ae',{B:basis([.1,-.45,.9])});if(i>3||i===this.i)G.label('n'+i,V.add(p,[0,0,r+(i<4?.62:i===4?.36:.1)]),q[0],i===this.i?'ok':'')});
+ draw(){const z=.3,e=[AX(this.x),-.3,z];G.sunball([-1.45,0,z],.075);SOL.forEach((q,i)=>{const p=[AX(AUP[i][0]),0,z],r=[.02,.028,.03,.024,.085,.075,.06,.058][i];G.ball(p,r,q[1],{B:spinB(.4,now*.4),dir:[-1,-.4,.5]});if(i===5)G.rings(p,r,basis([.1,-.45,.9]),{dir:[-1,-.4,.5]});if(i>3||i===this.i)G.label('n'+i,V.add(p,[0,0,r+(i<4?.62:i===4?.36:.1)]),q[0],i===this.i?'ok':'')});
   G.tube([-1.45,-.3,z],[1.45,-.3,z],.005,'#f4f0e6',{flat:1});for(let k=0;k<=30;k++)G.tube([AX(k),-.3-(k%5?.025:.05),z],[AX(k),-.3+(k%5?.025:.05),z],.005,'#f4f0e6',{flat:1});for(const k of[10,20,30])G.label('k'+k,[AX(k),-.52,z],k+' وحدة');
   G.tube([-1.45,-.3,z],e,.017,'#ffc93d');G.ball(e,.04,'white',{col:'#d8431f'});G.label('sn',[-1.45,0,z-.5],'الشمس')}};
 /* ---- لماذا الأرض؟ ---- */

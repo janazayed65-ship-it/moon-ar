@@ -23,7 +23,7 @@ LEC.dsh={h:'كيف يرصد المنظار الراديوي؟',tx:'يستقبل 
   emit('dome',1,mat(c,[R,R,-R*.42],B),rgba('#e6e9ec'));G.ring(c,R,.03,'#b9c2c8',{B});for(let i=0;i<3;i++){const t=i/3*TAU+.5;G.tube(V.add(c,V.add(V.mul(B[0],R*.8*Math.cos(t)),V.mul(B[1],R*.8*Math.sin(t)))),F,.009,'#8c959c',{flat:1})}G.ball(F,.055,'white',{col:'#d8431f'});
   for(const k of[-.34,0,.34]){const hit=V.add(c,V.add(V.mul(n,k),V.mul(sv0,-.16+k*k*.9)));let pr=null;for(let j=0;j<=60;j++){const h=j/60*1.75,q=V.add(hit,V.add(V.mul(sv0,h),V.mul(n,.045*Math.sin(h*17+now*(calm?0:6)))));if(pr)G.tube(pr,q,.009,'#ff8a5c',{flat:1});pr=q}if(this.s>.6)G.tube(hit,F,.009,'#ffd24d',{flat:1})}
   if(this.s>.93)G.glow(F,.18+.04*Math.sin(now*5),'#ffd24d',.8);
-  if(this.d){G.sunball([-1.02,.2,1.28],.12);for(const[x,z,r]of[[-.75,1.42,.26],[-.4,1.5,.3],[.02,1.42,.27],[.45,1.5,.3],[.85,1.42,.26],[1.1,1.5,.2]])G.blob([x+.05*Math.sin(now*.4+r*20),.25,z],[r,r*.6,r*.42],'#e8edf0',.86)}
+  if(this.d){G.sunball([-1.02,.2,1.28],.12);for(const[x,z,r]of[[-.75,1.42,.26],[-.4,1.5,.3],[.02,1.42,.27],[.45,1.5,.3],[.85,1.42,.26],[1.1,1.5,.2]])G.cloud([x+.05*Math.sin(now*.4+r*20),.25,z],[r*1.2,r*.75,r*.55],'#eef2f6',.95)}
   G.label('sr',V.add(c,V.mul(sv0,1.62)),'موجات الراديو');G.label('lq',V.add(F,[-.34,0,-.02]),'لاقط',this.s>.93?'ok':'');G.label('ds',[.62,0,.36],'قرص مقعر')}};
 /* ---- هابل: كلما قلّ الهواء اتضحت الصورة ---- */
 const HP=[[-.55,0,.17],[.45,0,.78],[.15,0,1.62]],HN=['على سطح الأرض','على قمة جبل','خارج الغلاف الجوي'],HB=[9,5,0],HT=['يمر الضوء بأكبر سُمك من الهواء، فتتشوش الصورة.','الهواء فوق الجبل أقل، فتتحسن الصورة قليلًا.','لا هواء بين المنظار والنجوم، فالصورة أوضح.'];
