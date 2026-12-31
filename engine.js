@@ -118,10 +118,20 @@ void main(){
  else if(k==13){float u=(l.x+1.)*.5,v=l.y/(.16+.84*u),f=exp(-v*v*3.6),a=pow(1.-u,1.35)*f*col.a*smoothstep(0.,.05,u+.02);a*=.82+.36*ns(vec2(u*5.-T*.9,l.y*6.));gl_FragColor=vec4(col.rgb*a,a*.6);}
  else {float a=col.a*(.25+.75*pow(1.-abs(dot(N,V)),1.5));gl_FragColor=vec4(col.rgb*a,a);}
 }`;
+const FS0=`precision mediump float;varying vec3 vn,w,l;uniform sampler2D tx;uniform int k;uniform vec4 col,L;uniform mat3 B;uniform float dash,T;uniform vec3 E;uniform vec2 S;
+void main(){vec3 N=normalize(vn);float d=1.;if(L.w<1.5)d=dot(N,normalize(L.w<.5?L.xyz:L.xyz-w));
+ if(k==0){vec3 q=vec3(dot(N,B[0]),dot(N,B[1]),dot(N,B[2]));vec3 c=texture2D(tx,vec2(fract(atan(q.y,q.x)/6.28318+.5),acos(clamp(q.z,-1.,1.))/3.14159)).rgb;if(S.x>1.5)c=vec3(1.);else if(S.x>.5)c=vec3(.6+.5*c.r);gl_FragColor=vec4(c*col.rgb*(L.w>1.5?1.:.2+.85*smoothstep(-.08,.5,d)),1.);}
+ else if(k==3||k==7){float a=(1.-smoothstep(.15,1.,length(l.xy)))*col.a*.7;gl_FragColor=vec4(col.rgb*a,a);}
+ else if(k==4){float a=(1.-smoothstep(.1,.5,length(gl_PointCoord-.5)))*col.a;gl_FragColor=vec4(vn*a,a);}
+ else if(k==5){float a=(1.-smoothstep(-.12,.04,d))*col.a;gl_FragColor=vec4(col.rgb*a,a);}
+ else if(k==9||k==15){float r=length(l.xy),a=step(k==9?.54:.3,r)*.8;gl_FragColor=vec4((k==9?vec3(.9,.8,.6):vec3(1.,.55,.15))*a,a);}
+ else if(k==13){float a=(1.-(l.x+1.)*.5)*(1.-abs(l.y))*col.a*.7;gl_FragColor=vec4(col.rgb*a,a);}
+ else if(k==8){discard;}
+ else{float s=k==1||k==12?.5+.5*max(0.,dot(N,normalize(vec3(.5,-.45,.75)))):1.;if(k==2&&dash>0.)s=step(.42,fract(l.z*dash));gl_FragColor=k==2?vec4(col.rgb*col.a,col.a)*s:vec4(col.rgb*s*col.a,col.a);}}`;
 const U={},bufs={};let P,dyn;
 if(gl){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
- P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(P,0,'p');gl.bindAttribLocation(P,1,'n');gl.linkProgram(P);gl.useProgram(P);
+ P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));let fs=sh(gl.FRAGMENT_SHADER,FS);if(!gl.getShaderParameter(fs,gl.COMPILE_STATUS))fs=sh(gl.FRAGMENT_SHADER,FS0);gl.attachShader(P,fs);gl.bindAttribLocation(P,0,'p');gl.bindAttribLocation(P,1,'n');gl.linkProgram(P);gl.useProgram(P);
  for(const u of['M','O','ps','tx','k','col','L','B','dash','T','E','S'])U[u]=gl.getUniformLocation(P,u);
  gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  dyn=gl.createBuffer();
