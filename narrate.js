@@ -32,5 +32,4 @@ addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA')NAR.halt()});
 addEventListener('visibilitychange',()=>{if(document.hidden)NAR.halt()});
 /* ---- رسمة كل محطة ---- */
 const st5=(x,y,r,c='#fff')=>`<path d="M${x} ${y-r}l${r*.28} ${r*.72} ${r*.72} ${r*.28}-${r*.72} ${r*.28}-${r*.28} ${r*.72}-${r*.28}-${r*.72}-${r*.72}-${r*.28} ${r*.72}-${r*.28}z" fill="${c}"/>`;
-const ART=Array.from({length:10},(_,i)=>`<image href="tex/h/${i+1}.webp" width="80" height="80"/>`);
 const art=i=>`<img class="art" src="tex/h/${i+1}.webp" width="180" height="180" alt="" draggable="false">`;
