@@ -4,7 +4,7 @@ const WD=KIT.make(GS+`
 /* F: اتجاه الشمس xyz، والمشهد w (0 نهار، 1 ليل، 2 كسوف كلي، 3 غرفة، 4 فضاء)  S: النوع والإضافة */
 const float HZ=-.078;
 vec3 sunC(){float e=clamp(F.z,0.,1.);return mix(vec3(2.6,1.35,.55),vec3(2.5,2.25,1.9),smoothstep(.10,.55,e));}
-vec3 skyC(vec3 d){float z=max(d.z,0.);if(F.w>3.5)return vec3(.006,.007,.018)+milky(vec2(d.x,d.z-.1)*1.6/max(.35,abs(d.y)))*.45+stars(vec2(atan(d.x,d.y),d.z)*1.5,.9);
+vec3 skyC(vec3 d){float z=max(d.z,0.);if(F.w>3.5){vec3 a=abs(d);vec2 q=a.x>a.y&&a.x>a.z?d.yz/a.x+3.:a.y>a.z?d.xz/a.y:d.xy/a.z+7.;return vec3(.005,.006,.017)+milky(d.xz*1.7+vec2(.1,.55))*.42+stars(q*1.9,.85)*.8;}
  if(F.w>2.5)return mix(vec3(.10,.075,.06),vec3(.22,.17,.13),fbm(d.xz*3.)*.5+.3);
  float an=atan(d.x,d.y);vec3 c;
  if(F.w<.5){float e=clamp(F.z,0.,1.),lo=1.-smoothstep(.12,.55,e);c=mix(mix(vec3(.50,.62,.74),vec3(.85,.52,.30),lo),mix(vec3(.10,.27,.62),vec3(.16,.24,.50),lo),smoothstep(0.,.55,z));float s=max(dot(d,normalize(F.xyz)),0.);c+=vec3(1.,.82,.5)*(pow(s,10.)*.28+pow(s,160.)*.7+smoothstep(.9985,.9992,s)*4.);float cl=smoothstep(.52,.80,fbm(vec2(an*1.8+T*.006,z*7.)))*smoothstep(.04,.16,z)*(1.-smoothstep(.35,.6,z));c=mix(c,vec3(.92,.90,.88),cl*.55);}
