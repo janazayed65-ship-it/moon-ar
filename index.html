@@ -167,7 +167,7 @@ details.cd>summary{font-weight:700}
 @media(min-width:700px) and (orientation:landscape){
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--sky)}
 :root{--pw:clamp(330px,41vw,720px)}
-#stage{inset:0 calc(var(--pw) + 14px) 0 0;background:none}body:has(#stage:not([hidden]))::before{background:var(--space)}
+#stage{inset:0 calc(var(--pw) + 14px) 0 0;background:none}body.pad #stage{inset:0}body:has(#stage:not([hidden]))::before{background:var(--space)}body.dusk:has(#stage:not([hidden]))::before{background:#a9652c}
 #sheet{inset:14px 14px 14px auto;width:var(--pw);max-width:none;height:fit-content;max-height:calc(100% - 28px);margin:auto 0;border-radius:20px}
 #aim{top:50%;width:min(60vh,34vw)}
 }
@@ -188,36 +188,38 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--sky)}
 #app.home .tiles{justify-self:center;width:min(100%,720px)}#app.home .note{justify-self:center;width:min(100%,720px)}
 #app.welc .w{display:block;max-width:900px}
 }
+body.dusk{background:#a9652c}body.dusk::before{background:#a9652c!important}
 </style>
 <section id="app" hidden></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="extra.js?v=58"></script>
-<script src="engine.js?v=58"></script>
-<script src="activities.js?v=58"></script>
-<script src="train.js?v=58"></script>
-<script src="draw.js?v=58"></script>
-<script src="sound.js?v=58"></script>
-<script src="adapt.js?v=58"></script>
-<script src="narrate.js?v=58"></script>
-<script src="goals.js?v=58"></script>
-<script src="theme.js?v=58"></script>
-<script src="lessons.js?v=58"></script>
-<script src="lesson2.js?v=58"></script>
-<script src="lesson3.js?v=58"></script>
-<script src="lesson4.js?v=58"></script>
-<script src="lesson5.js?v=58"></script>
-<script src="lesson6.js?v=58"></script>
-<script src="lesson7.js?v=58"></script>
-<script src="lesson8.js?v=58"></script>
-<script src="lesson9.js?v=58"></script>
-<script src="lesson10.js?v=58"></script>
-<script src="deck.js?v=58"></script>
-<script src="cards.js?v=58"></script>
-<script src="welcome.js?v=58"></script>
-<script src="app.js?v=58"></script>
-<script src="tutor.js?v=58"></script>
-<script src="kb.js?v=58"></script>
-<script src="smart.js?v=58"></script>
-<script src="sync.js?v=58"></script>
+<script src="extra.js?v=59"></script>
+<script src="engine.js?v=59"></script>
+<script src="activities.js?v=59"></script>
+<script src="pad.js?v=59"></script>
+<script src="train.js?v=59"></script>
+<script src="draw.js?v=59"></script>
+<script src="sound.js?v=59"></script>
+<script src="adapt.js?v=59"></script>
+<script src="narrate.js?v=59"></script>
+<script src="goals.js?v=59"></script>
+<script src="theme.js?v=59"></script>
+<script src="lessons.js?v=59"></script>
+<script src="lesson2.js?v=59"></script>
+<script src="lesson3.js?v=59"></script>
+<script src="lesson4.js?v=59"></script>
+<script src="lesson5.js?v=59"></script>
+<script src="lesson6.js?v=59"></script>
+<script src="lesson7.js?v=59"></script>
+<script src="lesson8.js?v=59"></script>
+<script src="lesson9.js?v=59"></script>
+<script src="lesson10.js?v=59"></script>
+<script src="deck.js?v=59"></script>
+<script src="cards.js?v=59"></script>
+<script src="welcome.js?v=59"></script>
+<script src="app.js?v=59"></script>
+<script src="tutor.js?v=59"></script>
+<script src="kb.js?v=59"></script>
+<script src="smart.js?v=59"></script>
+<script src="sync.js?v=59"></script>
 </body>
 </html>

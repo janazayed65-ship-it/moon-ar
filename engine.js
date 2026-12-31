@@ -226,8 +226,8 @@ const viewAngle=()=>{const e=V.sub(eye(),orig);return Math.atan2(e[2],Math.hypot
 const onPlane=(x,y,h)=>{const{R,t}=pose,d=[((x-cam.ox)/cam.s-cam.cx)/cam.f,((y-cam.oy)/cam.s-cam.cy)/cam.f,1],n=R[2],o=V.add(t,V.mul(n,h)),k=V.dot(o,n)/V.dot(d,n);if(!(k>0))return null;const q=V.sub(V.mul(d,k),t);return[V.dot(q,R[0]),V.dot(q,R[1])]};
 const shift=p=>({R:p.R,t:V.sub(p.t,V.add(V.mul(p.R[0],orig[0]),V.mul(p.R[1],orig[1])))});
 const WIDE=matchMedia('(min-width:700px) and (orientation:landscape)');
-function floatPose(){const W=view.w,H=view.h,f=1.1*Math.max(W,H);cam={f,cx:W/2,cy:H/2,s:1,ox:0,oy:0};
- const z=f*size*1.06/Math.min(W*.98,H*1.2)/zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+function floatPose(){const W=view.w,H=view.h,fx=act?.fx?.()||.5,f=1.1*Math.max(W*2*fx,H);cam={f,cx:W*fx,cy:H/2,s:1,ox:0,oy:0};
+ const z=f*size*1.06/Math.min(W*2*fx*.98,H*1.2)/zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const R=[[cy,-sy*cp,sy*sp],[-sy,-cy*cp,cy*sp],[0,-sp,-cp]],c=[0,1,2].map(i=>orig[0]*R[0][i]+orig[1]*R[1][i]+orig[2]*R[2][i]),py=(H*(WIDE.matches?.5:.42)-H/2)/f*z;return{R,t:[-c[0],py-c[1],z-c[2]]}}
 let turn0=null;
 function track(){const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const W=view.w,H=view.h,k=480/Math.max(vw,vh),t=performance.now();
