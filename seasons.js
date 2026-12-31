@@ -30,7 +30,7 @@ Object.assign(A3,{fx:A0.fx,size:2.75,orig:[0,.2,.7],pitch:1.53,yaw:0,
  draw(){if(!WD.ready())return old.call(this);const sd=KIT.side(),nw=view.w<=480;view_(sd,2.6,2.8,.80,nw?1.06:.98,1.44,1.545);const s=this.state(),f=norm360(this.a)/TAU,day=s!==2&&gap(this.a,0)<.75,W=KIT.world(day?[-.35,.55,.6]:[-.4,-.5,.6],s===2?2:day?0:1);
   const C=[-.02,.7,nw?.74:.80],r=nw?.15:.17;W.sky(C,r,s===2?1:day?0:s===1?3:2,s===2?.9:f);
   W.girl([-.62,-.05,0],.86,2.75,['#2a6a86','#f0dfc8']);W.girl([-.34,.10,0],.66,2.95,['#c2577d','#fbeee0']);W.girl([.62,-.02,0],.92,3.6,['#7a3f6a','#efe2d0']);W.palm(1.25,.7,1.1,1);W.palm(-1.35,.8,1.15,2);W.box([1.75,1.4,.34],[.3,.24,.34],'#d9c3a0',.9,2);W.box([-1.9,1.5,.3],[.3,.24,.3],'#c9ab84',.9,2);
-  G.label('v',V.add(C,[0,0,-r-(nw||W.AR?.21:.13)]),s===1?'يراه كل من في الليل':s===2?'يراه شريط صغير من الناس':day?'المنظر من الأرض: نهار عادي':'المنظر من الأرض: '+phName(f),s?'hot':'');
+  G.label('v',V.add(C,[0,0,-r-(nw||W.AR?.29:.13)]),s===1?'يراه كل من في الليل':s===2?'يراه شريط صغير من الناس':day?'المنظر من الأرض: نهار عادي':'المنظر من الأرض: '+phName(f),s?'hot':'');
   /* من الفضاء */
   P.frame(W,.06,nw?.98:1.04,.44);const X=v=>P.X(v,k),S=X([1.80,0,0]),m=[.88*Math.cos(this.a),.88*Math.sin(this.a),this.lift],M=X(m),x1=P.dir([1,0,0]);G.star(S,.135,'#ffa21c',{gc:'#ff8f1f'});G.ball(P.D,.125,'earth',{B:spinB(.41,s?1:now*.3),dir:x1});G.ball(M,.054,'moon',{dir:x1,col:s===1?'#d0543a':'#ffffff'});G.ring(P.D,.88*k,.009,'#ff8a5c',{B:P.BT,dash:28});
   G.cone(X([-.04,0,0]),X([-1.55,0,0]),.12,'#5a72e8',.42);G.cone(V.add(M,V.mul(x1,-.01)),V.add(M,V.mul(x1,-.34)),.05,'#5a72e8',.55);
