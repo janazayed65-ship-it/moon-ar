@@ -86,10 +86,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}.row.t>*{flex:1 1 74px;padding:6px;font-size:15px}
 .opts{display:grid;gap:8px}.opts button{text-align:start;font-weight:400;font-size:15px;line-height:1.5}
 .pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pics button{padding:6px 3px;font-size:13px;line-height:1.3}.pics canvas{display:block;width:40px;height:40px;margin:0 auto 4px}
-.map{display:grid;gap:8px;margin-bottom:10px}.map>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;border-bottom:1px solid #cfc9ba;padding-bottom:8px}.map span{font-size:15px;line-height:1.45}
+.map{display:grid;gap:8px;margin-bottom:10px}.map>div{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border-bottom:1px solid #cfc9ba;padding-bottom:8px}.map>div>span{flex:1 1 170px}.map>div>.c{flex:0 1 auto}.map span{font-size:15px;line-height:1.45}
 .map .c{display:flex;gap:6px;flex-wrap:wrap}.map .c button{padding:4px 10px;font-size:14px}
 .map .c:has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
-@media(max-width:520px){.map>div{grid-template-columns:minmax(0,1fr)}.map .c button{flex:1 1 auto}}
+@media(max-width:520px){.map>div>*{flex-basis:100%!important}.map .c button{flex:1 1 auto}}
 .goals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}.goals li{font-size:13px;border:1.5px solid #8b918c;border-radius:99px;padding:1px 10px}.goals li.d{background:var(--good);border-color:var(--good);color:#fff}
 input[type=range]{width:100%;height:40px;accent-color:var(--hot);margin:0;direction:ltr}
 label.r{display:flex;justify-content:space-between;font-size:15px}label.r b{font-size:17px}
@@ -203,47 +203,47 @@ body.real,body.real::before{background:var(--rbg,#222)!important}.dt{display:gri
 </style>
 <section id="app" hidden></section>
 <section id="card" hidden><p><b>بطاقة المسح لكل الأنشطة:</b> اطبعيها، أو اتركيها على هذه الشاشة ووجّهي إليها كاميرا جهاز آخر من داخل النشاط.</p><div id="mk"></div><button id="cClose">رجوع</button></section>
-<script src="extra.js?v=68"></script>
-<script src="engine.js?v=68"></script>
-<script src="activities.js?v=68"></script>
-<script src="pad.js?v=68"></script>
-<script src="comet.js?v=68"></script>
-<script src="scope.js?v=68"></script>
-<script src="obs.js?v=68"></script>
-<script src="kit.js?v=68"></script>
-<script src="colony.js?v=68"></script>
-<script src="port.js?v=68"></script>
-<script src="scene.js?v=68"></script>
-<script src="nova.js?v=68"></script>
-<script src="world.js?v=68"></script>
-<script src="past.js?v=68"></script>
-<script src="train.js?v=68"></script>
-<script src="draw.js?v=68"></script>
-<script src="sound.js?v=68"></script>
-<script src="adapt.js?v=68"></script>
-<script src="mind.js?v=68"></script>
-<script src="seasons.js?v=68"></script>
-<script src="space.js?v=68"></script>
-<script src="narrate.js?v=68"></script>
-<script src="goals.js?v=68"></script>
-<script src="theme.js?v=68"></script>
-<script src="lessons.js?v=68"></script>
-<script src="lesson2.js?v=68"></script>
-<script src="lesson3.js?v=68"></script>
-<script src="lesson4.js?v=68"></script>
-<script src="lesson5.js?v=68"></script>
-<script src="lesson6.js?v=68"></script>
-<script src="lesson7.js?v=68"></script>
-<script src="lesson8.js?v=68"></script>
-<script src="lesson9.js?v=68"></script>
-<script src="lesson10.js?v=68"></script>
-<script src="deck.js?v=68"></script>
-<script src="cards.js?v=68"></script>
-<script src="welcome.js?v=68"></script>
-<script src="app.js?v=68"></script>
-<script src="tutor.js?v=68"></script>
-<script src="kb.js?v=68"></script>
-<script src="smart.js?v=68"></script>
-<script src="sync.js?v=68"></script>
+<script src="extra.js?v=69"></script>
+<script src="engine.js?v=69"></script>
+<script src="activities.js?v=69"></script>
+<script src="pad.js?v=69"></script>
+<script src="comet.js?v=69"></script>
+<script src="scope.js?v=69"></script>
+<script src="obs.js?v=69"></script>
+<script src="kit.js?v=69"></script>
+<script src="colony.js?v=69"></script>
+<script src="port.js?v=69"></script>
+<script src="scene.js?v=69"></script>
+<script src="nova.js?v=69"></script>
+<script src="world.js?v=69"></script>
+<script src="past.js?v=69"></script>
+<script src="train.js?v=69"></script>
+<script src="draw.js?v=69"></script>
+<script src="sound.js?v=69"></script>
+<script src="adapt.js?v=69"></script>
+<script src="mind.js?v=69"></script>
+<script src="seasons.js?v=69"></script>
+<script src="space.js?v=69"></script>
+<script src="narrate.js?v=69"></script>
+<script src="goals.js?v=69"></script>
+<script src="theme.js?v=69"></script>
+<script src="lessons.js?v=69"></script>
+<script src="lesson2.js?v=69"></script>
+<script src="lesson3.js?v=69"></script>
+<script src="lesson4.js?v=69"></script>
+<script src="lesson5.js?v=69"></script>
+<script src="lesson6.js?v=69"></script>
+<script src="lesson7.js?v=69"></script>
+<script src="lesson8.js?v=69"></script>
+<script src="lesson9.js?v=69"></script>
+<script src="lesson10.js?v=69"></script>
+<script src="deck.js?v=69"></script>
+<script src="cards.js?v=69"></script>
+<script src="welcome.js?v=69"></script>
+<script src="app.js?v=69"></script>
+<script src="tutor.js?v=69"></script>
+<script src="kb.js?v=69"></script>
+<script src="smart.js?v=69"></script>
+<script src="sync.js?v=69"></script>
 </body>
 </html>
