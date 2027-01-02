@@ -94,6 +94,15 @@ const FIX=[
   ['نبني داخل فوهة مظللة قرب القطب','حافة الفوهة تحجب ضوء الشمس وأشعتها المباشرة.','نحيط السكن بجدار من الجليد في الشمس','حر النهار يحوّل الجليد إلى بخار.','وصلت أشعة الشمس القوية إلى الفريق، فلا غلاف يحمي.']]],
 ON=['على المريخ','على الزهرة','على عطارد','على المشتري'],
 RULE='معكن خمس وحدات من ست، فسينقصكن شيء <b>دائمًا</b>. فكّرن: أي نقص يمكنكن علاجه؟';
+/* القرار الأنسب لكل كوكب: الوحدة التي نستغني عنها، والسبب */
+const BEST=[[5,'تربة المريخ قريبة وكثيرة، وتغطية السكن بها تحجب جزءًا كبيرًا من الأشعة. أما الوحدات الخمس فتعويضها أصعب.'],
+ [3,'الحماية هنا ضرورية جدًا: حرارة 472 درجة وضغط شديد. أما الطاقة فتعوّضها مؤقتًا بطاريات تتحمل الحر.'],
+ [3,'عطارد قريب جدًا من الشمس، فتكفي مرايا تجمع ضوءها القوي. أما الحماية فضرورية: لا غلاف يقي من الإشعاع ولا من تقلب الحرارة.'],null];
+const best=A=>{const e=$('bst');if(!e)return;const b=BEST[A.p];e.hidden=false;
+ if(!b){e.innerHTML='<b>القرار الأنسب على المشتري: لا نبني هنا.</b><br>هو كوكب غازي بلا سطح صلب، فتغوص المستعمرة مهما كانت وحداتها.';return}
+ const set_=MO.map(m=>m[0]).filter((_,i)=>i!==b[0]).join(' + '),ok=A.miss()===b[0];
+ e.innerHTML=ar(`<b>${ok?'أحسنتن! هذا هو القرار الأنسب '+ON[A.p]:'القرار الأنسب '+ON[A.p]}:</b><br>${set_}<br><b>نستغني عن وحدة ال${MO[b[0]][0]}. لماذا؟</b> ${b[1]}`)+(ok?'':'<button id="bb" style="width:100%;margin-top:8px">جرّبن هذا القرار</button>');
+ if(!ok)$('bb').onclick=()=>{const m=A.miss();A.u[m]=A.u[b[0]].slice?[...A.u[b[0]]]:{...A.u[b[0]]};delete A.u[b[0]];if(!A.u[m][2]&&A.u[m][2]!==0)A.u[m][2]=0;A.fail=-1;A.paint();A.tell()}};
 const msg=t=>{const e=$('msg');if(e)e.innerHTML=ar(t)};
 const old=A12.draw,oT=A12.test,oC=A12.choose,oP=A12.pick,oTk=A12.tick,U1=[1,1,1],c4=(h,a)=>[...hex(h),a];
 const RK=p=>{const r=rnd(70+p*9),L=[];for(let i=0;i<34;i++){const a=r()*TAU,q=i<9?.98+r()*.2:1.2+r()*1.3,s=(i<9?.018:.03)+r()*r()*.11;L.push([q*Math.cos(a),q*Math.sin(a),s,i%4,r()*TAU])}return L},RKS=[RK(0),RK(1),RK(2)];
@@ -104,10 +113,10 @@ Object.assign(A12,{fx:A0.fx,size:2.7,orig:[0,.1,.18],pitch:1.13,yaw:-.18,
   const r=Math.hypot(x,y);if(r>.92){x*=.92/r;y*=.92/r}this.u[i]=[x,y,0];this.fail=-1;this.paint();this.tell()},
  pick(n){oP.call(this,n);this.fail=-1;[0,1,2].forEach(j=>set('d'+j,ar(D[n][j])));set('nt',['وعند قطبيه جليد.','وغلافه يحبس الحرارة.','وليله شديد البرودة.','لا شيء صلب نبني عليه.'][n]);this.tell();PL.forEach((p,i)=>{const b=$('p'+i);if(b)b.textContent=p[0]+(this.vis[i]?' ✓':'')})},
  miss(){return MO.findIndex((_,k)=>!this.u[k])},
- tell(){this.win=0;this.ask(0);const n=Object.keys(this.u).length;msg(n<5?RULE:`اكتملت الوحدات ${ON[this.p]}، وينقصكن: <b>${MO[this.miss()][0]}</b>. أطلقن العاصفة لترين أثر ذلك.`)},
- ask(on){const e=$('fx');if(!e)return;e.innerHTML='';$('tst').hidden=!!on;if(!on)return;const i=this.fail,F=FIX[this.p][i],L=[[F[0],F[1]],[F[2],F[3]+' جرّبن الحل الآخر.']],o=(i+this.p)%2?[1,0]:[0,1];o.forEach(k=>{const b=document.createElement('button');b.textContent=L[k][0];b.onclick=()=>{if(k){b.disabled=true;msg(L[1][1]);snd.play('again')}else{this.win=1;this.fail=-1;this.ask(0);$('tst').hidden=false;msg('<b>نجت المستعمرة!</b> '+L[0][1]+`<br>هل يصلح هذا العلاج على كوكب آخر؟ غيّرن الكوكب وجرّبن.`);snd.play('all')}};e.append(b)})},
- test(){this.win=0;this.ask(0);oT.call(this);if(this.storm>0){this.storm=4.2;this.fail=this.miss();msg(this.p===3?'العاصفة بدأت، والمستعمرة تغوص...':'العاصفة بدأت! راقبن المستعمرة.')}},
- tick(dt){const was=this.storm>0;oTk.call(this,dt);if(this.storm<0)this.storm=0;if(was&&this.storm<=0&&this.fail>=0&&stepNow?.k==='explore'){if(this.p===3)msg('<b>غاصت المستعمرة في الغاز.</b> لا وحدة تعوّض غياب السطح الصلب. اخترن كوكبًا آخر.');else{msg(`<b>${ON[this.p]} بلا ${MO[this.fail][0]}:</b> ${FIX[this.p][this.fail][4]||MO[this.fail][1]} ما العلاج الذي يناسب هذا الكوكب؟`);this.ask(1)}}},
+ tell(){this.win=0;if($('bst'))$('bst').hidden=true;this.ask(0);const n=Object.keys(this.u).length;msg(n<5?RULE:`اكتملت الوحدات ${ON[this.p]}، وينقصكن: <b>${MO[this.miss()][0]}</b>. أطلقن العاصفة لترين أثر ذلك.`)},
+ ask(on){const e=$('fx');if(!e)return;e.innerHTML='';$('tst').hidden=!!on;if(!on)return;const i=this.fail,F=FIX[this.p][i],L=[[F[0],F[1]],[F[2],F[3]+' جرّبن الحل الآخر.']],o=(i+this.p)%2?[1,0]:[0,1];o.forEach(k=>{const b=document.createElement('button');b.textContent=L[k][0];b.onclick=()=>{if(k){b.disabled=true;msg(L[1][1]);snd.play('again')}else{this.win=1;this.fail=-1;this.ask(0);$('tst').hidden=false;msg('<b>نجت المستعمرة!</b> '+L[0][1]+`<br>هل يصلح هذا العلاج على كوكب آخر؟`);best(this);snd.play('all')}};e.append(b)})},
+ test(){this.win=0;if($('bst'))$('bst').hidden=true;this.ask(0);oT.call(this);if(this.storm>0){this.storm=4.2;this.fail=this.miss();msg(this.p===3?'العاصفة بدأت، والمستعمرة تغوص...':'العاصفة بدأت! راقبن المستعمرة.')}},
+ tick(dt){const was=this.storm>0;oTk.call(this,dt);if(this.storm<0)this.storm=0;if(was&&this.storm<=0&&this.fail>=0&&stepNow?.k==='explore'){if(this.p===3)msg('<b>غاصت المستعمرة في الغاز.</b> لا وحدة تعوّض غياب السطح الصلب. اخترن كوكبًا آخر.'),best(this);else{msg(`<b>${ON[this.p]} بلا ${MO[this.fail][0]}:</b> ${FIX[this.p][this.fail][4]||MO[this.fail][1]} ما العلاج الذي يناسب هذا الكوكب؟`);this.ask(1)}}},
  draw(){if(!K.ready())return old.call(this);const p=this.p,J=p===3,AR_=mode==='ar',t0=this._t===undefined?now:this._t,dt=clamp(now-t0,0,.1);this._t=now;const tg=this.storm>.8?1:this.storm>0?this.storm/.8:0;this.sm=(this.sm||0)+clamp(tg-(this.sm||0),-dt*1.6,dt*1.6);const sm=this.sm;KIT.stage(0,BG[p]);
   if(!anchored){const s=KIT.side(),q=view.h/view.w;size=s?2.6:2.75+clamp(.95-q,0,.4)*1.6;orig=[0,.1,s?.2:.3]}
   const F0=[p,sm,0,AR_?1:0];K.F=()=>F0;const put=K.put,m=(id,O,c,ro,me,kd=0)=>put(id,0,O,c4(c,ro),[me,kd]);
@@ -133,6 +142,6 @@ Object.assign(A12,{fx:A0.fx,size:2.7,orig:[0,.1,.18],pitch:1.13,yaw:-.18,
   if(this.win&&stepNow?.k==='explore'){const h=this.u[4]||[0,0];G.glow([h[0],h[1],.25],.5,'#57d39b',.3+.12*Math.sin(now*3));G.label('fl',[h[0],h[1],.62],'نجت المستعمرة!','ok')}
   if(this.sel>=0&&AR_&&anchored){const c=center();if(c&&Math.hypot(...c)<1.2)G.ring([c[0],c[1],.03],.13,.03,'#ff5c29')}}});
 const s=A12.steps[0];s.q='اخترن كوكبًا، وابنين بخمس وحدات من ست.';
-s.ui=`<div class="row t c4">${PL.map((p,i)=>`<button id="p${i}">${p[0]}</button>`).join('')}</div><div class="dt">${['السطح','الحرارة','الغلاف'].map((t,i)=>`<span><small>${t}</small><b id="d${i}"></b></span>`).join('')}</div><p class="s" id="nt" style="margin:4px 0 8px"></p><div class="mods">${MO.map((m,i)=>`<button id="u${i}">${m[0]}</button>`).join('')}</div><p class="box" style="margin:8px 0;min-height:3.9em"><b id="left"></b><br><span id="msg" role="status"></span></p><div id="fx"></div><div class="row t" style="margin-bottom:8px"><button id="put">ضعيها هنا</button><button id="tst">أطلقي العاصفة</button></div>`;
+s.ui=`<div class="row t c4">${PL.map((p,i)=>`<button id="p${i}">${p[0]}</button>`).join('')}</div><div class="dt">${['السطح','الحرارة','الغلاف'].map((t,i)=>`<span><small>${t}</small><b id="d${i}"></b></span>`).join('')}</div><p class="s" id="nt" style="margin:4px 0 8px"></p><div class="mods">${MO.map((m,i)=>`<button id="u${i}">${m[0]}</button>`).join('')}</div><p class="box" style="margin:8px 0;min-height:3.9em"><b id="left"></b><br><span id="msg" role="status"></span></p><div id="fx"></div><p class="box" id="bst" role="status" hidden style="margin:0 0 8px;border-inline-start:4px solid #1d6b4f"></p><div class="row t" style="margin-bottom:8px"><button id="put">ضعيها هنا</button><button id="tst">أطلقي العاصفة</button></div>`;
 const oi=s.init;s.init=()=>{oi();A12.fail=-1;$('put').hidden=mode!=='ar'&&K.ready();A12.win=0;A12.tell()};
 }
