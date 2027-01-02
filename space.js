@@ -14,6 +14,31 @@ const sky=()=>KIT.world([.3,-.5,.6],4,'#05060f'),grid=(z,a=.5)=>{make();emit('fG
  if(b&&!b.off){const d=Math.hypot(...b.p),g=V.mul([-b.p[0]/d,-b.p[1]/d,0],.24);G.arrow(p,V.add(p,g),.010,'#8fc0ff')}
  const t=this.tip(),run=b&&!b.off;if(!run){if(Math.hypot(...this.v)>.15)G.arrow([R0,0,z],t,.017,'#57d39b');G.ball(t,.055,'white',{col:'#2f9d74'});G.label('t',V.add(t,[0,0,.09]),'اسحبي السهم','ok')}G.label('sn',V.add(SUNP,[0,0,.24]),'الشمس')}});
  A15.steps[1].how='الشبكة الزرقاء تبيّن جاذبية الشمس: تشتد كلما اقتربتِ منها. والسهم الأزرق يبيّن اتجاه شدّها للكوكب.'}
+/* ثلاث سرعات بأزرار، ولكل سرعة نتيجة وسبب، والكاميرا تبتعد حتى يبقى الكوكب ظاهرًا */
+{const A=A15,SP=[.45,1.1,1.5],RS=['سقط','يدور','هرب'],os=A.stop,og=A.go,dr=A.draw,
+ msg=t=>{const e=$('nt');if(e)e.innerHTML=ar(t)},
+ WHY=['<b>سقط في الشمس.</b> سرعته قليلة، فشدّته الجاذبية إليها.','<b>يدور حول الشمس.</b> الشمس تشده، وسرعته تدفعه إلى الأمام، فلا يسقط ولا يهرب. ومداره بيضي قليلًا.','<b>هرب بعيدًا.</b> سرعته كبيرة جدًا، فلم تستطع الجاذبية أن تُرجعه.'],
+ mark=(i)=>{A.hit[i]=1;const b=$('k'+i);if(b)b.querySelector('small').textContent=RS[i];if(A.hit[0]&&A.hit[1]&&A.hit[2]&&$('rl'))$('rl').hidden=false};
+Object.assign(A,{zm:1,
+ aim(){let k=Math.hypot(...this.v)/this.vc;if(k>1.2&&k<1.45){const q=k<1.32?1.2:1.45;this.v=this.v.map(x=>x*q/k);k=q}if($('sp'))$('sp').value=k;set('spv',k<.5?'بطيئة':k<1.4?'متوسطة':'سريعة جدًا')},
+ go(){og.call(this);this.zm=1;const k=Math.hypot(...this.v)/this.vc;msg(k<.5?'انطلق ببطء، والشمس تشده إليها...':k<1.4?'انطلق بسرعة متوسطة. تابعي دورته حول الشمس...':'انطلق بسرعة كبيرة جدًا، ويبتعد...')},
+ stop(t,g){os.call(this,t,g);const i=g===1?0:g===2?2:1;if(i===1)flow.goal(0);msg(WHY[i]);mark(i)},
+ tick(dt){const b=this.b;if(!b||stepNow?.part!==1)return;const q0=Math.hypot(...b.p),T=b.off&&q0<.2?1:clamp(q0/1.3,1,3.1);this.zm+=(T-this.zm)*Math.min(1,dt*3);if(b.off)return;let n=8,h=Math.min(dt,.05)/n;const acc=p=>{const d=Math.hypot(...p),k=-GM/(d*d*d);return[p[0]*k,p[1]*k]};
+  while(n--){let a=acc(b.p);b.v[0]+=a[0]*h/2;b.v[1]+=a[1]*h/2;b.p[0]+=b.v[0]*h;b.p[1]+=b.v[1]*h;a=acc(b.p);b.v[0]+=a[0]*h/2;b.v[1]+=a[1]*h/2;const t=Math.atan2(b.p[1],b.p[0]);let d=t-b.th;d-=Math.round(d/TAU)*TAU;b.a+=d;b.th=t;const q=Math.hypot(...b.p);if(q<.15){b.off=1;this.stop('',1);return}
+   if(q>2.2&&!b.gone&&(b.v[0]**2+b.v[1]**2)/2-GM/q>=0){b.gone=1;this.stop('',2)}if(b.gone&&q>(mode==='ar'?2.3:3.7)){b.off=1;return}}
+  const L=this.tr[this.tr.length-1];if(!L||Math.hypot(b.p[0]-L[0],b.p[1]-L[1])>.05*this.zm){this.tr.push([...b.p]);if(this.tr.length>230)this.tr.shift()}
+  if(!b.ok&&!b.gone&&Math.abs(b.a)>=TAU){b.ok=1;this.stop('',0)}},
+ draw(){if(!WD.ready()||stepNow?.part!==1)return dr.call(this);sky();const z=SUNP[2],m=this.zm,s=KIT.side(),b=this.b;if(mode!=='ar'){size=(s?2.35:2.5)*m;orig=[0,0,s?.30:.42*m]}grid(z,.34);G.star(SUNP,.155,'#ffa21c',{gc:'#ff8f1f'});trail(this.tr,z,'#ff9a5c');
+  const p=b?[b.p[0],b.p[1],z]:[R0,0,z],r=.10*Math.pow(m,.75),fell=b?.off&&Math.hypot(...b.p)<.2,run=b&&!b.off;
+  if(fell){G.glow([b.p[0],b.p[1],z],.26,'#ffcf7a',.8);G.label('pl',V.add(SUNP,[0,0,.26]),'سقط في الشمس','hot')}
+  else{G.ball(p,r,'earth',{B:spinB(.41,now),sun:SUNP});if(b?.gone)G.label('pl',V.add(p,[0,0,r+.09*m]),'هرب!','hot');else if(b?.ok)G.label('pl',V.add(p,[0,0,r+.06*m]),'يدور','ok')}
+  if(run){const d=Math.hypot(...b.p),g=V.mul([-b.p[0]/d,-b.p[1]/d,0],(r+.22)*Math.sqrt(m)),v=Math.hypot(...b.v),w=V.mul([b.v[0]/v,b.v[1]/v,0],(r+.06+.30*Math.min(1.4,v/this.vc))*Math.sqrt(m));G.arrow(p,V.add(p,g),.013*m,'#8fc0ff');G.arrow(p,V.add(p,w),.015*m,'#57d39b')}
+  if(!run&&!fell&&!b?.gone||!b){const t=this.tip();if(Math.hypot(...this.v)>.15)G.arrow([R0,0,z],t,.017,'#57d39b');G.ball(t,.055,'white',{col:'#2f9d74'});G.label('t',V.add(t,[0,0,.09]),'سرعة الكوكب','ok')}
+  if(!fell)G.label('sn',V.add(SUNP,[0,0,(view.w>480?.24:-.30)*Math.sqrt(m)]),'الشمس')}});
+const st=A.steps[1];st.q='ماذا يحدث للكوكب في كل سرعة؟ جرّبي السرعات الثلاث.';
+st.ui='<div class="tb" id="ks">'+['بطيئة','متوسطة','سريعة جدًا'].map((t,i)=>`<button id="k${i}" aria-pressed="false">${t}<small>جرّبي</small></button>`).join('')+'</div><p class="box" id="nt" role="status" style="min-height:3.6em;margin:0 0 8px"></p><p class="box" id="rl" hidden style="margin:0 0 8px;border-inline-start:4px solid #1d6b4f"><b>القاعدة:</b> يبقى الكوكب في مداره لأن سرعته تناسب شدّ الشمس له.</p><details id="my"><summary>اختاري سرعة بنفسك</summary>'+slide('sp',.35,1.6,.01,.8,'السرعة')+'<button id="lg" style="width:100%;margin-bottom:6px">أطلقي الكوكب</button></details>';
+st.how='السهم الأخضر: سرعة الكوكب. والسهم الأزرق: شدّ الشمس له. والشبكة الزرقاء: جاذبية الشمس، تشتد كلما اقتربتِ منها.';
+st.init=()=>{A.reset();A.zm=1;[0,1,2].forEach(i=>$('k'+i).onclick=()=>{press(['k0','k1','k2'],i);A.v=[0,SP[i]*A.vc];A.aim();A.go()});$('sp').oninput=e=>{A.v=[0,+e.target.value*A.vc];A.aim()};$('lg').onclick=()=>{press(['k0','k1','k2'],-1);A.go()};A.aim();msg('اضغطي على سرعة، وينطلق الكوكب.')};}
 /* ---- فريق الإنقاذ الكوني ---- */
 {const old=A18.draw;Object.assign(A18,{fx:A0.fx,size:2.5,draw(){if(!WD.ready())return old.call(this);sky();const P=stepNow?.part;
  if(P===2||P===3){vw(2.65,2.6,.36,.5);old.call(this);(DP.map((_,i)=>this.at(i))).forEach((p,i)=>{const on=P===2?this.y>=LYR[i]:this.sel.includes(i);G.ball(p,on?.042:.032,'white',{col:on?'#ffd98a':'#ffffff',flat:1});G.glow(p,on?.24:.14,on?'#ffc93d':'#9fc0ff',.85)});if(P===2){const e=[-1.22,0,.5],r=this.y*.0195;if(r>.1&&this.y<130)G.glow([e[0]+r,0,e[2]],.16,'#ffd98a',.7)}return}
